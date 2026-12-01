@@ -1,4 +1,4 @@
-"""Calibrate dense Qwen3 blocks sequentially and export a packed W4A16 checkpoint."""
+"""Calibrate dense Qwen3 blocks sequentially and export packed INT4 weights."""
 
 import argparse
 import contextlib
@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 
 import torch
+from activation import READERS, RULE, add_input_hooks, fake_int8
 from compressed_tensors.compressors.pack_quantized import (
     PackedQuantizationCompressor as Packed,
 )
@@ -27,17 +28,12 @@ from llmcompressor.modifiers.experimental.quantease import coordinate_sweep
 from llmcompressor.modifiers.gptq.gptq_quantize import quantize_weight
 from llmcompressor.observers.min_max import MemorylessMinMaxObserver
 
-READERS = (
-    ("self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj"),
-    ("self_attn.o_proj",),
-    ("mlp.gate_proj", "mlp.up_proj"),
-    ("mlp.down_proj",),
-)
 
-
-def run_layer(block, hidden, model, batch, capture):
+def run_layer(block, hidden, model, batch, capture, int8=False):
     features, outputs = {}, []
     with contextlib.ExitStack() as stack:
+        if int8:
+            add_input_hooks(block, stack)
         if capture:
             for group in READERS:
                 name = group[0]
@@ -72,6 +68,11 @@ def run_layer(block, hidden, model, batch, capture):
 
 
 def stats(student, teacher):
+    if teacher is not None and (
+        len(teacher) != len(student)
+        or any(x.shape != y.shape for x, y in zip(student, teacher))
+    ):
+        raise ValueError("Teacher/student batches or token positions differ")
     h = torch.zeros(student[0].size(-1), student[0].size(-1), device=student[0].device)
     cross = None if teacher is None else torch.zeros_like(h)
     count = 0
@@ -138,7 +139,7 @@ def build(args):
         if args.device == "cuda":
             torch.cuda.synchronize()
 
-    packed, layer_times = {}, []
+    packed, layer_times, alignment = {}, [], {}
     student = model.model.embed_tokens(ids.to(args.device))
     teacher = student if args.alpha else None
     if args.device == "cuda":
@@ -151,12 +152,40 @@ def build(args):
             teacher, tf = run_layer(block, teacher, model, args.batch, True)
         else:
             tf = None
-        original_output, sf = run_layer(block, student, model, args.batch, True)
+        if args.float_prefix and args.int8:
+            # B passes the fully BF16 block output downstream. Its fit still sees A8.
+            next_float, _ = run_layer(block, student, model, args.batch, False)
+        original_output, sf = run_layer(
+            block, student, model, args.batch, True, args.int8
+        )
+        if args.int8 and index == 0 and tf is not None:
+            # First Q reader shares the exact embedding, norm, token and position order.
+            changed = 0
+            for x, y in zip(
+                sf["self_attn.q_proj"], tf["self_attn.q_proj"], strict=True
+            ):
+                if not torch.equal(x, fake_int8(y)):
+                    raise ValueError(
+                        "First-block teacher and A8 student are misaligned"
+                    )
+                changed += torch.count_nonzero(x != y).item()
+            if not changed:
+                raise ValueError("A8 never changed first-block Q inputs")
+            alignment = {
+                "changed_first_q_elements": changed,
+                "first_q_elements": sum(x.numel() for x in tf["self_attn.q_proj"]),
+            }
+
         for group in READERS:
             h, cross = stats(
                 sf.pop(group[0]), tf.pop(group[0]) if tf is not None else None
             )
-            if index == 0 and cross is not None and torch.count_nonzero(cross):
+            if (
+                index == 0
+                and not args.int8
+                and cross is not None
+                and torch.count_nonzero(cross)
+            ):
                 raise ValueError(
                     "The two original streams diverged before quantization"
                 )
@@ -192,9 +221,9 @@ def build(args):
                 for suffix, tensor in state.items():
                     packed[f"{prefix}.{suffix}"] = tensor.cpu().contiguous()
         if args.float_prefix:
-            student = original_output
+            student = next_float if args.int8 else original_output
         else:
-            student, _ = run_layer(block, student, model, args.batch, False)
+            student, _ = run_layer(block, student, model, args.batch, False, args.int8)
         sync()
         layer_times.append(time.perf_counter() - layer_start)
         print(
@@ -202,6 +231,7 @@ def build(args):
             flush=True,
         )
     seconds = time.perf_counter() - start
+    build_peak = torch.cuda.max_memory_allocated() if args.device == "cuda" else None
     export_start = time.perf_counter()
     ignore = {
         k.removesuffix(".weight_packed") + ".weight"
@@ -228,9 +258,14 @@ def build(args):
         quantization_status="compressed",
         ignore=["lm_head"],
     ).model_dump(mode="json")
+    if args.int8:
+        model.config.gptaq_study_activation = RULE
     model.config.save_pretrained(args.out)
     tok.save_pretrained(args.out)
     result = dict(
+        activation=RULE if args.int8 else None,
+        alignment=alignment,
+        build_peak_cuda_bytes=build_peak,
         alpha=args.alpha,
         sweep=args.sweep,
         float_prefix=args.float_prefix,
@@ -260,6 +295,9 @@ if __name__ == "__main__":
         "--float-prefix",
         action="store_true",
         help="Propagate pre-quantization block outputs",
+    )
+    p.add_argument(
+        "--int8", action="store_true", help="Fake-quantize decoder projection inputs"
     )
     p.add_argument("--sweep", action="store_true")
     p.add_argument("--alpha", required=True, type=float)

@@ -1,12 +1,14 @@
-"""Score exported W4A16 checkpoints against the BF16 teacher on held-out articles."""
+"""Score exported dense checkpoints against the BF16 teacher on held-out articles."""
 
 import argparse
 import json
 import math
+import time
 from pathlib import Path
 
 import numpy as np
 import torch
+from activation import RULE, add_input_hooks
 from compressed_tensors.compressors.pack_quantized import (
     PackedQuantizationCompressor as Packed,
 )
@@ -25,6 +27,7 @@ def load(path, device, quantized):
     model, info = AutoModelForCausalLM.from_pretrained(
         path,
         dtype=torch.bfloat16,
+        device_map={"": device} if device == "cuda" else None,
         attn_implementation="eager",
         output_loading_info=True,
         local_files_only=True,
@@ -53,6 +56,12 @@ def load(path, device, quantized):
                 value = Packed.decompress(state, scheme)["weight"]
                 if not torch.equal(model.get_submodule(name).weight.cpu(), value):
                     raise ValueError(f"Loaded weights differ: {name}")
+    rule = getattr(model.config, "gptaq_study_activation", None)
+    if rule is not None:
+        if not quantized or rule != RULE:
+            raise ValueError(f"Invalid activation rule: {rule}")
+        for block in model.model.layers:
+            add_input_hooks(block)
     return model.eval().to(device)
 
 
@@ -78,17 +87,33 @@ def main():
             raise ValueError("Candidate checkpoint mismatch")
         builds[path.name] = record
         models[path.name] = load(path, a.device, True)
+    if len({b.get("activation") for b in builds.values()}) != 1:
+        raise ValueError("Candidate activation rules differ")
+    for k, b in builds.items():
+        if b.get("activation") != getattr(
+            models[k].config, "gptaq_study_activation", None
+        ):
+            raise ValueError("Build and export activation rules differ")
     rows = {k: [] for k in models}
+    elapsed = dict.fromkeys(models, 0.0)
     for seq in ids:
         x = seq[None, :].to(a.device)
         for key, model in models.items():
+            if a.device == "cuda":
+                torch.cuda.synchronize()
+            start = time.perf_counter()
             q = model(x, use_cache=False).logits[0, :-1].float().log_softmax(-1)
+            if q.device != x.device:
+                raise RuntimeError(
+                    f"Scorer returned logits on {q.device} for inputs on {x.device}"
+                )
             if key == "bf16":
                 teacher = q
                 prob = q.exp()
             kl = (prob * (teacher - q)).sum(-1, dtype=torch.float64).mean().item()
             nll = -q.gather(-1, x[0, 1:, None]).double().mean().item()
             rows[key].append([kl, nll])
+            elapsed[key] += time.perf_counter() - start
     draws = np.random.default_rng(20261126).integers(len(ids), size=(10000, len(ids)))
     quality, pairs = {}, {}
     for name, v in rows.items():
@@ -114,6 +139,7 @@ def main():
         control = controls[0]
         if (
             builds[name]["alpha"]
+            and not builds[name].get("activation")
             and builds[name]["first_block_sha256"]
             != builds[control]["first_block_sha256"]
         ):
@@ -135,6 +161,7 @@ def main():
         json.dumps(
             dict(
                 test=meta,
+                evaluation_s=elapsed,
                 positions=len(ids) * (a.length - 1),
                 builds=builds,
                 quality=quality,
