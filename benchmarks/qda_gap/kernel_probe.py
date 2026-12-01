@@ -13,6 +13,7 @@ from vllm.model_executor.layers.quantization.compressed_tensors.schemes import (
 from vllm.model_executor.layers.quantization.utils.quant_utils import (
     convert_bf16_scales_to_fp8,
 )
+from vllm.model_executor.model_loader.weight_utils import default_weight_loader
 
 
 def apply(packed, scale, inputs, *, global_k=None):
@@ -21,10 +22,21 @@ def apply(packed, scale, inputs, *, global_k=None):
     n, k8 = packed.shape
     with torch.device("cuda"):
         scheme.create_weights(
-            layer, n, global_k or k8 * 8, [n], k8 * 8, torch.bfloat16, lambda *a: None
+            layer,
+            n,
+            global_k or k8 * 8,
+            [n],
+            k8 * 8,
+            torch.bfloat16,
+            default_weight_loader,
         )
-    layer.weight_packed.data.copy_(packed)
-    layer.weight_scale.data.copy_(scale)
+    for name, value in (
+        ("weight_packed", packed),
+        ("weight_scale", scale),
+        ("weight_shape", torch.tensor([n, global_k or k8 * 8])),
+    ):
+        param = getattr(layer, name)
+        param.weight_loader(param, value)
     factors = convert_bf16_scales_to_fp8(
         scheme.kernel.quant_fp8, layer.weight_scale.data
     )
