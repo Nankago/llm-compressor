@@ -20,7 +20,10 @@ def main():
     from qda_quant.engine.token_weights import fisher_trace
 
     model = AutoModelForCausalLM.from_pretrained(
-        args.model, dtype=torch.bfloat16, local_files_only=True, attn_implementation="eager"
+        args.model,
+        dtype=torch.bfloat16,
+        local_files_only=True,
+        attn_implementation="eager",
     ).eval()
     tok = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
     ids, _ = windows(args.train, TRAIN, tok, 5, 64, 44)
@@ -30,10 +33,16 @@ def main():
     torch.testing.assert_close(ours, theirs, atol=0, rtol=0)
     args.out.write_text(
         json.dumps(
-            dict(device="cpu", shape=list(ours.shape), weights_sha256=tensor_hash(ours),
-                 token_sha256=tensor_hash(ids), max_abs_difference=(ours-theirs).abs().max().item()),
+            dict(
+                device="cpu",
+                shape=list(ours.shape),
+                weights_sha256=tensor_hash(ours),
+                token_sha256=tensor_hash(ids),
+                max_abs_difference=(ours - theirs).abs().max().item(),
+            ),
             indent=2,
-        ) + "\n"
+        )
+        + "\n"
     )
 
 

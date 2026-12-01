@@ -57,7 +57,10 @@ def main(root, out):
     for seed in [42, 43, 44]:
         panel = read(root / f"kl-{seed}.json")
         assert panel["positions"] == 6096 and panel["quality"]["bf16"]["kl"] == 0
+        if "test" in report:
+            assert report["test"] == panel["test"]
         report["test"] = panel["test"]
+        report.setdefault("evaluation", {})[f"kl-{seed}"] = panel["evaluation_s"]
         report["teacher"] = dict(ppl=panel["quality"]["bf16"]["ppl"], kl=0)
         for name in panel["builds"]:
             arm = panel["builds"][name]["arm"]
@@ -67,6 +70,7 @@ def main(root, out):
             rep_by_hash[key] = name
             q = panel["quality"][name]
             bits(d)
+            report["evaluation"]["arc-" + name] = d["elapsed_s"]
             report["quality"][name] = {
                 **q,
                 "correct": d["correct"],
@@ -96,6 +100,7 @@ def main(root, out):
                     stored = s.setdefault(arm, b["teacher"])
                     assert stored == b["teacher"]
                 assert b["probe"]["samples"] == 128
+                assert b["packed_projections"] == 196
         for c in ("A", "C"):
             primary = f"s{seed}-r1-"
             b = report["quality"][primary + "B"]
@@ -125,6 +130,7 @@ def main(root, out):
             }
     task = read(root / "arc-bf16.json")
     bits(task)
+    report["evaluation"]["arc-bf16"] = task["elapsed_s"]
     report["teacher"].update(correct=task["correct"], correct_bits=task["correct_bits"])
     smoke = read(root / "smoke-score.json")
     report["smoke"] = {
@@ -141,7 +147,7 @@ def main(root, out):
             k: d[k] for k in ("gpu", "before", "after", "elapsed_s")
         }
     assert len({v["gpu"] for v in report["device"].values()}) == 1
-    out.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    out.write_text(json.dumps(report, separators=(",", ":"), allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":

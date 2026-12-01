@@ -1,5 +1,7 @@
 # Fisher-weighted W4A16 GPTQ
 
+[Qwen3-0.6B results and paired comparisons](RESULTS.md)
+
 TF32 is disabled for all three arms and for the FP64 hand-reference test.
 
 The solver is pinned to LLMC upstream `18b10e2d7269e332c05eef4dda52adf74c08872e`. The fork base `44bbaa212febe9549df5a53a042204401410e609` provides the dense Qwen runner, verified packed loader, article sampling and evaluation. Each arm uses symmetric W4A16, group and block size 128, static actorder, min/max BF16 scales, 0.01 damping and propagation of each quantized block output. All seven projections in all 28 blocks are quantized. The embeddings and tied head stay BF16.
@@ -21,6 +23,7 @@ export TRITON_CACHE_DIR="$OUT/triton" TORCHINDUCTOR_CACHE_DIR="$OUT/compiler"
 TORCH_ALLOW_TF32_CUBLAS_OVERRIDE=0 NVIDIA_TF32_OVERRIDE=0 CUDA_VISIBLE_DEVICES="$GPU" python -m pytest -q examples/fisher_gptq/test_weights.py
 bash examples/fisher_gptq/run.sh smoke
 bash examples/fisher_gptq/run.sh formal
+python examples/fisher_gptq/summarize.py "$OUT" "$OUT/results.json"
 ```
 
 Smoke mode runs stock, weighted all-ones, aligned Fisher and shuffled Fisher at 4 × 64. It compares the full stock and unit-weight safetensors byte-for-byte before reloading and scoring all four candidates. Formal mode uses a balanced three-period order at each seed and three fresh processes per arm. Seeds 42/43/44 select 128 distinct train articles × 256 tokens. Completed arms in the same output directory are reused on resume. Each JSON records token hash and article row/offset pairs. Stage-local CUDA allocated and reserved peaks include resident parameters. Reserved memory includes allocator cache from previous phases in each process. Synchronized teacher, quantization and export times sum to one-off total cost. Loading, tokenization and post-build hashing fall outside. Evaluation uses full-vocabulary KL/PPL over 6,096 held-out next-token positions and the complete 2,376-question ARC-Easy test, summing unnormalized answer log likelihood. The device guard logs occupancy before, during and after each run.
