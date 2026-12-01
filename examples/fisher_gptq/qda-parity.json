@@ -1,0 +1,10 @@
+{
+  "device": "cpu",
+  "shape": [
+    5,
+    64
+  ],
+  "weights_sha256": "0ae0da550a71bdc9aa51ea39e4cb21fe009a5ca95e8b9f177cff26f4a93d2ddb",
+  "token_sha256": "40610001f031f999602ca493b92da5622cf688f56b8d1836be672fa165d854b3",
+  "max_abs_difference": 0.0
+}
