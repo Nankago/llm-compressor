@@ -19,7 +19,7 @@ from compressed_tensors.quantization import (
     QuantizationConfig,
     QuantizationScheme,
 )
-from inputs import TRAIN, WEIGHTS, digest, windows
+from inputs import TRAIN, digest, verify_teacher, windows
 from safetensors.torch import save_file
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from weights import fisher, gram, permutation, tensor_hash
@@ -48,8 +48,7 @@ def stage(log, key, device):
 def build(args):
     torch.set_float32_matmul_precision("highest")
     log = {}
-    if digest(args.model / "model.safetensors") != WEIGHTS:
-        raise ValueError("Unexpected source weights")
+    source_sha256 = verify_teacher(args.model)
     tok = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
     ids, meta = windows(args.train, TRAIN, tok, args.samples, args.length, args.seed)
     model, info = AutoModelForCausalLM.from_pretrained(
@@ -189,6 +188,7 @@ def build(args):
         model.config.save_pretrained(args.out)
         tok.save_pretrained(args.out)
     result = dict(
+        source_sha256=source_sha256,
         arm=args.arm,
         device=args.device,
         train=meta,

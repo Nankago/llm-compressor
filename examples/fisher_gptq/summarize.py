@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 from safetensors import safe_open
 
+QWEN4_MANIFEST = "6abb9b5dee4ee6083461cb19c5815848d48bb93fdbafae8017585ded4fbd3d04"
+
 
 def read(path):
     return json.loads(path.read_text())
@@ -51,10 +53,10 @@ def bits(d):
     return out
 
 
-def main(root, out):
+def main(root, out, seeds):
     report = {"seeds": {}, "quality": {}, "comparisons": {}, "runs": {}, "device": {}}
     rep_by_hash = {}
-    for seed in [42, 43, 44]:
+    for seed in seeds:
         panel = read(root / f"kl-{seed}.json")
         assert panel["positions"] == 6096 and panel["quality"]["bf16"]["kl"] == 0
         if "test" in report:
@@ -100,7 +102,9 @@ def main(root, out):
                     stored = s.setdefault(arm, b["teacher"])
                     assert stored == b["teacher"]
                 assert b["probe"]["samples"] == 128
-                assert b["packed_projections"] == 196
+                assert b["packed_projections"] == (
+                    252 if b.get("source_sha256") == QWEN4_MANIFEST else 196
+                )
         for c in ("A", "C"):
             primary = f"s{seed}-r1-"
             b = report["quality"][primary + "B"]
@@ -151,4 +155,8 @@ def main(root, out):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    main(
+        Path(sys.argv[1]),
+        Path(sys.argv[2]),
+        list(map(int, sys.argv[3:])) or [42, 43, 44],
+    )

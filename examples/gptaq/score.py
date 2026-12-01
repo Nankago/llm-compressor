@@ -13,7 +13,7 @@ from compressed_tensors.compressors.pack_quantized import (
     PackedQuantizationCompressor as Packed,
 )
 from compressed_tensors.quantization import QuantizationScheme
-from inputs import TEST, WEIGHTS, digest, windows
+from inputs import TEST, WEIGHTS, digest, verify_teacher, windows
 from safetensors import safe_open
 from transformers import AutoModelForCausalLM, AutoTokenizer, CompressedTensorsConfig
 
@@ -47,7 +47,8 @@ def load(path, device, quantized):
                 for key in f.keys()
                 if key.endswith(".weight_packed")
             ]
-            assert len(names) == 196
+            if len(names) != 7 * len(model.model.layers):
+                raise ValueError("Incomplete packed Qwen3 decoder")
             for name in names:
                 state = {
                     k: f.get_tensor(name + "." + k)
@@ -75,14 +76,15 @@ def main():
     p.add_argument("--length", type=int, default=128)
     p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     a = p.parse_args()
-    if digest(a.model / "model.safetensors") != WEIGHTS:
-        raise ValueError("Teacher checkpoint mismatch")
+    source_sha256 = verify_teacher(a.model)
     tok = AutoTokenizer.from_pretrained(a.model, local_files_only=True)
     ids, meta = windows(a.test, TEST, tok, a.samples, a.length, 7651)
     models = {"bf16": load(a.model, a.device, False)}
     builds = {}
     for path in a.candidates:
         record = json.loads((path / "build.json").read_text())
+        if record.get("source_sha256", WEIGHTS) != source_sha256:
+            raise ValueError("Candidate was built from a different teacher")
         if digest(path / "model.safetensors") != record["checkpoint_sha256"]:
             raise ValueError("Candidate checkpoint mismatch")
         builds[path.name] = record

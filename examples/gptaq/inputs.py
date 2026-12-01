@@ -1,6 +1,7 @@
 """Fixed article windows from the public WikiText-2 raw train and test splits."""
 
 import hashlib
+import json
 import random
 import re
 from pathlib import Path
@@ -17,6 +18,34 @@ TEST = "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
 def digest(path):
     with Path(path).open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def verify_teacher(path):
+    """Verify pinned BF16 weights and return their single-file or manifest digest."""
+    index = path / "model.safetensors.index.json"
+    if not index.exists():
+        actual = digest(path / "model.safetensors")
+        if actual != WEIGHTS:
+            raise ValueError("Unexpected single-file BF16 model")
+        return actual
+
+    digests = (
+        "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+        "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+        "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1",
+    )
+    shards = {
+        f"model-{i:05d}-of-00003.safetensors": sha
+        for i, sha in enumerate(digests, start=1)
+    }
+    names = set(json.loads(index.read_text())["weight_map"].values())
+    if names != set(shards) or (path / "model.safetensors").exists():
+        raise ValueError("Unexpected Qwen3-4B shard layout")
+    for name, expected in shards.items():
+        if digest(path / name) != expected:
+            raise ValueError(f"Unexpected Qwen3-4B shard: {name}")
+    manifest = json.dumps(shards, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(manifest).hexdigest()
 
 
 def windows(path, expected, tokenizer, count, length, seed):

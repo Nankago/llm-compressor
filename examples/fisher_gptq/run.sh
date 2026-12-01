@@ -17,14 +17,34 @@ build() {
         run "$label" "$here/build_fisher.py" --model "$MODEL" --train "$TRAIN" --out "$OUT/$label" --samples "$n" --length "$t" --arm "$arm" --seed "$seed"
     fi
 }
+score() {
+    local label=$1 samples=$2 length=$3
+    shift 3
+    local args=(--device cuda --model "$MODEL" --test "$TEST" --samples "$samples" --length "$length")
+    if [[ ${FISHER_SPLIT_KL:-0} == 1 ]]; then
+        local candidate name
+        local panels=()
+        for candidate in "$@"; do
+            name="$label-$(basename "$candidate")"
+            if [[ ! -f "$OUT/$name.json" ]]; then
+                run "$name" "$tools/score.py" "${args[@]}" --out "$OUT/$name.json" --candidates "$candidate"
+            fi
+            panels+=("$OUT/$name.json")
+        done
+        python "$here/merge_panels.py" "$OUT/$label.json" "${panels[@]}"
+    else
+        run "$label" "$tools/score.py" "${args[@]}" --out "$OUT/$label.json" --candidates "$@"
+    fi
+}
 if [[ ${1:-all} == smoke || ${1:-all} == all ]]; then
     for arm in A ones B C; do build "smoke-$arm" 42 "$arm" 4 64; done
     cmp "$OUT/smoke-A/model.safetensors" "$OUT/smoke-ones/model.safetensors"
-    run smoke-score "$tools/score.py" --device cuda --model "$MODEL" --test "$TEST" --samples 4 --length 64 --out "$OUT/smoke-score.json" --candidates "$OUT/smoke-A" "$OUT/smoke-ones" "$OUT/smoke-B" "$OUT/smoke-C"
+    score smoke-score 4 64 "$OUT/smoke-A" "$OUT/smoke-ones" "$OUT/smoke-B" "$OUT/smoke-C"
 fi
 if [[ ${1:-all} == formal || ${1:-all} == all ]]; then
     arms=(A B C)
-    for seed in 42 43 44; do
+    read -ra seeds <<< "${FISHER_SEEDS:-42 43 44}"
+    for seed in "${seeds[@]}"; do
         for rep in 1 2 3; do
             for off in 0 1 2; do
                 arm=${arms[$(((seed-42+rep-1+off)%3))]}
@@ -32,10 +52,10 @@ if [[ ${1:-all} == formal || ${1:-all} == all ]]; then
             done
         done
     done
-    for seed in 42 43 44; do
+    for seed in "${seeds[@]}"; do
         mapfile -t candidates < <(python "$here/unique.py" "$OUT" "$seed")
         if [[ ! -f "$OUT/kl-$seed.json" ]]; then
-            run "kl-$seed" "$tools/score.py" --device cuda --model "$MODEL" --test "$TEST" --out "$OUT/kl-$seed.json" --candidates "${candidates[@]}"
+            score "kl-$seed" 48 128 "${candidates[@]}"
         fi
         for candidate in "${candidates[@]}"; do
             key="arc-$(basename "$candidate")"

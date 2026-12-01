@@ -40,3 +40,16 @@ The optional CPU parity check runs both implementations against the same BF16 Qw
 ```bash
 python examples/fisher_gptq/check_qda.py --qda-src /path/to/qda-dc39a02/packages/qda-quant/src --model "$MODEL" --train "$TRAIN" --out "$OUT/qda-parity.json"
 ```
+
+## Qwen3-4B replication
+
+The single-seed replication uses the same train and test token hashes as Qwen3-0.6B at seed 42. The loader verifies the three BF16 shards and each of the 252 decoded projection weights. The split scoring mode evaluates one candidate alongside BF16, then checks that the teacher and article positions agree across candidates.
+
+```bash
+export MODEL=/path/to/Qwen3-4B
+export OUT=/path/to/fresh/fisher-4b-output FISHER_SEEDS=42 FISHER_SPLIT_KL=1
+export TRITON_CACHE_DIR="$OUT/triton" TORCHINDUCTOR_CACHE_DIR="$OUT/compiler"
+python -m pytest -q examples/fisher_gptq/test_panels.py
+bash examples/fisher_gptq/run.sh all
+python examples/fisher_gptq/summarize.py "$OUT" "$OUT/results-4b.json" 42
+```

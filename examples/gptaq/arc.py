@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pyarrow.parquet as pq
 import torch
-from inputs import digest
+from inputs import digest, verify_teacher
 from score import load
 from transformers import AutoTokenizer
 
@@ -90,7 +90,11 @@ def main():
                 row_ids=selected.tolist(),
                 correct_bits=np.packbits(correct, bitorder="little").tobytes().hex(),
                 elapsed_s=time.perf_counter() - start,
-                model_sha256=digest(args.model / "model.safetensors"),
+                model_sha256=(
+                    digest(args.model / "model.safetensors")
+                    if "quantization_config" in config
+                    else verify_teacher(args.model)
+                ),
             ),
             indent=2,
         )
