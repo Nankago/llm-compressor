@@ -1,6 +1,6 @@
 # Fisher-weighted W4A16 GPTQ
 
-[Qwen3-0.6B results and paired comparisons](RESULTS.md)
+[Qwen3-0.6B results and paired comparisons](RESULTS.md) · [Qwen3-4B replication and outlier](RESULTS-4B.md)
 
 TF32 is disabled for all three arms and for the FP64 hand-reference test.
 

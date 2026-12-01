@@ -1,6 +1,6 @@
 # Does Fisher weighting improve W4A16 GPTQ on Qwen3-0.6B?
 
-B reduced KL against stock by 3.38–4.85% across the three calibration seeds. Against shuffled Fisher weights it won twice, with only seed 43 excluding zero in the article-bootstrap interval. ARC-Easy changed by −160, −64 and +40 correct answers relative to stock. The matched build cost rose by a median 0.56–0.70 seconds per seed. Two KL wins against both controls triggered the prespecified single-seed 4B replication.
+B reduced KL against stock by 3.38–4.85% across the three calibration seeds. Against shuffled Fisher weights it won twice, with only seed 43 excluding zero in the article-bootstrap interval. ARC-Easy changed by −160, −64 and +40 correct answers relative to stock. The matched build cost rose by a median 0.56–0.70 seconds per seed. Two KL wins against both controls triggered the preselected seed-42 4B replication. Its point estimate favored B on KL, and B answered 6 fewer ARC questions than stock. [4B replication](RESULTS-4B.md)
 
 All 27 independent builds completed on one H100. A is stock GPTQ, B aligns teacher Fisher weights to the same token, and C assigns the same weight rows to other articles. Within each seed and arm the three exported safetensors had the same SHA-256. We scored each of the nine distinct exports once after reload.
 
