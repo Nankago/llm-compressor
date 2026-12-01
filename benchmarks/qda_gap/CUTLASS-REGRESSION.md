@@ -26,3 +26,21 @@ With pytest installed in the serving environment, the guarded negative control r
 ```bash
 W4AFP8_FIXTURE="$OUT/fixture.safetensors" "$VPY" -m pytest -q benchmarks/qda_gap/test_cutlass_rounding.py
 ```
+
+## Observed H100 results
+
+| Fixed input and reference weight | Layout | Measured output for code −3 | Measured output for code −4 | Closest of all 16 codes |
+|---|---|---:|---:|---:|
+| Column 7, −2.59375 | Whole | −2.140625 | −2.859375 | −4 |
+| Column 8, −2.5625 | Whole | −2.140625 | −2.859375 | −4 |
+| Column 8, −2.5625 | First K shard | −2.140625 | −3.000000 | −3 |
+
+Stock GPTQ selected −3 at both positions. Changing the scale context reverses the unique minimizer on column 8. The single-GPU test passed all 512 exact BF16 output checks. Running the standalone fault injection exited with status 1 and reported 254 mismatching outputs on the first 256-output comparison. The pytest entry point ran once and passed on H100. [Raw basis results](basis-regression.json)
+
+After one warmup, a separate torch.profiler/CUPTI trace associated the two dispatcher calls with two SM90 CUTLASS device kernel launches. Both used the same mixed-input `MainloopSm90TmaGmmaRmemAWarpSpecializedMixedInput` with E4M3 MMA and a BF16 epilogue. CUDA correlation IDs were 1869 (whole) and 3833 (shard). The JSON includes the complete device symbol. [CUPTI evidence](cutlass-dispatch.json)
+
+```bash
+"$VPY" benchmarks/qda_gap/profile_cutlass.py "$OUT/fixture.safetensors" "$OUT/dispatch.trace.json" "$OUT/dispatch.json"
+```
+
+The corresponding two-rank Qwen3-0.6B experiment evaluates stock RTN, whole-layer RTN reselection and rank-local RTN reselection in the same vLLM configuration. [Full-model TP=2 comparison and reproduction](TP2-RESULTS.md)

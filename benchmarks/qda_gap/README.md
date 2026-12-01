@@ -1,5 +1,7 @@
 # Dense W4AFP8 GPTQ for the Hopper CUTLASS kernel
 
+The follow-up on this branch includes an automated two-column [CUTLASS regression](CUTLASS-REGRESSION.md) and a [full-model Qwen3-0.6B RTN comparison on two H100s](TP2-RESULTS.md).
+
 **Decision.** Expose kernel-aware INT4 selection as an opt-in experiment tied to the target serving layout. The stock quantizer and the served GEMM disagree on a reproducible weight. Changing GPTQ to use the served reconstruction lowered exact held-out KL on two Qwen3 sizes. ARC-Easy accuracy moved in opposite directions even on one model when only the calibration sample changed. Recomputing the factors for two-way row-parallel shards changes 3.36% of the RTN codes in real Qwen3-0.6B output and down projections.
 
 ## Candidate screen
