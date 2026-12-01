@@ -59,3 +59,8 @@ diagnose|all)
     done
     ;;
 esac
+case ${1:-all} in
+audit|all)
+    run audit "$here/audit_w4a8.py" --model "$MODEL" --test "$TEST" --candidates "$OUT/smoke-A" "$OUT/smoke-B" "$OUT/smoke-C" --out "$OUT/audit.json"
+    ;;
+esac

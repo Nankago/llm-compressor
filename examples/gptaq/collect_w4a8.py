@@ -2,9 +2,14 @@
 
 import argparse
 import json
+import math
+import platform
+import subprocess
+from importlib.metadata import version
 from pathlib import Path
 
 import numpy as np
+import torch
 
 
 def read(path):
@@ -13,6 +18,35 @@ def read(path):
 
 def summarize(root):
     output = {"groups": {}, "comparisons": {}, "phases_seed42": {}, "gpu": {}}
+    output["provenance"] = {
+        "base": "aa1bda3570dc261e8c39c2825238a39cf61ff950",
+        "experiment_code": subprocess.check_output(
+            ["git", "log", "-1", "--format=%H", "--", "examples/gptaq/activation.py"],
+            text=True,
+        ).strip(),
+        "model": "Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca",
+        "wiki": "Salesforce/wikitext@b08601e04326c79dfdd32d625aee71d232d685c3",
+        "arc": "allenai/ai2_arc@210d026faf9955653af8916fad021475a3f00453",
+        "python": platform.python_version(),
+        "cuda_runtime": torch.version.cuda,
+        "packages": {
+            k: version(k)
+            for k in (
+                "torch",
+                "triton",
+                "transformers",
+                "compressed-tensors",
+                "huggingface-hub",
+                "accelerate",
+                "numpy",
+                "safetensors",
+                "pyarrow",
+                "tokenizers",
+                "nvidia-ml-py",
+                "loguru",
+            )
+        },
+    }
     for guard in sorted(root.glob("*.device.json")):
         d = read(guard)
         if d["foreign"] or d["exit"]:
@@ -20,6 +54,19 @@ def summarize(root):
         output["gpu"][guard.name.removesuffix(".device.json")] = {
             k: d[k] for k in ("gpu", "before", "after", "foreign", "exit", "elapsed_s")
         }
+
+    uuids = {g["gpu"] for g in output["gpu"].values()}
+    assert len(uuids) == 1
+    output["provenance"]["gpu_name_and_driver"] = subprocess.check_output(
+        [
+            "nvidia-smi",
+            "-i",
+            next(iter(uuids)),
+            "--query-gpu=name,driver_version",
+            "--format=csv,noheader",
+        ],
+        text=True,
+    ).strip()
 
     def build(name):
         b = read(root / name / "build.json")
@@ -65,6 +112,8 @@ def summarize(root):
             reps = [name] if tag == "smoke" else [name, "r2-" + name, "r3-" + name]
             for rep in reps:
                 trial = build(rep)
+                assert trial["train"] == b["train"] and trial["alpha"] == b["alpha"]
+                assert trial["float_prefix"] == b["float_prefix"]
                 row["runs"].append(
                     {
                         k: trial[k]
@@ -116,6 +165,11 @@ def summarize(root):
                 good, bad = bits(fitted), bits(control)
                 pair["won"] = int(((good == 1) & (bad == 0)).sum())
                 pair["lost"] = int(((good == 0) & (bad == 1)).sum())
+                n = pair["won"] + pair["lost"]
+                tail = min(pair["won"], pair["lost"])
+                pair["mcnemar_p"] = min(
+                    1.0, 2 * sum(math.comb(n, j) for j in range(tail + 1)) / 2**n
+                )
                 pair["build_deltas_s"] = [
                     a["quantization_s"] - b["quantization_s"]
                     for a, b in zip(fitted["runs"], control["runs"], strict=True)
@@ -143,6 +197,7 @@ def summarize(root):
             "checkpoint_matches_primary": build(d.name)["checkpoint_sha256"]
             == output["groups"]["s42-" + arm]["checkpoint_sha256"],
         }
+    output["reload_audit"] = read(root / "audit.json")
     return output
 
 

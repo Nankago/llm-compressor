@@ -1,5 +1,7 @@
 # GPTAQ and QuantEase on pretrained Qwen3-0.6B
 
+For the paired GPU experiment with quantized weights and activations, see [Dynamic W4A8 on Qwen3-0.6B](W4A8.md).
+
 A QDA-style GPTAQ refit reduced held-out full-vocabulary KL by 13.6–15.0% relative to GPTQ at 32,768 calibration tokens across two seeds. It cost 61–90 additional CPU seconds per build. ARC-Easy moved in opposite directions. The existing floating-point-prefix control improved ARC at both seeds and built faster. These results support a focused discussion of upstream GPTAQ support and leave task-level benefit unresolved. One fixed-grid QuantEase sweep worked through the native OneShot recipe and exporter, but added cost without a consistent quality gain.
 
 ## Long calibration
