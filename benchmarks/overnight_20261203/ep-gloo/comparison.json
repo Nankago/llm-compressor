@@ -1,0 +1,190 @@
+{
+  "stats": {
+    "experts.0.hessian": {
+      "shape": [
+        32,
+        32
+      ],
+      "dtype": "torch.float32",
+      "max_abs_diff": 0.0,
+      "byte_equal": true
+    },
+    "experts.0.samples": {
+      "shape": [],
+      "dtype": "torch.float32",
+      "max_abs_diff": 0.0,
+      "byte_equal": true,
+      "count": 4
+    },
+    "experts.0.scale": {
+      "shape": [
+        32,
+        2
+      ],
+      "dtype": "torch.float32",
+      "max_abs_diff": 0.0,
+      "byte_equal": true
+    },
+    "experts.0.zero": {
+      "shape": [
+        32,
+        2
+      ],
+      "dtype": "torch.int8",
+      "max_abs_diff": 0.0,
+      "byte_equal": true
+    },
+    "experts.1.hessian": {
+      "shape": [
+        32,
+        32
+      ],
+      "dtype": "torch.float32",
+      "max_abs_diff": 0.0,
+      "byte_equal": true
+    },
+    "experts.1.samples": {
+      "shape": [],
+      "dtype": "torch.float32",
+      "max_abs_diff": 0.0,
+      "byte_equal": true,
+      "count": 4
+    },
+    "experts.1.scale": {
+      "shape": [
+        32,
+        2
+      ],
+      "dtype": "torch.float32",
+      "max_abs_diff": 0.0,
+      "byte_equal": true
+    },
+    "experts.1.zero": {
+      "shape": [
+        32,
+        2
+      ],
+      "dtype": "torch.int8",
+      "max_abs_diff": 0.0,
+      "byte_equal": true
+    },
+    "shared.hessian": {
+      "shape": [
+        32,
+        32
+      ],
+      "dtype": "torch.float32",
+      "max_abs_diff": 3.0517578125e-05,
+      "byte_equal": false
+    },
+    "shared.samples": {
+      "shape": [],
+      "dtype": "torch.float32",
+      "max_abs_diff": 0.0,
+      "byte_equal": true,
+      "count": 5
+    },
+    "shared.scale": {
+      "shape": [
+        32,
+        2
+      ],
+      "dtype": "torch.float32",
+      "max_abs_diff": 0.0,
+      "byte_equal": true
+    },
+    "shared.zero": {
+      "shape": [
+        32,
+        2
+      ],
+      "dtype": "torch.int8",
+      "max_abs_diff": 0.0,
+      "byte_equal": true
+    }
+  },
+  "export": {
+    "experts.0.weight_packed": {
+      "shape": [
+        32,
+        4
+      ],
+      "dtype": "torch.int32",
+      "max_abs_diff": 0.0,
+      "byte_equal": true
+    },
+    "experts.0.weight_scale": {
+      "shape": [
+        32,
+        2
+      ],
+      "dtype": "torch.float32",
+      "max_abs_diff": 0.0,
+      "byte_equal": true
+    },
+    "experts.0.weight_shape": {
+      "shape": [
+        2
+      ],
+      "dtype": "torch.int64",
+      "max_abs_diff": 0.0,
+      "byte_equal": true
+    },
+    "experts.1.weight_packed": {
+      "shape": [
+        32,
+        4
+      ],
+      "dtype": "torch.int32",
+      "max_abs_diff": 0.0,
+      "byte_equal": true
+    },
+    "experts.1.weight_scale": {
+      "shape": [
+        32,
+        2
+      ],
+      "dtype": "torch.float32",
+      "max_abs_diff": 0.0,
+      "byte_equal": true
+    },
+    "experts.1.weight_shape": {
+      "shape": [
+        2
+      ],
+      "dtype": "torch.int64",
+      "max_abs_diff": 0.0,
+      "byte_equal": true
+    },
+    "shared.weight_packed": {
+      "shape": [
+        32,
+        4
+      ],
+      "dtype": "torch.int32",
+      "max_abs_diff": 0.0,
+      "byte_equal": true
+    },
+    "shared.weight_scale": {
+      "shape": [
+        32,
+        2
+      ],
+      "dtype": "torch.float32",
+      "max_abs_diff": 0.0,
+      "byte_equal": true
+    },
+    "shared.weight_shape": {
+      "shape": [
+        2
+      ],
+      "dtype": "torch.int64",
+      "max_abs_diff": 0.0,
+      "byte_equal": true
+    }
+  },
+  "routed_tokens": {
+    "expert0": 66,
+    "expert1": 39
+  }
+}
