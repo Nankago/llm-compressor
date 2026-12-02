@@ -1,0 +1,28 @@
+{
+  "source": "a44971474b08ce54095ab4661ebe3ea267226973",
+  "module": "/gemini-0/space/private/lmx/temp-restore/Vllm-Omni/overnight-3591-head/src/llmcompressor/__init__.py",
+  "device": "cpu",
+  "threads": 8,
+  "gpu": null,
+  "model_sha256": {
+    "model-00001-of-00002.safetensors": "6933b6375074dc6cc4c0b98c9e126cd5fc899ef0cd80db0a932a232c6393c9cd",
+    "model-00002-of-00002.safetensors": "271870f88e36f28ca87e86e11fa971b0b3e268fb9ac4495d42c66fdd1bc9d060"
+  },
+  "token_sha256": "9784cb0bc0b32cfa39a4714d5e5270f376993cc219cc37ebb258b7977f65cc6d",
+  "groups_sha256": "ff936d8c4d6ecb7e5c13c5f7bcad1cf1dbf996eb5940dbbaca7b5d839861aaa8",
+  "groups": 25,
+  "model_revision": "408b6e90baab8cf24f4aa9f8e19703ffa0a53b29",
+  "load_and_linearize_s": 1.654163516126573,
+  "oneshot_s": 1167.8978608446196,
+  "allocated_bytes": null,
+  "reserved_bytes": null,
+  "export_s": 3.6121949581429362,
+  "versions": {
+    "torch": "2.14.0a0+4fdf77b940.nv26.8.63802676",
+    "transformers": "5.24.0",
+    "compressed-tensors": "0.20.2a20261103",
+    "accelerate": "1.16.0",
+    "datasets": "5.0.1",
+    "safetensors": "0.8.0"
+  }
+}

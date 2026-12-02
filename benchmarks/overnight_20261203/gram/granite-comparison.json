@@ -1,0 +1,29 @@
+{
+  "tensors": 7274,
+  "tensor_manifest_sha256": "de9abd92f72f154b0d2d04a141aa9192724e67f4a0175a0819a7fbb5f7ac625c",
+  "mismatch": [],
+  "left_files": {
+    "model.safetensors": "9480e21612ee737907cea8dbad5cc46dc8f0a4cbafa7ba90cc98f146c6ff12e8"
+  },
+  "right_files": {
+    "model.safetensors": "9480e21612ee737907cea8dbad5cc46dc8f0a4cbafa7ba90cc98f146c6ff12e8"
+  },
+  "groups": {
+    "weight": {
+      "count": 74,
+      "sha256": "2b56908683338de2f52ca17de0443b5b9234c9b4c6f7b33d96157cb2aae493e8"
+    },
+    "weight_packed": {
+      "count": 2400,
+      "sha256": "f59a5aeea755a97afbd1cdf6ad032278ea688df6e9465dfb8354b79202c6f2ae"
+    },
+    "weight_scale": {
+      "count": 2400,
+      "sha256": "eab00c73a479cb198d5b49649555e8374869a8cef9e24f4c5de89f813b291bf8"
+    },
+    "weight_shape": {
+      "count": 2400,
+      "sha256": "b90e1969f2fefb31d375cb716d3a6c2358d35aa6ad97eaa4ce14b5abf9872a00"
+    }
+  }
+}
