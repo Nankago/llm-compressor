@@ -1,0 +1,259 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "model_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "script_sha256": "1092b1838dc7169f4a073c419ee3dd8fb20d8435a50a22a9c9e6f79a9a4a1637",
+  "token_ids_sha256": "665551893631b071ff36e04f8ac3f04441e00cabd9f381e4449d565438593cc4",
+  "num_tokens": 137,
+  "python": "3.12.3",
+  "versions": {
+    "torch": "2.13.0",
+    "numpy": "2.3.5",
+    "transformers": "5.19.0",
+    "safetensors": "0.8.0"
+  },
+  "cpu_threads": 2,
+  "seed": 421,
+  "lloyd_steps": 8,
+  "depth": 2,
+  "centroids": 64,
+  "rows": [
+    {
+      "layer": "model.layers.0.self_attn.q_proj",
+      "method": "qet",
+      "shape": [
+        2048,
+        1024
+      ],
+      "input_sha256": "60588f0237e9135ff4a1b71042beef962f24f47bffe75d7a515806d23f84e800",
+      "source_weight_sha256_fp32": "af66f4cd229206bfefa3e460a300322ab951ba161598c132034b5de2cb7fd795",
+      "component_bytes": {
+        "header": 16,
+        "codebook": 131072,
+        "position_maps": 262144,
+        "codes": 786432
+      },
+      "total_bytes": 1179664,
+      "bits_per_weight": 4.50006103515625,
+      "weight_mse": 2.1143470803508535e-05,
+      "output_mse": 0.002205045660957694,
+      "output_relative_rms": 0.12544725931370038,
+      "encode_ms": [
+        1224.510433152318,
+        1196.1022345349193,
+        1190.969661809504
+      ],
+      "decode_ms": [
+        74.00782685726881,
+        66.335029900074,
+        65.0853281840682,
+        71.94335013628006,
+        77.04927027225494,
+        69.4648353382945,
+        72.27394077926874,
+        73.06813634932041,
+        69.45333071053028
+      ],
+      "encode_median_ms": 1196.1022345349193,
+      "decode_median_ms": 71.94335013628006,
+      "payload_sha256": "d434f80c2fde11515e33b8dc287547f3810ff2215ccfbe6f0153cc38431dd828"
+    },
+    {
+      "layer": "model.layers.0.self_attn.q_proj",
+      "method": "rtn",
+      "shape": [
+        2048,
+        1024
+      ],
+      "input_sha256": "60588f0237e9135ff4a1b71042beef962f24f47bffe75d7a515806d23f84e800",
+      "source_weight_sha256_fp32": "af66f4cd229206bfefa3e460a300322ab951ba161598c132034b5de2cb7fd795",
+      "component_bytes": {
+        "header": 16,
+        "scales": 131072,
+        "codes": 1048576
+      },
+      "total_bytes": 1179664,
+      "bits_per_weight": 4.50006103515625,
+      "weight_mse": 9.798212886380497e-06,
+      "output_mse": 0.00046136780292727053,
+      "output_relative_rms": 0.05738204554222408,
+      "encode_ms": [
+        57.124956510961056,
+        57.41379037499428,
+        58.36826656013727
+      ],
+      "decode_ms": [
+        55.74881099164486,
+        55.078775621950626,
+        56.044863536953926,
+        54.0118096396327,
+        54.51148934662342,
+        53.931355476379395,
+        54.21529244631529,
+        54.55368850380182,
+        54.13632653653622
+      ],
+      "encode_median_ms": 57.41379037499428,
+      "decode_median_ms": 54.51148934662342,
+      "payload_sha256": "b2d4c5b7ae98b8d5308b8e3a631b434a3117f68a6fea03886d2e6323fe4c8ff8"
+    },
+    {
+      "layer": "model.layers.13.self_attn.k_proj",
+      "method": "qet",
+      "shape": [
+        1024,
+        1024
+      ],
+      "input_sha256": "882f7fbf31e9bd7a23d73470ef5ab551c99b931cece0a68591b6af3b4ccb24b4",
+      "source_weight_sha256_fp32": "8117558293cbc54c057b3edaa350a2d4902800a3c37279ef6b0aef125f552630",
+      "component_bytes": {
+        "header": 16,
+        "codebook": 131072,
+        "position_maps": 131072,
+        "codes": 393216
+      },
+      "total_bytes": 655376,
+      "bits_per_weight": 5.0001220703125,
+      "weight_mse": 1.087230793928029e-05,
+      "output_mse": 0.029728321358561516,
+      "output_relative_rms": 0.0652193562418356,
+      "encode_ms": [
+        623.1887247413397,
+        619.8937948793173,
+        714.0233498066664
+      ],
+      "decode_ms": [
+        31.07154741883278,
+        31.191562302410603,
+        31.183873303234577,
+        31.127193942666054,
+        31.04133252054453,
+        37.475080229341984,
+        31.329065561294556,
+        31.54159989207983,
+        31.72647301107645
+      ],
+      "encode_median_ms": 623.1887247413397,
+      "decode_median_ms": 31.191562302410603,
+      "payload_sha256": "0e3587f56a3e81e9ce554592805afb43de02e528bf2c5e6aa1a1364405afb0d1"
+    },
+    {
+      "layer": "model.layers.13.self_attn.k_proj",
+      "method": "rtn",
+      "shape": [
+        1024,
+        1024
+      ],
+      "input_sha256": "882f7fbf31e9bd7a23d73470ef5ab551c99b931cece0a68591b6af3b4ccb24b4",
+      "source_weight_sha256_fp32": "8117558293cbc54c057b3edaa350a2d4902800a3c37279ef6b0aef125f552630",
+      "component_bytes": {
+        "header": 16,
+        "scales": 131072,
+        "codes": 524288
+      },
+      "total_bytes": 655376,
+      "bits_per_weight": 5.0001220703125,
+      "weight_mse": 4.3799659579235595e-06,
+      "output_mse": 0.0109922019764781,
+      "output_relative_rms": 0.03965826076770645,
+      "encode_ms": [
+        28.283041901886463,
+        26.788181625306606,
+        26.95839013904333
+      ],
+      "decode_ms": [
+        25.687236338853836,
+        25.457900017499924,
+        26.309086941182613,
+        25.628977455198765,
+        25.558456778526306,
+        24.991905316710472,
+        24.588676169514656,
+        24.3932893499732,
+        24.460073560476303
+      ],
+      "encode_median_ms": 26.95839013904333,
+      "decode_median_ms": 25.457900017499924,
+      "payload_sha256": "b962deeeab2e30d2ed9ed02a77e95a8ec1439cbe0c5e047b9a797b0a226e3dc4"
+    },
+    {
+      "layer": "model.layers.27.mlp.down_proj",
+      "method": "qet",
+      "shape": [
+        1024,
+        3072
+      ],
+      "input_sha256": "230fe6fe27cecfe900e76ace66b7f06f3383ddb388e07dc28ee7b13c056aa53e",
+      "source_weight_sha256_fp32": "2c392668937161fcd8fdc454403dfc3829cbe2afb40b3a8216d09847f6909e1b",
+      "component_bytes": {
+        "header": 16,
+        "codebook": 393216,
+        "position_maps": 393216,
+        "codes": 1179648
+      },
+      "total_bytes": 1966096,
+      "bits_per_weight": 5.000040690104167,
+      "weight_mse": 1.035969762597233e-05,
+      "output_mse": 1.743169903755188,
+      "output_relative_rms": 0.08552835983980944,
+      "encode_ms": [
+        1913.6559329926968,
+        1902.3635163903236,
+        1887.4636394903064
+      ],
+      "decode_ms": [
+        130.2506010979414,
+        118.68431139737368,
+        113.700938411057,
+        114.45333436131477,
+        116.49098061025143,
+        115.81276077777147,
+        146.12474385648966,
+        128.59076261520386,
+        114.10873476415873
+      ],
+      "encode_median_ms": 1902.3635163903236,
+      "decode_median_ms": 116.49098061025143,
+      "payload_sha256": "0ae0035bb85f01303809f5a9ca48d0f37c90582afc02006cf975de3815868498"
+    },
+    {
+      "layer": "model.layers.27.mlp.down_proj",
+      "method": "rtn",
+      "shape": [
+        1024,
+        3072
+      ],
+      "input_sha256": "230fe6fe27cecfe900e76ace66b7f06f3383ddb388e07dc28ee7b13c056aa53e",
+      "source_weight_sha256_fp32": "2c392668937161fcd8fdc454403dfc3829cbe2afb40b3a8216d09847f6909e1b",
+      "component_bytes": {
+        "header": 16,
+        "scales": 393216,
+        "codes": 1572864
+      },
+      "total_bytes": 1966096,
+      "bits_per_weight": 5.000040690104167,
+      "weight_mse": 5.722033620259026e-06,
+      "output_mse": 1.0173518657684326,
+      "output_relative_rms": 0.06533951058294439,
+      "encode_ms": [
+        108.53847023099661,
+        106.12908843904734,
+        509.61635634303093
+      ],
+      "decode_ms": [
+        100.90251173824072,
+        105.51039595156908,
+        111.55153810977936,
+        110.98720040172338,
+        103.62395457923412,
+        106.8039620295167,
+        102.30183694511652,
+        102.81143710017204,
+        102.49950550496578
+      ],
+      "encode_median_ms": 108.53847023099661,
+      "decode_median_ms": 103.62395457923412,
+      "payload_sha256": "e70517d13d30792fc6e6a0d82c9210cf34bd759523ce2d0aaf9591ae540f5ff5"
+    }
+  ]
+}
