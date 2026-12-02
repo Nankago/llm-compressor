@@ -1,0 +1,18 @@
+{
+  "total": 2376,
+  "evaluated": 8,
+  "correct": 7,
+  "row_ids": [
+    59,
+    798,
+    837,
+    951,
+    1084,
+    1922,
+    2110,
+    2354
+  ],
+  "correct_bits": "fb",
+  "elapsed_s": 1.0243072044104338,
+  "model_sha256": "49d747a707b6d7fd28b6d75ef8b2eb5f96757e12b35985a6668fa1486b91b3b8"
+}

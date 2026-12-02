@@ -1,0 +1,84 @@
+{
+  "seed": 42,
+  "eval_tools_sha": "44bbaa212febe9549df5a53a042204401410e609",
+  "device": "cpu",
+  "windows": {
+    "seed": 7651,
+    "shape": [
+      2,
+      32
+    ],
+    "sha256": "761d7591ae669e7c91476aae8fd70340ca7b5baec46d90198cab9ae127dfdc7a",
+    "article_and_offset": [
+      [
+        991,
+        523
+      ],
+      [
+        3841,
+        467
+      ]
+    ]
+  },
+  "next_token_positions": 62,
+  "corpus_predictions": 64,
+  "ppl_token_cap": 65,
+  "metrics": {
+    "BF16": {
+      "kl_nats": 0.0,
+      "wikitext_corpus_ppl": 47.075166609598696,
+      "wikitext_panel_ppl": 242.11317635716614,
+      "window_kl_nll": [
+        [
+          0.0,
+          5.391666597897006
+        ],
+        [
+          0.0,
+          5.587143977563227
+        ]
+      ],
+      "arc_correct": 7,
+      "arc_evaluated": 8
+    },
+    "A": {
+      "kl_nats": 0.5290023239314412,
+      "wikitext_corpus_ppl": 63.45632721730452,
+      "wikitext_panel_ppl": 418.38012871177847,
+      "window_kl_nll": [
+        [
+          0.5543291189961174,
+          5.8776956546691155
+        ],
+        [
+          0.503675528866765,
+          6.195085181539217
+        ]
+      ],
+      "arc_correct": 7,
+      "arc_evaluated": 8
+    },
+    "B": {
+      "kl_nats": 0.5290023239314412,
+      "wikitext_corpus_ppl": 63.45632721730452,
+      "wikitext_panel_ppl": 418.38012871177847,
+      "window_kl_nll": [
+        [
+          0.5543291189961174,
+          5.8776956546691155
+        ],
+        [
+          0.503675528866765,
+          6.195085181539217
+        ]
+      ],
+      "arc_correct": 7,
+      "arc_evaluated": 8
+    }
+  },
+  "export_comparison": {
+    "tensor_keys": 702,
+    "changed_keys": [],
+    "different_packed_int32_words": 0
+  }
+}

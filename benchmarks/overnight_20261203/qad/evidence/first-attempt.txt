@@ -1,0 +1,21 @@
+W1203 00:37:53.859000 3702585 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1203 00:37:53.895000 3702585 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+2026-12-03T00:37:57.8545 | get_main_device | WARNING - No accelerator available! Compressing model on CPU instead
+2026-12-03T00:37:57.9433 | get_main_device | WARNING - No accelerator available! Compressing model on CPU instead
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 11119.59it/s]
+Dispatching model:   0%|          | 0/427 [00:00<?, ?it/s]Dispatching model: 100%|██████████| 427/427 [00:00<00:00, 46167.29it/s]
+Plese run `pip install -U fla-core einops tiktoken`
+[transformers] The `check_model_inputs` decorator is deprecated in favor of `merge_with_config_defaults`.
+Traceback (most recent call last):
+  File "/tmp/qad-overnight-20261203/source/build.py", line 166, in <module>
+    main()
+  File "/tmp/qad-overnight-20261203/source/build.py", line 69, in main
+    quantizer = GPTQModifier(
+                ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/pydantic/main.py", line 263, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for GPTQModifier
+scheme
+  Value error, `scheme` must either be a preset scheme name or a dictionary of preset scheme names [type=value_error, input_value={'weights': {'num_bits': ...': 'memoryless_minmax'}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error

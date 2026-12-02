@@ -1,0 +1,70 @@
+{
+  "source_sha": "a44971474b08ce54095ab4661ebe3ea267226973",
+  "seed": 42,
+  "train": {
+    "seed": 42,
+    "shape": [
+      4,
+      32
+    ],
+    "sha256": "aa6eb1e86fbe770a63675d56257a21736dd9b20e42e37f24fff88401035484da",
+    "article_and_offset": [
+      [
+        24825,
+        834
+      ],
+      [
+        21363,
+        1355
+      ],
+      [
+        23519,
+        2222
+      ],
+      [
+        29772,
+        954
+      ]
+    ]
+  },
+  "init_grid_sha256": "5a1fb17b0fd6aa38c264b360e6ae82784ac2aedc1967918bd028deec1bd2cac3",
+  "teacher_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "scheme": {
+    "targets": [
+      "Linear"
+    ],
+    "weights": {
+      "num_bits": 4,
+      "type": "int",
+      "symmetric": true,
+      "strategy": "group",
+      "group_size": 128,
+      "observer": "memoryless_minmax"
+    }
+  },
+  "device": "cpu",
+  "arm": "B",
+  "snapshot": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "eval_tools_sha": "44bbaa212febe9549df5a53a042204401410e609",
+  "packages": {
+    "torch": "2.14.0a0+4fdf77b940.nv26.8.63802676",
+    "transformers": "5.24.0",
+    "compressed-tensors": "0.20.2a20261103",
+    "datasets": "5.0.1"
+  },
+  "gpu_name": null,
+  "grid_projections": 196,
+  "packed_projections": 196,
+  "reload_logits_shape": [
+    1,
+    32,
+    151936
+  ],
+  "load_s": 0.9143192376941442,
+  "oneshot_s": 79.42193683795631,
+  "export_s": 1.2996378475800157,
+  "reload_s": 0.7436481798067689,
+  "peak_allocated_bytes": null,
+  "peak_reserved_bytes": null,
+  "checkpoint_sha256": "49d747a707b6d7fd28b6d75ef8b2eb5f96757e12b35985a6668fa1486b91b3b8"
+}

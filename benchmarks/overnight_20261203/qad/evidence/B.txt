@@ -1,0 +1,762 @@
+W1203 00:40:54.726000 3723822 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1203 00:40:54.757000 3723822 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+2026-12-03T00:40:58.3543 | get_main_device | WARNING - No accelerator available! Compressing model on CPU instead
+2026-12-03T00:40:58.4041 | get_main_device | WARNING - No accelerator available! Compressing model on CPU instead
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 11741.77it/s]
+Dispatching model:   0%|          | 0/427 [00:00<?, ?it/s]Dispatching model: 100%|██████████| 427/427 [00:00<00:00, 44403.43it/s]
+Plese run `pip install -U fla-core einops tiktoken`
+[transformers] The `check_model_inputs` decorator is deprecated in favor of `merge_with_config_defaults`.
+2026-12-03T00:41:01.3676 | reset | INFO - Compression lifecycle reset
+2026-12-03T00:41:01.3740 | from_modifiers | INFO - Creating recipe from modifiers
+2026-12-03T00:41:01.3764 | get_main_device | WARNING - No accelerator available! Compressing model on CPU instead
+2026-12-03T00:41:01.3876 | get_main_device | WARNING - No accelerator available! Compressing model on CPU instead
+2026-12-03T00:41:01.3948 | _log_observer_default_override | INFO - Overriding default weight observer 'imatrix_mse' with 'memoryless_minmax'
+Applying quantization config:   0%|          | 0/196 [00:00<?, ?it/s]Applying quantization config: 100%|██████████| 196/196 [00:00<00:00, 8555.71it/s]
+2026-12-03T00:41:01.4278 | initialize | INFO - Compression lifecycle initialized for 2 modifiers
+2026-12-03T00:41:01.4280 | get_main_device | WARNING - No accelerator available! Compressing model on CPU instead
+W1203 00:41:01.456000 3723822 torch/fx/_symbolic_trace.py:56] is_fx_tracing will return true for both fx.symbolic_trace and torch.export. Please use is_fx_tracing_symbolic_tracing() for specifically fx.symbolic_trace or torch.compiler.is_compiling() for specifically torch.export/compile.
+$WORKSPACE/overnight-3591-head/src/llmcompressor/pipelines/sequential/helpers.py:864: FutureWarning: Found persistent modules outside of subgraphs. This feature will be deprecated in a future release.
+  return func(*args, **kwargs)
+Preparing cache:   0%|          | 0/4 [00:00<?, ?it/s]Preparing cache: 100%|██████████| 4/4 [00:00<00:00, 3927.25it/s]
+(1/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](1/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 525.54it/s]
+(2/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](2/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 52.66it/s]
+2026-12-03T00:41:01.6162 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.self_attn.q_proj']
+2026-12-03T00:41:01.8456 | GPTQ | METRIC - time 0.23s
+2026-12-03T00:41:01.8458 | GPTQ | METRIC - error 1.18
+2026-12-03T00:41:01.8481 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.self_attn.k_proj']
+2026-12-03T00:41:02.0055 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:02.0057 | GPTQ | METRIC - error 0.50
+2026-12-03T00:41:02.0074 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.self_attn.v_proj']
+2026-12-03T00:41:02.1757 | GPTQ | METRIC - time 0.17s
+2026-12-03T00:41:02.1759 | GPTQ | METRIC - error 0.37
+2026-12-03T00:41:02.1777 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.self_attn.o_proj']
+2026-12-03T00:41:02.5747 | GPTQ | METRIC - time 0.39s
+2026-12-03T00:41:02.5748 | GPTQ | METRIC - error 0.12
+2026-12-03T00:41:02.5772 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.mlp.gate_proj']
+2026-12-03T00:41:02.9012 | GPTQ | METRIC - time 0.32s
+2026-12-03T00:41:02.9014 | GPTQ | METRIC - error 12.33
+2026-12-03T00:41:02.9045 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.mlp.up_proj']
+2026-12-03T00:41:03.2207 | GPTQ | METRIC - time 0.31s
+2026-12-03T00:41:03.2209 | GPTQ | METRIC - error 6.22
+2026-12-03T00:41:03.2241 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.mlp.down_proj']
+2026-12-03T00:41:03.9797 | GPTQ | METRIC - time 0.74s
+2026-12-03T00:41:03.9799 | GPTQ | METRIC - error 0.13
+2026-12-03T00:41:03.9849 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.0
+2026-12-03T00:41:04.0827 | _train_with_validation | INFO - QAD model.layers.0 initial validation MSE 2.270515e-05
+2026-12-03T00:41:04.3497 | _train_with_validation | INFO - QAD model.layers.0 epoch 1 validation MSE 2.270515e-05, best 2.270515e-05
+2026-12-03T00:41:04.4513 | _apply_distillation | INFO - QAD model.layers.0: 3 updates over 1 epochs; train MSE 2.481790e-05 -> 2.481790e-05, final validation MSE 2.270515e-05
+2026-12-03T00:41:04.4632 | get_module_device | WARNING - Unable to get execution device of MemorylessMinMaxObserver(), falling back to CPU
+(3/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](3/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 60.28it/s]
+2026-12-03T00:41:04.5377 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.self_attn.q_proj']
+2026-12-03T00:41:04.7671 | GPTQ | METRIC - time 0.23s
+2026-12-03T00:41:04.7673 | GPTQ | METRIC - error 0.44
+2026-12-03T00:41:04.7696 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.self_attn.k_proj']
+2026-12-03T00:41:04.9287 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:04.9289 | GPTQ | METRIC - error 0.20
+2026-12-03T00:41:04.9305 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.self_attn.v_proj']
+2026-12-03T00:41:05.0899 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:05.0900 | GPTQ | METRIC - error 0.19
+2026-12-03T00:41:05.0917 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.self_attn.o_proj']
+2026-12-03T00:41:05.4683 | GPTQ | METRIC - time 0.37s
+2026-12-03T00:41:05.4685 | GPTQ | METRIC - error 0.05
+2026-12-03T00:41:05.4709 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.mlp.gate_proj']
+2026-12-03T00:41:05.7885 | GPTQ | METRIC - time 0.32s
+2026-12-03T00:41:05.7887 | GPTQ | METRIC - error 86.81
+2026-12-03T00:41:05.7918 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.mlp.up_proj']
+2026-12-03T00:41:06.0995 | GPTQ | METRIC - time 0.31s
+2026-12-03T00:41:06.0997 | GPTQ | METRIC - error 25.97
+2026-12-03T00:41:06.1028 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.mlp.down_proj']
+2026-12-03T00:41:06.8574 | GPTQ | METRIC - time 0.74s
+2026-12-03T00:41:06.8576 | GPTQ | METRIC - error 0.17
+2026-12-03T00:41:06.8627 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.1
+2026-12-03T00:41:06.9548 | _train_with_validation | INFO - QAD model.layers.1 initial validation MSE 2.164528e-05
+2026-12-03T00:41:07.2088 | _train_with_validation | INFO - QAD model.layers.1 epoch 1 validation MSE 2.164528e-05, best 2.164528e-05
+2026-12-03T00:41:07.3103 | _apply_distillation | INFO - QAD model.layers.1: 3 updates over 1 epochs; train MSE 1.843401e-05 -> 1.843401e-05, final validation MSE 2.164528e-05
+(4/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](4/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 61.13it/s]
+2026-12-03T00:41:07.3959 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.self_attn.q_proj']
+2026-12-03T00:41:07.6256 | GPTQ | METRIC - time 0.23s
+2026-12-03T00:41:07.6257 | GPTQ | METRIC - error 0.87
+2026-12-03T00:41:07.6281 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.self_attn.k_proj']
+2026-12-03T00:41:07.7905 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:07.7907 | GPTQ | METRIC - error 0.37
+2026-12-03T00:41:07.7925 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.self_attn.v_proj']
+2026-12-03T00:41:07.9513 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:07.9514 | GPTQ | METRIC - error 0.37
+2026-12-03T00:41:07.9533 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.self_attn.o_proj']
+2026-12-03T00:41:08.3403 | GPTQ | METRIC - time 0.38s
+2026-12-03T00:41:08.3405 | GPTQ | METRIC - error 0.09
+2026-12-03T00:41:08.3431 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.mlp.gate_proj']
+2026-12-03T00:41:08.6454 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:08.6456 | GPTQ | METRIC - error 58.33
+2026-12-03T00:41:08.6488 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.mlp.up_proj']
+2026-12-03T00:41:08.9614 | GPTQ | METRIC - time 0.31s
+2026-12-03T00:41:08.9615 | GPTQ | METRIC - error 21.62
+2026-12-03T00:41:08.9648 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.mlp.down_proj']
+2026-12-03T00:41:09.7173 | GPTQ | METRIC - time 0.74s
+2026-12-03T00:41:09.7175 | GPTQ | METRIC - error 2687.27
+2026-12-03T00:41:09.7229 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.2
+2026-12-03T00:41:09.8188 | _train_with_validation | INFO - QAD model.layers.2 initial validation MSE 1.058562e-03
+2026-12-03T00:41:10.0733 | _train_with_validation | INFO - QAD model.layers.2 epoch 1 validation MSE 1.058562e-03, best 1.058562e-03
+2026-12-03T00:41:10.1754 | _apply_distillation | INFO - QAD model.layers.2: 3 updates over 1 epochs; train MSE 2.251808e-02 -> 2.251808e-02, final validation MSE 1.058562e-03
+(5/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](5/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 55.72it/s]
+2026-12-03T00:41:10.2624 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.self_attn.q_proj']
+2026-12-03T00:41:10.4901 | GPTQ | METRIC - time 0.23s
+2026-12-03T00:41:10.4903 | GPTQ | METRIC - error 6.59
+2026-12-03T00:41:10.4926 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.self_attn.k_proj']
+2026-12-03T00:41:10.6518 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:10.6520 | GPTQ | METRIC - error 3.09
+2026-12-03T00:41:10.6536 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.self_attn.v_proj']
+2026-12-03T00:41:10.8128 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:10.8129 | GPTQ | METRIC - error 3.38
+2026-12-03T00:41:10.8146 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.self_attn.o_proj']
+2026-12-03T00:41:11.1995 | GPTQ | METRIC - time 0.38s
+2026-12-03T00:41:11.1997 | GPTQ | METRIC - error 0.09
+2026-12-03T00:41:11.2021 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.mlp.gate_proj']
+2026-12-03T00:41:11.5041 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:11.5043 | GPTQ | METRIC - error 66.51
+2026-12-03T00:41:11.5075 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.mlp.up_proj']
+2026-12-03T00:41:11.8179 | GPTQ | METRIC - time 0.31s
+2026-12-03T00:41:11.8181 | GPTQ | METRIC - error 26.61
+2026-12-03T00:41:11.8215 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.mlp.down_proj']
+2026-12-03T00:41:12.5757 | GPTQ | METRIC - time 0.74s
+2026-12-03T00:41:12.5759 | GPTQ | METRIC - error 0.36
+2026-12-03T00:41:12.5812 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.3
+2026-12-03T00:41:12.6715 | _train_with_validation | INFO - QAD model.layers.3 initial validation MSE 5.284358e-05
+2026-12-03T00:41:12.9338 | _train_with_validation | INFO - QAD model.layers.3 epoch 1 validation MSE 5.284358e-05, best 5.284358e-05
+2026-12-03T00:41:13.0402 | _apply_distillation | INFO - QAD model.layers.3: 3 updates over 1 epochs; train MSE 5.006214e-05 -> 5.006214e-05, final validation MSE 5.284358e-05
+(6/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](6/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 57.26it/s]
+2026-12-03T00:41:13.1306 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.self_attn.q_proj']
+2026-12-03T00:41:13.3598 | GPTQ | METRIC - time 0.23s
+2026-12-03T00:41:13.3600 | GPTQ | METRIC - error 6.42
+2026-12-03T00:41:13.3623 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.self_attn.k_proj']
+2026-12-03T00:41:13.5219 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:13.5220 | GPTQ | METRIC - error 2.93
+2026-12-03T00:41:13.5237 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.self_attn.v_proj']
+2026-12-03T00:41:13.6839 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:13.6840 | GPTQ | METRIC - error 3.35
+2026-12-03T00:41:13.6858 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.self_attn.o_proj']
+2026-12-03T00:41:14.0796 | GPTQ | METRIC - time 0.39s
+2026-12-03T00:41:14.0797 | GPTQ | METRIC - error 0.15
+2026-12-03T00:41:14.0822 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.mlp.gate_proj']
+2026-12-03T00:41:14.3866 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:14.3868 | GPTQ | METRIC - error 55.18
+2026-12-03T00:41:14.3901 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.mlp.up_proj']
+2026-12-03T00:41:14.6975 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:14.6977 | GPTQ | METRIC - error 24.61
+2026-12-03T00:41:14.7008 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.mlp.down_proj']
+2026-12-03T00:41:15.4745 | GPTQ | METRIC - time 0.76s
+2026-12-03T00:41:15.4746 | GPTQ | METRIC - error 0.49
+2026-12-03T00:41:15.4800 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.4
+2026-12-03T00:41:15.5697 | _train_with_validation | INFO - QAD model.layers.4 initial validation MSE 6.372232e-05
+2026-12-03T00:41:15.8187 | _train_with_validation | INFO - QAD model.layers.4 epoch 1 validation MSE 6.372232e-05, best 6.372232e-05
+2026-12-03T00:41:15.9201 | _apply_distillation | INFO - QAD model.layers.4: 3 updates over 1 epochs; train MSE 6.142596e-05 -> 6.142596e-05, final validation MSE 6.372232e-05
+(7/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](7/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 103.04it/s]
+2026-12-03T00:41:15.9771 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.self_attn.q_proj']
+2026-12-03T00:41:16.2054 | GPTQ | METRIC - time 0.23s
+2026-12-03T00:41:16.2057 | GPTQ | METRIC - error 11.33
+2026-12-03T00:41:16.2082 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.self_attn.k_proj']
+2026-12-03T00:41:16.3711 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:16.3713 | GPTQ | METRIC - error 4.55
+2026-12-03T00:41:16.3730 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.self_attn.v_proj']
+2026-12-03T00:41:16.5299 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:16.5301 | GPTQ | METRIC - error 4.84
+2026-12-03T00:41:16.5318 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.self_attn.o_proj']
+2026-12-03T00:41:16.9140 | GPTQ | METRIC - time 0.38s
+2026-12-03T00:41:16.9142 | GPTQ | METRIC - error 0.20
+2026-12-03T00:41:16.9166 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.mlp.gate_proj']
+2026-12-03T00:41:17.2134 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:17.2136 | GPTQ | METRIC - error 35.83
+2026-12-03T00:41:17.2167 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.mlp.up_proj']
+2026-12-03T00:41:17.5245 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:17.5246 | GPTQ | METRIC - error 21.54
+2026-12-03T00:41:17.5278 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.mlp.down_proj']
+2026-12-03T00:41:18.2704 | GPTQ | METRIC - time 0.73s
+2026-12-03T00:41:18.2705 | GPTQ | METRIC - error 0.54
+2026-12-03T00:41:18.2757 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.5
+2026-12-03T00:41:18.3658 | _train_with_validation | INFO - QAD model.layers.5 initial validation MSE 8.073358e-05
+2026-12-03T00:41:18.6134 | _train_with_validation | INFO - QAD model.layers.5 epoch 1 validation MSE 8.073358e-05, best 8.073358e-05
+2026-12-03T00:41:18.7159 | _apply_distillation | INFO - QAD model.layers.5: 3 updates over 1 epochs; train MSE 8.026205e-05 -> 8.026205e-05, final validation MSE 8.073358e-05
+(8/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](8/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 62.12it/s]
+2026-12-03T00:41:18.8001 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.6.self_attn.q_proj']
+2026-12-03T00:41:19.0275 | GPTQ | METRIC - time 0.23s
+2026-12-03T00:41:19.0277 | GPTQ | METRIC - error 6.67
+2026-12-03T00:41:19.0299 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.6.self_attn.k_proj']
+2026-12-03T00:41:19.1894 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:19.1896 | GPTQ | METRIC - error 2.86
+2026-12-03T00:41:19.1913 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.6.self_attn.v_proj']
+2026-12-03T00:41:19.3557 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:19.3559 | GPTQ | METRIC - error 2.99
+2026-12-03T00:41:19.3576 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.6.self_attn.o_proj']
+2026-12-03T00:41:19.7369 | GPTQ | METRIC - time 0.37s
+2026-12-03T00:41:19.7371 | GPTQ | METRIC - error 0.19
+2026-12-03T00:41:19.7395 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.6.mlp.gate_proj']
+2026-12-03T00:41:20.0437 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:20.0438 | GPTQ | METRIC - error 39.82
+2026-12-03T00:41:20.0470 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.6.mlp.up_proj']
+2026-12-03T00:41:20.3489 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:20.3491 | GPTQ | METRIC - error 24.77
+2026-12-03T00:41:20.3522 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.6.mlp.down_proj']
+2026-12-03T00:41:21.0913 | GPTQ | METRIC - time 0.73s
+2026-12-03T00:41:21.0914 | GPTQ | METRIC - error 0.60
+2026-12-03T00:41:21.0967 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.6
+2026-12-03T00:41:21.1881 | _train_with_validation | INFO - QAD model.layers.6 initial validation MSE 8.662326e-05
+2026-12-03T00:41:21.4363 | _train_with_validation | INFO - QAD model.layers.6 epoch 1 validation MSE 8.662326e-05, best 8.662326e-05
+2026-12-03T00:41:21.5370 | _apply_distillation | INFO - QAD model.layers.6: 3 updates over 1 epochs; train MSE 8.060019e-05 -> 8.060019e-05, final validation MSE 8.662326e-05
+(9/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](9/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 57.50it/s]
+2026-12-03T00:41:21.6191 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.7.self_attn.q_proj']
+2026-12-03T00:41:21.8436 | GPTQ | METRIC - time 0.22s
+2026-12-03T00:41:21.8438 | GPTQ | METRIC - error 12.69
+2026-12-03T00:41:21.8462 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.7.self_attn.k_proj']
+2026-12-03T00:41:22.0049 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:22.0051 | GPTQ | METRIC - error 5.29
+2026-12-03T00:41:22.0067 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.7.self_attn.v_proj']
+2026-12-03T00:41:22.1633 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:22.1635 | GPTQ | METRIC - error 5.97
+2026-12-03T00:41:22.1652 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.7.self_attn.o_proj']
+2026-12-03T00:41:22.5491 | GPTQ | METRIC - time 0.38s
+2026-12-03T00:41:22.5492 | GPTQ | METRIC - error 0.29
+2026-12-03T00:41:22.5516 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.7.mlp.gate_proj']
+2026-12-03T00:41:22.8614 | GPTQ | METRIC - time 0.31s
+2026-12-03T00:41:22.8615 | GPTQ | METRIC - error 45.00
+2026-12-03T00:41:22.8648 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.7.mlp.up_proj']
+2026-12-03T00:41:23.1799 | GPTQ | METRIC - time 0.31s
+2026-12-03T00:41:23.1800 | GPTQ | METRIC - error 27.27
+2026-12-03T00:41:23.1832 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.7.mlp.down_proj']
+2026-12-03T00:41:23.9334 | GPTQ | METRIC - time 0.74s
+2026-12-03T00:41:23.9336 | GPTQ | METRIC - error 1.14
+2026-12-03T00:41:23.9393 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.7
+2026-12-03T00:41:24.0322 | _train_with_validation | INFO - QAD model.layers.7 initial validation MSE 1.059670e-04
+2026-12-03T00:41:24.2827 | _train_with_validation | INFO - QAD model.layers.7 epoch 1 validation MSE 1.059670e-04, best 1.059670e-04
+2026-12-03T00:41:24.3829 | _apply_distillation | INFO - QAD model.layers.7: 3 updates over 1 epochs; train MSE 9.698034e-05 -> 9.698034e-05, final validation MSE 1.059670e-04
+(10/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](10/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 55.66it/s]
+2026-12-03T00:41:24.4650 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.8.self_attn.q_proj']
+2026-12-03T00:41:24.6893 | GPTQ | METRIC - time 0.22s
+2026-12-03T00:41:24.6895 | GPTQ | METRIC - error 14.62
+2026-12-03T00:41:24.6918 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.8.self_attn.k_proj']
+2026-12-03T00:41:24.8498 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:24.8499 | GPTQ | METRIC - error 6.56
+2026-12-03T00:41:24.8516 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.8.self_attn.v_proj']
+2026-12-03T00:41:25.0081 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:25.0082 | GPTQ | METRIC - error 5.99
+2026-12-03T00:41:25.0099 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.8.self_attn.o_proj']
+2026-12-03T00:41:25.3905 | GPTQ | METRIC - time 0.38s
+2026-12-03T00:41:25.3907 | GPTQ | METRIC - error 0.39
+2026-12-03T00:41:25.3931 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.8.mlp.gate_proj']
+2026-12-03T00:41:25.6907 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:25.6908 | GPTQ | METRIC - error 43.02
+2026-12-03T00:41:25.6941 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.8.mlp.up_proj']
+2026-12-03T00:41:26.0048 | GPTQ | METRIC - time 0.31s
+2026-12-03T00:41:26.0050 | GPTQ | METRIC - error 26.84
+2026-12-03T00:41:26.0082 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.8.mlp.down_proj']
+2026-12-03T00:41:26.7590 | GPTQ | METRIC - time 0.74s
+2026-12-03T00:41:26.7592 | GPTQ | METRIC - error 0.77
+2026-12-03T00:41:26.7644 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.8
+2026-12-03T00:41:26.8553 | _train_with_validation | INFO - QAD model.layers.8 initial validation MSE 1.061291e-04
+2026-12-03T00:41:27.1016 | _train_with_validation | INFO - QAD model.layers.8 epoch 1 validation MSE 1.061291e-04, best 1.061291e-04
+2026-12-03T00:41:27.2022 | _apply_distillation | INFO - QAD model.layers.8: 3 updates over 1 epochs; train MSE 1.099442e-04 -> 1.099442e-04, final validation MSE 1.061291e-04
+(11/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](11/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 63.06it/s]
+2026-12-03T00:41:27.2843 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.9.self_attn.q_proj']
+2026-12-03T00:41:27.5115 | GPTQ | METRIC - time 0.23s
+2026-12-03T00:41:27.5116 | GPTQ | METRIC - error 30.27
+2026-12-03T00:41:27.5139 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.9.self_attn.k_proj']
+2026-12-03T00:41:27.6727 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:27.6729 | GPTQ | METRIC - error 12.87
+2026-12-03T00:41:27.6745 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.9.self_attn.v_proj']
+2026-12-03T00:41:27.8475 | GPTQ | METRIC - time 0.17s
+2026-12-03T00:41:27.8477 | GPTQ | METRIC - error 12.24
+2026-12-03T00:41:27.8494 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.9.self_attn.o_proj']
+2026-12-03T00:41:28.2509 | GPTQ | METRIC - time 0.40s
+2026-12-03T00:41:28.2511 | GPTQ | METRIC - error 0.57
+2026-12-03T00:41:28.2535 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.9.mlp.gate_proj']
+2026-12-03T00:41:28.5486 | GPTQ | METRIC - time 0.29s
+2026-12-03T00:41:28.5488 | GPTQ | METRIC - error 46.10
+2026-12-03T00:41:28.5520 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.9.mlp.up_proj']
+2026-12-03T00:41:28.8535 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:28.8537 | GPTQ | METRIC - error 28.19
+2026-12-03T00:41:28.8568 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.9.mlp.down_proj']
+2026-12-03T00:41:29.5986 | GPTQ | METRIC - time 0.73s
+2026-12-03T00:41:29.5988 | GPTQ | METRIC - error 0.94
+2026-12-03T00:41:29.6040 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.9
+2026-12-03T00:41:29.6957 | _train_with_validation | INFO - QAD model.layers.9 initial validation MSE 1.847060e-04
+2026-12-03T00:41:29.9574 | _train_with_validation | INFO - QAD model.layers.9 epoch 1 validation MSE 1.847060e-04, best 1.847060e-04
+2026-12-03T00:41:30.0658 | _apply_distillation | INFO - QAD model.layers.9: 3 updates over 1 epochs; train MSE 1.857205e-04 -> 1.857205e-04, final validation MSE 1.847060e-04
+(12/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](12/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 56.85it/s]
+2026-12-03T00:41:30.1485 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.10.self_attn.q_proj']
+2026-12-03T00:41:30.3729 | GPTQ | METRIC - time 0.22s
+2026-12-03T00:41:30.3731 | GPTQ | METRIC - error 23.51
+2026-12-03T00:41:30.3754 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.10.self_attn.k_proj']
+2026-12-03T00:41:30.5334 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:30.5336 | GPTQ | METRIC - error 10.11
+2026-12-03T00:41:30.5353 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.10.self_attn.v_proj']
+2026-12-03T00:41:30.6918 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:30.6920 | GPTQ | METRIC - error 9.73
+2026-12-03T00:41:30.6937 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.10.self_attn.o_proj']
+2026-12-03T00:41:31.0837 | GPTQ | METRIC - time 0.39s
+2026-12-03T00:41:31.0839 | GPTQ | METRIC - error 0.59
+2026-12-03T00:41:31.0864 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.10.mlp.gate_proj']
+2026-12-03T00:41:31.3833 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:31.3835 | GPTQ | METRIC - error 44.88
+2026-12-03T00:41:31.3867 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.10.mlp.up_proj']
+2026-12-03T00:41:31.6976 | GPTQ | METRIC - time 0.31s
+2026-12-03T00:41:31.6979 | GPTQ | METRIC - error 28.00
+2026-12-03T00:41:31.7012 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.10.mlp.down_proj']
+2026-12-03T00:41:32.4529 | GPTQ | METRIC - time 0.74s
+2026-12-03T00:41:32.4531 | GPTQ | METRIC - error 1.69
+2026-12-03T00:41:32.4581 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.10
+2026-12-03T00:41:32.5581 | _train_with_validation | INFO - QAD model.layers.10 initial validation MSE 2.304536e-04
+2026-12-03T00:41:32.8189 | _train_with_validation | INFO - QAD model.layers.10 epoch 1 validation MSE 2.304536e-04, best 2.304536e-04
+2026-12-03T00:41:32.9269 | _apply_distillation | INFO - QAD model.layers.10: 3 updates over 1 epochs; train MSE 2.289188e-04 -> 2.289188e-04, final validation MSE 2.304536e-04
+(13/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](13/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 99.37it/s]
+2026-12-03T00:41:32.9847 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.11.self_attn.q_proj']
+2026-12-03T00:41:33.2148 | GPTQ | METRIC - time 0.23s
+2026-12-03T00:41:33.2150 | GPTQ | METRIC - error 49.39
+2026-12-03T00:41:33.2174 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.11.self_attn.k_proj']
+2026-12-03T00:41:33.3741 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:33.3743 | GPTQ | METRIC - error 18.38
+2026-12-03T00:41:33.3761 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.11.self_attn.v_proj']
+2026-12-03T00:41:33.5318 | GPTQ | METRIC - time 0.15s
+2026-12-03T00:41:33.5320 | GPTQ | METRIC - error 17.22
+2026-12-03T00:41:33.5338 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.11.self_attn.o_proj']
+2026-12-03T00:41:33.9279 | GPTQ | METRIC - time 0.39s
+2026-12-03T00:41:33.9281 | GPTQ | METRIC - error 1.17
+2026-12-03T00:41:33.9307 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.11.mlp.gate_proj']
+2026-12-03T00:41:34.2278 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:34.2280 | GPTQ | METRIC - error 29.08
+2026-12-03T00:41:34.2312 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.11.mlp.up_proj']
+2026-12-03T00:41:34.5345 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:34.5347 | GPTQ | METRIC - error 21.47
+2026-12-03T00:41:34.5379 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.11.mlp.down_proj']
+2026-12-03T00:41:35.2908 | GPTQ | METRIC - time 0.74s
+2026-12-03T00:41:35.2910 | GPTQ | METRIC - error 1.29
+2026-12-03T00:41:35.2958 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.11
+2026-12-03T00:41:35.3850 | _train_with_validation | INFO - QAD model.layers.11 initial validation MSE 2.426943e-04
+2026-12-03T00:41:35.6346 | _train_with_validation | INFO - QAD model.layers.11 epoch 1 validation MSE 2.426943e-04, best 2.426943e-04
+2026-12-03T00:41:35.7348 | _apply_distillation | INFO - QAD model.layers.11: 3 updates over 1 epochs; train MSE 2.500272e-04 -> 2.500272e-04, final validation MSE 2.426943e-04
+(14/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](14/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 61.16it/s]
+2026-12-03T00:41:35.8186 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.12.self_attn.q_proj']
+2026-12-03T00:41:36.0393 | GPTQ | METRIC - time 0.22s
+2026-12-03T00:41:36.0394 | GPTQ | METRIC - error 34.06
+2026-12-03T00:41:36.0418 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.12.self_attn.k_proj']
+2026-12-03T00:41:36.1981 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:36.1982 | GPTQ | METRIC - error 12.53
+2026-12-03T00:41:36.2000 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.12.self_attn.v_proj']
+2026-12-03T00:41:36.3563 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:36.3565 | GPTQ | METRIC - error 12.65
+2026-12-03T00:41:36.3582 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.12.self_attn.o_proj']
+2026-12-03T00:41:36.7360 | GPTQ | METRIC - time 0.37s
+2026-12-03T00:41:36.7361 | GPTQ | METRIC - error 0.52
+2026-12-03T00:41:36.7385 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.12.mlp.gate_proj']
+2026-12-03T00:41:37.0346 | GPTQ | METRIC - time 0.29s
+2026-12-03T00:41:37.0348 | GPTQ | METRIC - error 24.22
+2026-12-03T00:41:37.0381 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.12.mlp.up_proj']
+2026-12-03T00:41:37.3385 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:37.3386 | GPTQ | METRIC - error 19.38
+2026-12-03T00:41:37.3419 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.12.mlp.down_proj']
+2026-12-03T00:41:38.0886 | GPTQ | METRIC - time 0.73s
+2026-12-03T00:41:38.0887 | GPTQ | METRIC - error 1.07
+2026-12-03T00:41:38.0937 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.12
+2026-12-03T00:41:38.1822 | _train_with_validation | INFO - QAD model.layers.12 initial validation MSE 1.738611e-04
+2026-12-03T00:41:38.4283 | _train_with_validation | INFO - QAD model.layers.12 epoch 1 validation MSE 1.738611e-04, best 1.738611e-04
+2026-12-03T00:41:38.5282 | _apply_distillation | INFO - QAD model.layers.12: 3 updates over 1 epochs; train MSE 1.508373e-04 -> 1.508373e-04, final validation MSE 1.738611e-04
+(15/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](15/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 100.88it/s]
+2026-12-03T00:41:38.5845 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.13.self_attn.q_proj']
+2026-12-03T00:41:38.8097 | GPTQ | METRIC - time 0.22s
+2026-12-03T00:41:38.8098 | GPTQ | METRIC - error 38.64
+2026-12-03T00:41:38.8123 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.13.self_attn.k_proj']
+2026-12-03T00:41:38.9692 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:38.9693 | GPTQ | METRIC - error 14.11
+2026-12-03T00:41:38.9711 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.13.self_attn.v_proj']
+2026-12-03T00:41:39.1270 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:39.1272 | GPTQ | METRIC - error 15.63
+2026-12-03T00:41:39.1289 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.13.self_attn.o_proj']
+2026-12-03T00:41:39.5103 | GPTQ | METRIC - time 0.38s
+2026-12-03T00:41:39.5105 | GPTQ | METRIC - error 0.99
+2026-12-03T00:41:39.5130 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.13.mlp.gate_proj']
+2026-12-03T00:41:39.8075 | GPTQ | METRIC - time 0.29s
+2026-12-03T00:41:39.8077 | GPTQ | METRIC - error 26.41
+2026-12-03T00:41:39.8109 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.13.mlp.up_proj']
+2026-12-03T00:41:40.1198 | GPTQ | METRIC - time 0.31s
+2026-12-03T00:41:40.1200 | GPTQ | METRIC - error 20.80
+2026-12-03T00:41:40.1232 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.13.mlp.down_proj']
+2026-12-03T00:41:40.8556 | GPTQ | METRIC - time 0.72s
+2026-12-03T00:41:40.8558 | GPTQ | METRIC - error 1.14
+2026-12-03T00:41:40.8605 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.13
+2026-12-03T00:41:40.9503 | _train_with_validation | INFO - QAD model.layers.13 initial validation MSE 1.815229e-04
+2026-12-03T00:41:41.2033 | _train_with_validation | INFO - QAD model.layers.13 epoch 1 validation MSE 1.815229e-04, best 1.815229e-04
+2026-12-03T00:41:41.3041 | _apply_distillation | INFO - QAD model.layers.13: 3 updates over 1 epochs; train MSE 1.996080e-04 -> 1.996080e-04, final validation MSE 1.815229e-04
+(16/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](16/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 61.04it/s]
+2026-12-03T00:41:41.3883 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.14.self_attn.q_proj']
+2026-12-03T00:41:41.6137 | GPTQ | METRIC - time 0.22s
+2026-12-03T00:41:41.6139 | GPTQ | METRIC - error 49.98
+2026-12-03T00:41:41.6163 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.14.self_attn.k_proj']
+2026-12-03T00:41:41.7727 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:41.7728 | GPTQ | METRIC - error 18.67
+2026-12-03T00:41:41.7745 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.14.self_attn.v_proj']
+2026-12-03T00:41:41.9296 | GPTQ | METRIC - time 0.15s
+2026-12-03T00:41:41.9298 | GPTQ | METRIC - error 17.88
+2026-12-03T00:41:41.9315 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.14.self_attn.o_proj']
+2026-12-03T00:41:42.3138 | GPTQ | METRIC - time 0.38s
+2026-12-03T00:41:42.3140 | GPTQ | METRIC - error 1.11
+2026-12-03T00:41:42.3163 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.14.mlp.gate_proj']
+2026-12-03T00:41:42.6204 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:42.6206 | GPTQ | METRIC - error 26.18
+2026-12-03T00:41:42.6238 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.14.mlp.up_proj']
+2026-12-03T00:41:42.9328 | GPTQ | METRIC - time 0.31s
+2026-12-03T00:41:42.9330 | GPTQ | METRIC - error 20.96
+2026-12-03T00:41:42.9362 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.14.mlp.down_proj']
+2026-12-03T00:41:43.6993 | GPTQ | METRIC - time 0.75s
+2026-12-03T00:41:43.6995 | GPTQ | METRIC - error 1.41
+2026-12-03T00:41:43.7047 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.14
+2026-12-03T00:41:43.7977 | _train_with_validation | INFO - QAD model.layers.14 initial validation MSE 2.166608e-04
+2026-12-03T00:41:44.0438 | _train_with_validation | INFO - QAD model.layers.14 epoch 1 validation MSE 2.166608e-04, best 2.166608e-04
+2026-12-03T00:41:44.1475 | _apply_distillation | INFO - QAD model.layers.14: 3 updates over 1 epochs; train MSE 1.990950e-04 -> 1.990950e-04, final validation MSE 2.166608e-04
+(17/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](17/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 60.62it/s]
+2026-12-03T00:41:44.2328 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.15.self_attn.q_proj']
+2026-12-03T00:41:44.4576 | GPTQ | METRIC - time 0.22s
+2026-12-03T00:41:44.4577 | GPTQ | METRIC - error 92.84
+2026-12-03T00:41:44.4601 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.15.self_attn.k_proj']
+2026-12-03T00:41:44.6183 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:44.6185 | GPTQ | METRIC - error 28.79
+2026-12-03T00:41:44.6202 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.15.self_attn.v_proj']
+2026-12-03T00:41:44.7766 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:44.7768 | GPTQ | METRIC - error 37.88
+2026-12-03T00:41:44.7785 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.15.self_attn.o_proj']
+2026-12-03T00:41:45.1625 | GPTQ | METRIC - time 0.38s
+2026-12-03T00:41:45.1627 | GPTQ | METRIC - error 1.31
+2026-12-03T00:41:45.1652 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.15.mlp.gate_proj']
+2026-12-03T00:41:45.4603 | GPTQ | METRIC - time 0.29s
+2026-12-03T00:41:45.4605 | GPTQ | METRIC - error 33.53
+2026-12-03T00:41:45.4636 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.15.mlp.up_proj']
+2026-12-03T00:41:45.7698 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:45.7699 | GPTQ | METRIC - error 28.04
+2026-12-03T00:41:45.7736 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.15.mlp.down_proj']
+2026-12-03T00:41:46.5369 | GPTQ | METRIC - time 0.75s
+2026-12-03T00:41:46.5371 | GPTQ | METRIC - error 2.06
+2026-12-03T00:41:46.5421 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.15
+2026-12-03T00:41:46.6315 | _train_with_validation | INFO - QAD model.layers.15 initial validation MSE 3.701858e-04
+2026-12-03T00:41:46.8837 | _train_with_validation | INFO - QAD model.layers.15 epoch 1 validation MSE 3.701858e-04, best 3.701858e-04
+2026-12-03T00:41:46.9838 | _apply_distillation | INFO - QAD model.layers.15: 3 updates over 1 epochs; train MSE 3.593123e-04 -> 3.593123e-04, final validation MSE 3.701858e-04
+(18/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](18/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 64.14it/s]
+2026-12-03T00:41:47.0623 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.16.self_attn.q_proj']
+2026-12-03T00:41:47.2827 | GPTQ | METRIC - time 0.22s
+2026-12-03T00:41:47.2829 | GPTQ | METRIC - error 136.60
+2026-12-03T00:41:47.2853 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.16.self_attn.k_proj']
+2026-12-03T00:41:47.4423 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:47.4425 | GPTQ | METRIC - error 45.68
+2026-12-03T00:41:47.4441 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.16.self_attn.v_proj']
+2026-12-03T00:41:47.6010 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:47.6012 | GPTQ | METRIC - error 45.83
+2026-12-03T00:41:47.6029 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.16.self_attn.o_proj']
+2026-12-03T00:41:47.9817 | GPTQ | METRIC - time 0.38s
+2026-12-03T00:41:47.9818 | GPTQ | METRIC - error 1.41
+2026-12-03T00:41:47.9843 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.16.mlp.gate_proj']
+2026-12-03T00:41:48.2839 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:48.2841 | GPTQ | METRIC - error 35.38
+2026-12-03T00:41:48.2872 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.16.mlp.up_proj']
+2026-12-03T00:41:48.5868 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:48.5870 | GPTQ | METRIC - error 33.54
+2026-12-03T00:41:48.5903 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.16.mlp.down_proj']
+2026-12-03T00:41:49.3238 | GPTQ | METRIC - time 0.72s
+2026-12-03T00:41:49.3240 | GPTQ | METRIC - error 5.14
+2026-12-03T00:41:49.3288 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.16
+2026-12-03T00:41:49.4192 | _train_with_validation | INFO - QAD model.layers.16 initial validation MSE 5.881778e-04
+2026-12-03T00:41:49.6694 | _train_with_validation | INFO - QAD model.layers.16 epoch 1 validation MSE 5.881778e-04, best 5.881778e-04
+2026-12-03T00:41:49.7698 | _apply_distillation | INFO - QAD model.layers.16: 3 updates over 1 epochs; train MSE 5.873762e-04 -> 5.873762e-04, final validation MSE 5.881778e-04
+(19/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](19/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 61.42it/s]
+2026-12-03T00:41:49.8534 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.17.self_attn.q_proj']
+2026-12-03T00:41:50.0769 | GPTQ | METRIC - time 0.22s
+2026-12-03T00:41:50.0771 | GPTQ | METRIC - error 328.67
+2026-12-03T00:41:50.0794 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.17.self_attn.k_proj']
+2026-12-03T00:41:50.2353 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:50.2355 | GPTQ | METRIC - error 101.28
+2026-12-03T00:41:50.2371 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.17.self_attn.v_proj']
+2026-12-03T00:41:50.3924 | GPTQ | METRIC - time 0.15s
+2026-12-03T00:41:50.3925 | GPTQ | METRIC - error 130.61
+2026-12-03T00:41:50.3942 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.17.self_attn.o_proj']
+2026-12-03T00:41:50.7766 | GPTQ | METRIC - time 0.38s
+2026-12-03T00:41:50.7768 | GPTQ | METRIC - error 3.67
+2026-12-03T00:41:50.7793 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.17.mlp.gate_proj']
+2026-12-03T00:41:51.0725 | GPTQ | METRIC - time 0.29s
+2026-12-03T00:41:51.0727 | GPTQ | METRIC - error 52.57
+2026-12-03T00:41:51.0758 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.17.mlp.up_proj']
+2026-12-03T00:41:51.3769 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:51.3771 | GPTQ | METRIC - error 52.12
+2026-12-03T00:41:51.3804 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.17.mlp.down_proj']
+2026-12-03T00:41:52.1198 | GPTQ | METRIC - time 0.73s
+2026-12-03T00:41:52.1200 | GPTQ | METRIC - error 6.73
+2026-12-03T00:41:52.1250 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.17
+2026-12-03T00:41:52.2132 | _train_with_validation | INFO - QAD model.layers.17 initial validation MSE 7.908500e-04
+2026-12-03T00:41:52.4651 | _train_with_validation | INFO - QAD model.layers.17 epoch 1 validation MSE 7.908500e-04, best 7.908500e-04
+2026-12-03T00:41:52.5656 | _apply_distillation | INFO - QAD model.layers.17: 3 updates over 1 epochs; train MSE 8.111402e-04 -> 8.111402e-04, final validation MSE 7.908500e-04
+(20/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](20/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 61.58it/s]
+2026-12-03T00:41:52.6512 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.18.self_attn.q_proj']
+2026-12-03T00:41:52.8792 | GPTQ | METRIC - time 0.23s
+2026-12-03T00:41:52.8793 | GPTQ | METRIC - error 355.72
+2026-12-03T00:41:52.8820 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.18.self_attn.k_proj']
+2026-12-03T00:41:53.0447 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:53.0449 | GPTQ | METRIC - error 106.89
+2026-12-03T00:41:53.0466 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.18.self_attn.v_proj']
+2026-12-03T00:41:53.2074 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:53.2076 | GPTQ | METRIC - error 135.84
+2026-12-03T00:41:53.2093 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.18.self_attn.o_proj']
+2026-12-03T00:41:53.5908 | GPTQ | METRIC - time 0.38s
+2026-12-03T00:41:53.5910 | GPTQ | METRIC - error 2.66
+2026-12-03T00:41:53.5934 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.18.mlp.gate_proj']
+2026-12-03T00:41:53.8948 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:53.8950 | GPTQ | METRIC - error 66.13
+2026-12-03T00:41:53.8982 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.18.mlp.up_proj']
+2026-12-03T00:41:54.1998 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:54.1999 | GPTQ | METRIC - error 66.18
+2026-12-03T00:41:54.2034 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.18.mlp.down_proj']
+2026-12-03T00:41:54.9498 | GPTQ | METRIC - time 0.73s
+2026-12-03T00:41:54.9499 | GPTQ | METRIC - error 10.81
+2026-12-03T00:41:54.9550 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.18
+2026-12-03T00:41:55.0445 | _train_with_validation | INFO - QAD model.layers.18 initial validation MSE 1.339106e-03
+2026-12-03T00:41:55.2922 | _train_with_validation | INFO - QAD model.layers.18 epoch 1 validation MSE 1.339106e-03, best 1.339106e-03
+2026-12-03T00:41:55.3923 | _apply_distillation | INFO - QAD model.layers.18: 3 updates over 1 epochs; train MSE 1.228046e-03 -> 1.228046e-03, final validation MSE 1.339106e-03
+(21/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](21/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 63.86it/s]
+2026-12-03T00:41:55.4706 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.19.self_attn.q_proj']
+2026-12-03T00:41:55.6923 | GPTQ | METRIC - time 0.22s
+2026-12-03T00:41:55.6925 | GPTQ | METRIC - error 675.94
+2026-12-03T00:41:55.6949 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.19.self_attn.k_proj']
+2026-12-03T00:41:55.8513 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:55.8515 | GPTQ | METRIC - error 181.58
+2026-12-03T00:41:55.8532 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.19.self_attn.v_proj']
+2026-12-03T00:41:56.0104 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:56.0105 | GPTQ | METRIC - error 231.46
+2026-12-03T00:41:56.0122 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.19.self_attn.o_proj']
+2026-12-03T00:41:56.3883 | GPTQ | METRIC - time 0.37s
+2026-12-03T00:41:56.3885 | GPTQ | METRIC - error 4.56
+2026-12-03T00:41:56.3910 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.19.mlp.gate_proj']
+2026-12-03T00:41:56.6841 | GPTQ | METRIC - time 0.29s
+2026-12-03T00:41:56.6843 | GPTQ | METRIC - error 75.26
+2026-12-03T00:41:56.6876 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.19.mlp.up_proj']
+2026-12-03T00:41:56.9810 | GPTQ | METRIC - time 0.29s
+2026-12-03T00:41:56.9812 | GPTQ | METRIC - error 86.00
+2026-12-03T00:41:56.9845 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.19.mlp.down_proj']
+2026-12-03T00:41:57.7012 | GPTQ | METRIC - time 0.71s
+2026-12-03T00:41:57.7014 | GPTQ | METRIC - error 20.81
+2026-12-03T00:41:57.7063 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.19
+2026-12-03T00:41:57.7948 | _train_with_validation | INFO - QAD model.layers.19 initial validation MSE 2.069412e-03
+2026-12-03T00:41:58.0399 | _train_with_validation | INFO - QAD model.layers.19 epoch 1 validation MSE 2.069412e-03, best 2.069412e-03
+2026-12-03T00:41:58.1401 | _apply_distillation | INFO - QAD model.layers.19: 3 updates over 1 epochs; train MSE 2.188547e-03 -> 2.188547e-03, final validation MSE 2.069412e-03
+(22/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](22/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 61.90it/s]
+2026-12-03T00:41:58.2232 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.20.self_attn.q_proj']
+2026-12-03T00:41:58.4500 | GPTQ | METRIC - time 0.23s
+2026-12-03T00:41:58.4501 | GPTQ | METRIC - error 939.79
+2026-12-03T00:41:58.4526 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.20.self_attn.k_proj']
+2026-12-03T00:41:58.6086 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:58.6088 | GPTQ | METRIC - error 261.96
+2026-12-03T00:41:58.6104 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.20.self_attn.v_proj']
+2026-12-03T00:41:58.7670 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:41:58.7672 | GPTQ | METRIC - error 307.66
+2026-12-03T00:41:58.7689 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.20.self_attn.o_proj']
+2026-12-03T00:41:59.1457 | GPTQ | METRIC - time 0.37s
+2026-12-03T00:41:59.1459 | GPTQ | METRIC - error 5.82
+2026-12-03T00:41:59.1483 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.20.mlp.gate_proj']
+2026-12-03T00:41:59.4520 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:59.4522 | GPTQ | METRIC - error 88.68
+2026-12-03T00:41:59.4554 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.20.mlp.up_proj']
+2026-12-03T00:41:59.7629 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:41:59.7630 | GPTQ | METRIC - error 106.37
+2026-12-03T00:41:59.7664 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.20.mlp.down_proj']
+2026-12-03T00:42:00.5236 | GPTQ | METRIC - time 0.74s
+2026-12-03T00:42:00.5237 | GPTQ | METRIC - error 22.27
+2026-12-03T00:42:00.5287 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.20
+2026-12-03T00:42:00.6194 | _train_with_validation | INFO - QAD model.layers.20 initial validation MSE 2.952681e-03
+2026-12-03T00:42:00.8716 | _train_with_validation | INFO - QAD model.layers.20 epoch 1 validation MSE 2.952681e-03, best 2.952681e-03
+2026-12-03T00:42:00.9740 | _apply_distillation | INFO - QAD model.layers.20: 3 updates over 1 epochs; train MSE 3.017308e-03 -> 3.017308e-03, final validation MSE 2.952681e-03
+(23/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](23/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 61.11it/s]
+2026-12-03T00:42:01.0553 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.21.self_attn.q_proj']
+2026-12-03T00:42:01.2768 | GPTQ | METRIC - time 0.22s
+2026-12-03T00:42:01.2770 | GPTQ | METRIC - error 1466.25
+2026-12-03T00:42:01.2793 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.21.self_attn.k_proj']
+2026-12-03T00:42:01.4346 | GPTQ | METRIC - time 0.15s
+2026-12-03T00:42:01.4347 | GPTQ | METRIC - error 436.17
+2026-12-03T00:42:01.4364 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.21.self_attn.v_proj']
+2026-12-03T00:42:01.5932 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:42:01.5934 | GPTQ | METRIC - error 543.07
+2026-12-03T00:42:01.5951 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.21.self_attn.o_proj']
+2026-12-03T00:42:01.9714 | GPTQ | METRIC - time 0.37s
+2026-12-03T00:42:01.9716 | GPTQ | METRIC - error 6.00
+2026-12-03T00:42:01.9741 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.21.mlp.gate_proj']
+2026-12-03T00:42:02.2810 | GPTQ | METRIC - time 0.31s
+2026-12-03T00:42:02.2812 | GPTQ | METRIC - error 94.13
+2026-12-03T00:42:02.2845 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.21.mlp.up_proj']
+2026-12-03T00:42:02.5929 | GPTQ | METRIC - time 0.31s
+2026-12-03T00:42:02.5931 | GPTQ | METRIC - error 123.85
+2026-12-03T00:42:02.5963 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.21.mlp.down_proj']
+2026-12-03T00:42:03.3588 | GPTQ | METRIC - time 0.75s
+2026-12-03T00:42:03.3589 | GPTQ | METRIC - error 34.52
+2026-12-03T00:42:03.3639 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.21
+2026-12-03T00:42:03.4533 | _train_with_validation | INFO - QAD model.layers.21 initial validation MSE 3.561341e-03
+2026-12-03T00:42:03.7085 | _train_with_validation | INFO - QAD model.layers.21 epoch 1 validation MSE 3.561341e-03, best 3.561341e-03
+2026-12-03T00:42:03.8083 | _apply_distillation | INFO - QAD model.layers.21: 3 updates over 1 epochs; train MSE 3.530682e-03 -> 3.530682e-03, final validation MSE 3.561341e-03
+(24/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](24/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 63.15it/s]
+2026-12-03T00:42:03.8895 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.22.self_attn.q_proj']
+2026-12-03T00:42:04.1124 | GPTQ | METRIC - time 0.22s
+2026-12-03T00:42:04.1126 | GPTQ | METRIC - error 1697.65
+2026-12-03T00:42:04.1149 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.22.self_attn.k_proj']
+2026-12-03T00:42:04.2711 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:42:04.2712 | GPTQ | METRIC - error 516.18
+2026-12-03T00:42:04.2729 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.22.self_attn.v_proj']
+2026-12-03T00:42:04.4285 | GPTQ | METRIC - time 0.15s
+2026-12-03T00:42:04.4287 | GPTQ | METRIC - error 660.47
+2026-12-03T00:42:04.4304 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.22.self_attn.o_proj']
+2026-12-03T00:42:04.8075 | GPTQ | METRIC - time 0.37s
+2026-12-03T00:42:04.8077 | GPTQ | METRIC - error 8.44
+2026-12-03T00:42:04.8103 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.22.mlp.gate_proj']
+2026-12-03T00:42:05.1065 | GPTQ | METRIC - time 0.29s
+2026-12-03T00:42:05.1066 | GPTQ | METRIC - error 102.61
+2026-12-03T00:42:05.1097 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.22.mlp.up_proj']
+2026-12-03T00:42:05.4127 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:42:05.4129 | GPTQ | METRIC - error 136.97
+2026-12-03T00:42:05.4162 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.22.mlp.down_proj']
+2026-12-03T00:42:06.1531 | GPTQ | METRIC - time 0.72s
+2026-12-03T00:42:06.1532 | GPTQ | METRIC - error 39.13
+2026-12-03T00:42:06.1582 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.22
+2026-12-03T00:42:06.2503 | _train_with_validation | INFO - QAD model.layers.22 initial validation MSE 6.590526e-03
+2026-12-03T00:42:06.5050 | _train_with_validation | INFO - QAD model.layers.22 epoch 1 validation MSE 6.590526e-03, best 6.590526e-03
+2026-12-03T00:42:06.6067 | _apply_distillation | INFO - QAD model.layers.22: 3 updates over 1 epochs; train MSE 4.659943e-03 -> 4.659943e-03, final validation MSE 6.590526e-03
+(25/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](25/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 65.51it/s]
+2026-12-03T00:42:06.6805 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.23.self_attn.q_proj']
+2026-12-03T00:42:06.9036 | GPTQ | METRIC - time 0.22s
+2026-12-03T00:42:06.9037 | GPTQ | METRIC - error 1704.93
+2026-12-03T00:42:06.9061 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.23.self_attn.k_proj']
+2026-12-03T00:42:07.0634 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:42:07.0636 | GPTQ | METRIC - error 594.83
+2026-12-03T00:42:07.0652 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.23.self_attn.v_proj']
+2026-12-03T00:42:07.2209 | GPTQ | METRIC - time 0.15s
+2026-12-03T00:42:07.2211 | GPTQ | METRIC - error 763.23
+2026-12-03T00:42:07.2228 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.23.self_attn.o_proj']
+2026-12-03T00:42:07.6131 | GPTQ | METRIC - time 0.39s
+2026-12-03T00:42:07.6133 | GPTQ | METRIC - error 10.89
+2026-12-03T00:42:07.6157 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.23.mlp.gate_proj']
+2026-12-03T00:42:07.9146 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:42:07.9148 | GPTQ | METRIC - error 113.23
+2026-12-03T00:42:07.9179 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.23.mlp.up_proj']
+2026-12-03T00:42:08.2223 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:42:08.2225 | GPTQ | METRIC - error 152.85
+2026-12-03T00:42:08.2258 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.23.mlp.down_proj']
+2026-12-03T00:42:08.9757 | GPTQ | METRIC - time 0.74s
+2026-12-03T00:42:08.9759 | GPTQ | METRIC - error 43.12
+2026-12-03T00:42:08.9807 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.23
+2026-12-03T00:42:09.0714 | _train_with_validation | INFO - QAD model.layers.23 initial validation MSE 6.274868e-03
+2026-12-03T00:42:09.3218 | _train_with_validation | INFO - QAD model.layers.23 epoch 1 validation MSE 6.274868e-03, best 6.274868e-03
+2026-12-03T00:42:09.4234 | _apply_distillation | INFO - QAD model.layers.23: 3 updates over 1 epochs; train MSE 5.893495e-03 -> 5.893495e-03, final validation MSE 6.274868e-03
+(26/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](26/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 61.43it/s]
+2026-12-03T00:42:09.5071 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.24.self_attn.q_proj']
+2026-12-03T00:42:09.7358 | GPTQ | METRIC - time 0.23s
+2026-12-03T00:42:09.7360 | GPTQ | METRIC - error 3042.29
+2026-12-03T00:42:09.7383 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.24.self_attn.k_proj']
+2026-12-03T00:42:09.8969 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:42:09.8970 | GPTQ | METRIC - error 909.44
+2026-12-03T00:42:09.8987 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.24.self_attn.v_proj']
+2026-12-03T00:42:10.0558 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:42:10.0560 | GPTQ | METRIC - error 1115.84
+2026-12-03T00:42:10.0604 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.24.self_attn.o_proj']
+2026-12-03T00:42:10.4493 | GPTQ | METRIC - time 0.38s
+2026-12-03T00:42:10.4494 | GPTQ | METRIC - error 14.71
+2026-12-03T00:42:10.4518 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.24.mlp.gate_proj']
+2026-12-03T00:42:10.7517 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:42:10.7519 | GPTQ | METRIC - error 102.02
+2026-12-03T00:42:10.7549 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.24.mlp.up_proj']
+2026-12-03T00:42:11.0570 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:42:11.0572 | GPTQ | METRIC - error 143.63
+2026-12-03T00:42:11.0603 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.24.mlp.down_proj']
+2026-12-03T00:42:11.7978 | GPTQ | METRIC - time 0.73s
+2026-12-03T00:42:11.7980 | GPTQ | METRIC - error 53.79
+2026-12-03T00:42:11.8026 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.24
+2026-12-03T00:42:11.8932 | _train_with_validation | INFO - QAD model.layers.24 initial validation MSE 1.214144e-02
+2026-12-03T00:42:12.1391 | _train_with_validation | INFO - QAD model.layers.24 epoch 1 validation MSE 1.214144e-02, best 1.214144e-02
+2026-12-03T00:42:12.2398 | _apply_distillation | INFO - QAD model.layers.24: 3 updates over 1 epochs; train MSE 1.114829e-02 -> 1.114829e-02, final validation MSE 1.214144e-02
+(27/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](27/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 64.43it/s]
+2026-12-03T00:42:12.3184 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.25.self_attn.q_proj']
+2026-12-03T00:42:12.5473 | GPTQ | METRIC - time 0.23s
+2026-12-03T00:42:12.5475 | GPTQ | METRIC - error 3693.33
+2026-12-03T00:42:12.5498 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.25.self_attn.k_proj']
+2026-12-03T00:42:12.7143 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:42:12.7145 | GPTQ | METRIC - error 951.65
+2026-12-03T00:42:12.7161 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.25.self_attn.v_proj']
+2026-12-03T00:42:12.8784 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:42:12.8786 | GPTQ | METRIC - error 1618.50
+2026-12-03T00:42:12.8802 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.25.self_attn.o_proj']
+2026-12-03T00:42:13.2703 | GPTQ | METRIC - time 0.39s
+2026-12-03T00:42:13.2704 | GPTQ | METRIC - error 17.91
+2026-12-03T00:42:13.2728 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.25.mlp.gate_proj']
+2026-12-03T00:42:13.5693 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:42:13.5694 | GPTQ | METRIC - error 96.62
+2026-12-03T00:42:13.5726 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.25.mlp.up_proj']
+2026-12-03T00:42:13.8760 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:42:13.8761 | GPTQ | METRIC - error 142.51
+2026-12-03T00:42:13.8792 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.25.mlp.down_proj']
+2026-12-03T00:42:14.6226 | GPTQ | METRIC - time 0.73s
+2026-12-03T00:42:14.6241 | GPTQ | METRIC - error 66.73
+2026-12-03T00:42:14.6287 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.25
+2026-12-03T00:42:14.7192 | _train_with_validation | INFO - QAD model.layers.25 initial validation MSE 1.543852e-02
+2026-12-03T00:42:15.0042 | _train_with_validation | INFO - QAD model.layers.25 epoch 1 validation MSE 1.543852e-02, best 1.543852e-02
+2026-12-03T00:42:15.1061 | _apply_distillation | INFO - QAD model.layers.25: 3 updates over 1 epochs; train MSE 1.593577e-02 -> 1.593577e-02, final validation MSE 1.543852e-02
+(28/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](28/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 62.30it/s]
+2026-12-03T00:42:15.1868 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.26.self_attn.q_proj']
+2026-12-03T00:42:15.4097 | GPTQ | METRIC - time 0.22s
+2026-12-03T00:42:15.4099 | GPTQ | METRIC - error 4510.92
+2026-12-03T00:42:15.4121 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.26.self_attn.k_proj']
+2026-12-03T00:42:15.5703 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:42:15.5704 | GPTQ | METRIC - error 959.96
+2026-12-03T00:42:15.5720 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.26.self_attn.v_proj']
+2026-12-03T00:42:15.7268 | GPTQ | METRIC - time 0.15s
+2026-12-03T00:42:15.7270 | GPTQ | METRIC - error 1517.82
+2026-12-03T00:42:15.7286 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.26.self_attn.o_proj']
+2026-12-03T00:42:16.1136 | GPTQ | METRIC - time 0.38s
+2026-12-03T00:42:16.1137 | GPTQ | METRIC - error 44.73
+2026-12-03T00:42:16.1162 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.26.mlp.gate_proj']
+2026-12-03T00:42:16.4130 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:42:16.4132 | GPTQ | METRIC - error 125.96
+2026-12-03T00:42:16.4164 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.26.mlp.up_proj']
+2026-12-03T00:42:16.7168 | GPTQ | METRIC - time 0.30s
+2026-12-03T00:42:16.7169 | GPTQ | METRIC - error 183.20
+2026-12-03T00:42:16.7202 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.26.mlp.down_proj']
+2026-12-03T00:42:17.4598 | GPTQ | METRIC - time 0.73s
+2026-12-03T00:42:17.4600 | GPTQ | METRIC - error 526.56
+2026-12-03T00:42:17.4647 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.26
+2026-12-03T00:42:17.5529 | _train_with_validation | INFO - QAD model.layers.26 initial validation MSE 2.409050e-02
+2026-12-03T00:42:17.8292 | _train_with_validation | INFO - QAD model.layers.26 epoch 1 validation MSE 2.409050e-02, best 2.409050e-02
+2026-12-03T00:42:17.9322 | _apply_distillation | INFO - QAD model.layers.26: 3 updates over 1 epochs; train MSE 2.254967e-02 -> 2.254967e-02, final validation MSE 2.409050e-02
+(29/29): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](29/29): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 64.82it/s]
+2026-12-03T00:42:18.0080 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.27.self_attn.q_proj']
+2026-12-03T00:42:18.2305 | GPTQ | METRIC - time 0.22s
+2026-12-03T00:42:18.2307 | GPTQ | METRIC - error 2469.47
+2026-12-03T00:42:18.2329 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.27.self_attn.k_proj']
+2026-12-03T00:42:18.3900 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:42:18.3902 | GPTQ | METRIC - error 1087.02
+2026-12-03T00:42:18.3918 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.27.self_attn.v_proj']
+2026-12-03T00:42:18.5498 | GPTQ | METRIC - time 0.16s
+2026-12-03T00:42:18.5500 | GPTQ | METRIC - error 1363.57
+2026-12-03T00:42:18.5517 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.27.self_attn.o_proj']
+2026-12-03T00:42:18.9309 | GPTQ | METRIC - time 0.38s
+2026-12-03T00:42:18.9311 | GPTQ | METRIC - error 32.46
+2026-12-03T00:42:18.9334 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.27.mlp.gate_proj']
+2026-12-03T00:42:19.2290 | GPTQ | METRIC - time 0.29s
+2026-12-03T00:42:19.2291 | GPTQ | METRIC - error 2033.35
+2026-12-03T00:42:19.2322 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.27.mlp.up_proj']
+2026-12-03T00:42:19.5268 | GPTQ | METRIC - time 0.29s
+2026-12-03T00:42:19.5269 | GPTQ | METRIC - error 1889.53
+2026-12-03T00:42:19.5301 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.27.mlp.down_proj']
+2026-12-03T00:42:20.2428 | GPTQ | METRIC - time 0.70s
+2026-12-03T00:42:20.2430 | GPTQ | METRIC - error 1915.60
+2026-12-03T00:42:20.2475 | on_sequential_epoch_end | INFO - QAD cached 4 local teacher batches for model.layers.27
+2026-12-03T00:42:20.3343 | _train_with_validation | INFO - QAD model.layers.27 initial validation MSE 5.308230e+00
+2026-12-03T00:42:20.6633 | _train_with_validation | INFO - QAD model.layers.27 epoch 1 validation MSE 5.308230e+00, best 5.308230e+00
+2026-12-03T00:42:20.7679 | _apply_distillation | INFO - QAD model.layers.27: 3 updates over 1 epochs; train MSE 4.520790e+00 -> 4.520790e+00, final validation MSE 5.308230e+00
+2026-12-03T00:42:20.7846 | finalize | INFO - Compression lifecycle finalized for 2 modifiers
+Compressing model:   0%|          | 0/196 [00:00<?, ?it/s]Compressing model:  13%|█▎        | 26/196 [00:00<00:00, 252.52it/s]Compressing model:  27%|██▋       | 52/196 [00:00<00:00, 254.04it/s]Compressing model:  40%|███▉      | 78/196 [00:00<00:00, 249.29it/s]Compressing model:  53%|█████▎    | 104/196 [00:00<00:00, 251.76it/s]Compressing model:  67%|██████▋   | 131/196 [00:00<00:00, 254.16it/s]Compressing model:  81%|████████  | 158/196 [00:00<00:00, 257.43it/s]Compressing model:  94%|█████████▍| 185/196 [00:00<00:00, 261.33it/s]Compressing model: 100%|██████████| 196/196 [00:00<00:00, 255.94it/s]
+2026-12-03T00:42:21.5949 | _retie_embeddings | INFO - Re-tied input/output embeddings; saving a single shared table.
+/tmp/overnight-llmc-env/lib/python3.12/site-packages/transformers/modeling_utils.py:3509: UserWarning: Attempting to save a model with offloaded modules. Ensure that unallocated cpu memory exceeds the `shard_size` (50GB default)
+  warnings.warn(
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.80it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.80it/s]
+2026-12-03T00:42:21.9831 | resave_config | INFO - Resaved original config with patched fields to /tmp/qad-overnight-20261203/smoke-B/packed/config.json
+Dispatching model:   0%|          | 0/427 [00:00<?, ?it/s]Dispatching model: 100%|██████████| 427/427 [00:00<00:00, 32133.63it/s]
+/tmp/overnight-llmc-env/lib/python3.12/site-packages/transformers/quantizers/auto.py:279: UserWarning: You passed `quantization_config` or equivalent parameters to `from_pretrained` but the model you're loading already has a `quantization_config` attribute. The `quantization_config` from the model will be used.However, loading attributes (e.g. ['dequantize', 'use_optimized_inference']) will be overwritten with the one you passed to `from_pretrained`. The rest will be ignored.
+  warnings.warn(warning_msg)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 44/310 [00:00<00:00, 429.47it/s]Loading weights:  33%|███▎      | 103/310 [00:00<00:00, 514.86it/s]Loading weights:  50%|█████     | 155/310 [00:00<00:00, 474.57it/s]Loading weights:  68%|██████▊   | 210/310 [00:00<00:00, 502.36it/s]Loading weights:  90%|████████▉ | 278/310 [00:00<00:00, 561.66it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 534.53it/s]
+B grid_hash='5a1fb17b0fd6aa38c264b360e6ae82784ac2aedc1967918bd028deec1bd2cac3' oneshot_time=79.42 len(packed)=196
