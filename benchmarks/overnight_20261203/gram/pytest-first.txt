@@ -1,0 +1,543 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+rootdir: /gemini-0/space/private/lmx/temp-restore/Vllm-Omni/overnight-3591-head
+configfile: pyproject.toml
+plugins: typeguard-4.6.0, anyio-4.14.2
+collected 10 items
+
+tests/llmcompressor/modifiers/gptq/test_expert_gram.py sss               [ 30%]
+tests/llmcompressor/modifiers/gptq/test_loss_mask.py .......             [100%]
+
+=============================== warnings summary ===============================
+../../../../../../../usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:1132
+  /usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:1132: UserWarning: Can't initialize NVML
+    raw_cnt = _raw_device_count_nvml()
+
+tests/llmcompressor/modifiers/gptq/test_loss_mask.py: 14 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/llmcompressor/modifiers/gptq/test_loss_mask.py::test_oneshot_loss_mask
+tests/llmcompressor/modifiers/gptq/test_loss_mask.py::test_oneshot_loss_mask
+tests/llmcompressor/modifiers/gptq/test_loss_mask.py::test_oneshot_loss_mask
+  /gemini-0/space/private/lmx/temp-restore/Vllm-Omni/overnight-3591-head/src/llmcompressor/pipelines/sequential/helpers.py:864: FutureWarning: Found persistent modules outside of subgraphs. This feature will be deprecated in a future release.
+    return func(*args, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_____________________ test_all_ones_mask_matches_unmasked ______________________
+---------------------------- Captured stdout setup -----------------------------
+2026-12-03T00:38:46.2166 | reset | INFO - Compression lifecycle reset
+--------------------------- Captured stdout teardown ---------------------------
+2026-12-03T00:38:46.2482 | reset | INFO - Compression lifecycle reset
+__________________________ test_mask_excludes_tokens ___________________________
+---------------------------- Captured stdout setup -----------------------------
+2026-12-03T00:38:46.2488 | reset | INFO - Compression lifecycle reset
+--------------------------- Captured stdout teardown ---------------------------
+2026-12-03T00:38:46.2512 | reset | INFO - Compression lifecycle reset
+_______________________________ test_conv1d_mask _______________________________
+---------------------------- Captured stdout setup -----------------------------
+2026-12-03T00:38:46.2518 | reset | INFO - Compression lifecycle reset
+--------------------------- Captured stdout teardown ---------------------------
+2026-12-03T00:38:46.2533 | reset | INFO - Compression lifecycle reset
+_______________________ test_mask_shape_mismatch_raises ________________________
+---------------------------- Captured stdout setup -----------------------------
+2026-12-03T00:38:46.2538 | reset | INFO - Compression lifecycle reset
+--------------------------- Captured stdout teardown ---------------------------
+2026-12-03T00:38:46.2550 | reset | INFO - Compression lifecycle reset
+___________________________ test_conv2d_mask_raises ____________________________
+---------------------------- Captured stdout setup -----------------------------
+2026-12-03T00:38:46.2555 | reset | INFO - Compression lifecycle reset
+--------------------------- Captured stdout teardown ---------------------------
+2026-12-03T00:38:46.2570 | reset | INFO - Compression lifecycle reset
+_________________ test_calibrate_module_reads_mask_from_state __________________
+---------------------------- Captured stdout setup -----------------------------
+2026-12-03T00:38:46.2575 | reset | INFO - Compression lifecycle reset
+----------------------------- Captured stdout call -----------------------------
+2026-12-03T00:38:46.2578 | reset | INFO - Compression lifecycle reset
+2026-12-03T00:38:46.2590 | reset | INFO - Compression lifecycle reset
+--------------------------- Captured stdout teardown ---------------------------
+2026-12-03T00:38:46.2601 | reset | INFO - Compression lifecycle reset
+____________________________ test_oneshot_loss_mask ____________________________
+---------------------------- Captured stdout setup -----------------------------
+2026-12-03T00:38:46.2607 | reset | INFO - Compression lifecycle reset
+----------------------------- Captured stdout call -----------------------------
+2026-12-03T00:38:46.2610 | reset | INFO - Compression lifecycle reset
+2026-12-03T00:38:46.3712 | __init__ | WARNING - Disabling tokenizer parallelism due to threading conflict between FastTokenizer and Datasets. Set TOKENIZERS_PARALLELISM=false to suppress this warning.
+2026-12-03T00:38:46.3877 | reset | INFO - Compression lifecycle reset
+2026-12-03T00:38:47.0202 | from_modifiers | INFO - Creating recipe from modifiers
+2026-12-03T00:38:47.0280 | get_main_device | WARNING - No accelerator available! Compressing model on CPU instead
+2026-12-03T00:38:47.0495 | get_main_device | WARNING - No accelerator available! Compressing model on CPU instead
+2026-12-03T00:38:47.0606 | _log_observer_default_override | INFO - Overriding default weight observer 'imatrix_mse' with 'memoryless_minmax'
+2026-12-03T00:38:47.0678 | initialize | INFO - Compression lifecycle initialized for 1 modifiers
+2026-12-03T00:38:47.0680 | IndependentPipeline | INFO - Inferred `SequentialPipeline` for `GPTQModifier`
+2026-12-03T00:38:47.0680 | get_main_device | WARNING - No accelerator available! Compressing model on CPU instead
+2026-12-03T00:38:47.1259 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.self_attn.q_proj']
+2026-12-03T00:38:47.1317 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:47.1318 | GPTQ | METRIC - error 0.04
+2026-12-03T00:38:47.1321 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.self_attn.o_proj']
+2026-12-03T00:38:47.1371 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.1372 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.1374 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.self_attn.k_proj']
+2026-12-03T00:38:47.1423 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.1424 | GPTQ | METRIC - error 0.03
+2026-12-03T00:38:47.1427 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.self_attn.v_proj']
+2026-12-03T00:38:47.1476 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.1477 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.1479 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.mlp.gate_proj']
+2026-12-03T00:38:47.1529 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.1530 | GPTQ | METRIC - error 0.03
+2026-12-03T00:38:47.1533 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.mlp.up_proj']
+2026-12-03T00:38:47.1583 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.1584 | GPTQ | METRIC - error 0.02
+2026-12-03T00:38:47.1586 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.mlp.down_proj']
+2026-12-03T00:38:47.1685 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:47.1686 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.1716 | get_module_device | WARNING - Unable to get execution device of MemorylessMinMaxObserver(), falling back to CPU
+2026-12-03T00:38:47.1783 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.self_attn.q_proj']
+2026-12-03T00:38:47.1833 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.1834 | GPTQ | METRIC - error 0.07
+2026-12-03T00:38:47.1837 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.self_attn.o_proj']
+2026-12-03T00:38:47.1885 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.1886 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.1889 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.self_attn.k_proj']
+2026-12-03T00:38:47.1938 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.1939 | GPTQ | METRIC - error 0.08
+2026-12-03T00:38:47.1941 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.self_attn.v_proj']
+2026-12-03T00:38:47.1990 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.1991 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.1993 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.mlp.gate_proj']
+2026-12-03T00:38:47.2043 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.2044 | GPTQ | METRIC - error 0.05
+2026-12-03T00:38:47.2047 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.mlp.up_proj']
+2026-12-03T00:38:47.2096 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.2097 | GPTQ | METRIC - error 0.03
+2026-12-03T00:38:47.2099 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.mlp.down_proj']
+2026-12-03T00:38:47.2196 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:47.2197 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.2290 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.self_attn.q_proj']
+2026-12-03T00:38:47.2339 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.2340 | GPTQ | METRIC - error 0.12
+2026-12-03T00:38:47.2342 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.self_attn.o_proj']
+2026-12-03T00:38:47.2391 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.2392 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.2395 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.self_attn.k_proj']
+2026-12-03T00:38:47.2445 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.2446 | GPTQ | METRIC - error 0.18
+2026-12-03T00:38:47.2449 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.self_attn.v_proj']
+2026-12-03T00:38:47.2499 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.2499 | GPTQ | METRIC - error 0.01
+2026-12-03T00:38:47.2502 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.mlp.gate_proj']
+2026-12-03T00:38:47.2553 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.2554 | GPTQ | METRIC - error 0.06
+2026-12-03T00:38:47.2557 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.mlp.up_proj']
+2026-12-03T00:38:47.2606 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.2607 | GPTQ | METRIC - error 0.04
+2026-12-03T00:38:47.2610 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.mlp.down_proj']
+2026-12-03T00:38:47.2710 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:47.2711 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.2805 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.self_attn.q_proj']
+2026-12-03T00:38:47.2855 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.2855 | GPTQ | METRIC - error 0.11
+2026-12-03T00:38:47.2858 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.self_attn.o_proj']
+2026-12-03T00:38:47.2907 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.2907 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.2910 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.self_attn.k_proj']
+2026-12-03T00:38:47.2976 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:47.2978 | GPTQ | METRIC - error 0.10
+2026-12-03T00:38:47.2982 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.self_attn.v_proj']
+2026-12-03T00:38:47.3032 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.3033 | GPTQ | METRIC - error 0.02
+2026-12-03T00:38:47.3036 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.mlp.gate_proj']
+2026-12-03T00:38:47.3086 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.3087 | GPTQ | METRIC - error 0.08
+2026-12-03T00:38:47.3089 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.mlp.up_proj']
+2026-12-03T00:38:47.3139 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.3140 | GPTQ | METRIC - error 0.04
+2026-12-03T00:38:47.3142 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.mlp.down_proj']
+2026-12-03T00:38:47.3239 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:47.3240 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.3343 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.self_attn.q_proj']
+2026-12-03T00:38:47.3392 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.3393 | GPTQ | METRIC - error 0.11
+2026-12-03T00:38:47.3396 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.self_attn.o_proj']
+2026-12-03T00:38:47.3444 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.3445 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.3448 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.self_attn.k_proj']
+2026-12-03T00:38:47.3496 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.3497 | GPTQ | METRIC - error 0.10
+2026-12-03T00:38:47.3499 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.self_attn.v_proj']
+2026-12-03T00:38:47.3548 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.3549 | GPTQ | METRIC - error 0.02
+2026-12-03T00:38:47.3551 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.mlp.gate_proj']
+2026-12-03T00:38:47.3601 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.3602 | GPTQ | METRIC - error 0.08
+2026-12-03T00:38:47.3605 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.mlp.up_proj']
+2026-12-03T00:38:47.3654 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.3655 | GPTQ | METRIC - error 0.04
+2026-12-03T00:38:47.3657 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.mlp.down_proj']
+2026-12-03T00:38:47.3753 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:47.3754 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.3855 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.self_attn.q_proj']
+2026-12-03T00:38:47.3905 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.3905 | GPTQ | METRIC - error 0.09
+2026-12-03T00:38:47.3908 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.self_attn.o_proj']
+2026-12-03T00:38:47.3957 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.3958 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.3960 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.self_attn.k_proj']
+2026-12-03T00:38:47.4009 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.4010 | GPTQ | METRIC - error 0.12
+2026-12-03T00:38:47.4012 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.self_attn.v_proj']
+2026-12-03T00:38:47.4061 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.4062 | GPTQ | METRIC - error 0.01
+2026-12-03T00:38:47.4064 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.mlp.gate_proj']
+2026-12-03T00:38:47.4114 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.4115 | GPTQ | METRIC - error 0.09
+2026-12-03T00:38:47.4118 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.mlp.up_proj']
+2026-12-03T00:38:47.4168 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.4169 | GPTQ | METRIC - error 0.05
+2026-12-03T00:38:47.4171 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.mlp.down_proj']
+2026-12-03T00:38:47.4269 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:47.4270 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.4335 | finalize | INFO - Compression lifecycle finalized for 1 modifiers
+2026-12-03T00:38:47.4344 | reset | INFO - Compression lifecycle reset
+2026-12-03T00:38:47.4345 | reset | INFO - Compression lifecycle reset
+2026-12-03T00:38:47.4811 | reset | INFO - Compression lifecycle reset
+2026-12-03T00:38:47.4825 | from_modifiers | INFO - Creating recipe from modifiers
+2026-12-03T00:38:47.4889 | initialize | INFO - Compression lifecycle initialized for 1 modifiers
+2026-12-03T00:38:47.4890 | IndependentPipeline | INFO - Inferred `SequentialPipeline` for `GPTQModifier`
+2026-12-03T00:38:47.4891 | get_main_device | WARNING - No accelerator available! Compressing model on CPU instead
+2026-12-03T00:38:47.5361 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.self_attn.q_proj']
+2026-12-03T00:38:47.5412 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.5413 | GPTQ | METRIC - error 0.04
+2026-12-03T00:38:47.5416 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.self_attn.o_proj']
+2026-12-03T00:38:47.5465 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.5466 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.5469 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.self_attn.k_proj']
+2026-12-03T00:38:47.5517 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.5518 | GPTQ | METRIC - error 0.03
+2026-12-03T00:38:47.5521 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.self_attn.v_proj']
+2026-12-03T00:38:47.5569 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.5570 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.5573 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.mlp.gate_proj']
+2026-12-03T00:38:47.5622 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.5623 | GPTQ | METRIC - error 0.03
+2026-12-03T00:38:47.5626 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.mlp.up_proj']
+2026-12-03T00:38:47.5675 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.5676 | GPTQ | METRIC - error 0.02
+2026-12-03T00:38:47.5678 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.mlp.down_proj']
+2026-12-03T00:38:47.5775 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:47.5776 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.5877 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.self_attn.q_proj']
+2026-12-03T00:38:47.5926 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.5927 | GPTQ | METRIC - error 0.07
+2026-12-03T00:38:47.5930 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.self_attn.o_proj']
+2026-12-03T00:38:47.5978 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.5979 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.5981 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.self_attn.k_proj']
+2026-12-03T00:38:47.6030 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.6031 | GPTQ | METRIC - error 0.08
+2026-12-03T00:38:47.6033 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.self_attn.v_proj']
+2026-12-03T00:38:47.6082 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.6083 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.6085 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.mlp.gate_proj']
+2026-12-03T00:38:47.6135 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.6136 | GPTQ | METRIC - error 0.05
+2026-12-03T00:38:47.6138 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.mlp.up_proj']
+2026-12-03T00:38:47.6188 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.6188 | GPTQ | METRIC - error 0.03
+2026-12-03T00:38:47.6191 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.mlp.down_proj']
+2026-12-03T00:38:47.6287 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:47.6288 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.6388 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.self_attn.q_proj']
+2026-12-03T00:38:47.6437 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.6438 | GPTQ | METRIC - error 0.12
+2026-12-03T00:38:47.6441 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.self_attn.o_proj']
+2026-12-03T00:38:47.6490 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.6491 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.6494 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.self_attn.k_proj']
+2026-12-03T00:38:47.6543 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.6544 | GPTQ | METRIC - error 0.18
+2026-12-03T00:38:47.6546 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.self_attn.v_proj']
+2026-12-03T00:38:47.6595 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.6595 | GPTQ | METRIC - error 0.01
+2026-12-03T00:38:47.6598 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.mlp.gate_proj']
+2026-12-03T00:38:47.6648 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.6648 | GPTQ | METRIC - error 0.06
+2026-12-03T00:38:47.6651 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.mlp.up_proj']
+2026-12-03T00:38:47.6700 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.6701 | GPTQ | METRIC - error 0.04
+2026-12-03T00:38:47.6703 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.mlp.down_proj']
+2026-12-03T00:38:47.6800 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:47.6801 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.6900 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.self_attn.q_proj']
+2026-12-03T00:38:47.6949 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.6950 | GPTQ | METRIC - error 0.11
+2026-12-03T00:38:47.6953 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.self_attn.o_proj']
+2026-12-03T00:38:47.7001 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.7002 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.7005 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.self_attn.k_proj']
+2026-12-03T00:38:47.7054 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.7055 | GPTQ | METRIC - error 0.10
+2026-12-03T00:38:47.7057 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.self_attn.v_proj']
+2026-12-03T00:38:47.7106 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.7107 | GPTQ | METRIC - error 0.02
+2026-12-03T00:38:47.7109 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.mlp.gate_proj']
+2026-12-03T00:38:47.7160 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.7161 | GPTQ | METRIC - error 0.08
+2026-12-03T00:38:47.7164 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.mlp.up_proj']
+2026-12-03T00:38:47.7214 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.7214 | GPTQ | METRIC - error 0.04
+2026-12-03T00:38:47.7217 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.mlp.down_proj']
+2026-12-03T00:38:47.7313 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:47.7314 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.7416 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.self_attn.q_proj']
+2026-12-03T00:38:47.7466 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.7467 | GPTQ | METRIC - error 0.11
+2026-12-03T00:38:47.7469 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.self_attn.o_proj']
+2026-12-03T00:38:47.7518 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.7519 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.7521 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.self_attn.k_proj']
+2026-12-03T00:38:47.7570 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.7571 | GPTQ | METRIC - error 0.10
+2026-12-03T00:38:47.7573 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.self_attn.v_proj']
+2026-12-03T00:38:47.7622 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.7623 | GPTQ | METRIC - error 0.02
+2026-12-03T00:38:47.7625 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.mlp.gate_proj']
+2026-12-03T00:38:47.7674 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.7675 | GPTQ | METRIC - error 0.08
+2026-12-03T00:38:47.7678 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.mlp.up_proj']
+2026-12-03T00:38:47.7727 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.7728 | GPTQ | METRIC - error 0.04
+2026-12-03T00:38:47.7731 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.mlp.down_proj']
+2026-12-03T00:38:47.7828 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:47.7829 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.7933 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.self_attn.q_proj']
+2026-12-03T00:38:47.7982 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.7983 | GPTQ | METRIC - error 0.09
+2026-12-03T00:38:47.7986 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.self_attn.o_proj']
+2026-12-03T00:38:47.8034 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.8035 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.8038 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.self_attn.k_proj']
+2026-12-03T00:38:47.8088 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.8089 | GPTQ | METRIC - error 0.12
+2026-12-03T00:38:47.8091 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.self_attn.v_proj']
+2026-12-03T00:38:47.8140 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.8141 | GPTQ | METRIC - error 0.01
+2026-12-03T00:38:47.8143 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.mlp.gate_proj']
+2026-12-03T00:38:47.8192 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.8193 | GPTQ | METRIC - error 0.09
+2026-12-03T00:38:47.8196 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.mlp.up_proj']
+2026-12-03T00:38:47.8245 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.8246 | GPTQ | METRIC - error 0.05
+2026-12-03T00:38:47.8249 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.mlp.down_proj']
+2026-12-03T00:38:47.8344 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:47.8345 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.8409 | finalize | INFO - Compression lifecycle finalized for 1 modifiers
+2026-12-03T00:38:47.8417 | reset | INFO - Compression lifecycle reset
+2026-12-03T00:38:47.8418 | reset | INFO - Compression lifecycle reset
+2026-12-03T00:38:47.8837 | reset | INFO - Compression lifecycle reset
+2026-12-03T00:38:47.8856 | from_modifiers | INFO - Creating recipe from modifiers
+2026-12-03T00:38:47.8917 | initialize | INFO - Compression lifecycle initialized for 1 modifiers
+2026-12-03T00:38:47.8918 | IndependentPipeline | INFO - Inferred `SequentialPipeline` for `GPTQModifier`
+2026-12-03T00:38:47.8919 | get_main_device | WARNING - No accelerator available! Compressing model on CPU instead
+2026-12-03T00:38:47.9369 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.self_attn.q_proj']
+2026-12-03T00:38:47.9421 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.9422 | GPTQ | METRIC - error 0.03
+2026-12-03T00:38:47.9424 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.self_attn.o_proj']
+2026-12-03T00:38:47.9473 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.9474 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.9477 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.self_attn.k_proj']
+2026-12-03T00:38:47.9526 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.9527 | GPTQ | METRIC - error 0.02
+2026-12-03T00:38:47.9529 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.self_attn.v_proj']
+2026-12-03T00:38:47.9578 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.9579 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.9582 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.mlp.gate_proj']
+2026-12-03T00:38:47.9631 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.9632 | GPTQ | METRIC - error 0.02
+2026-12-03T00:38:47.9634 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.mlp.up_proj']
+2026-12-03T00:38:47.9684 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.9685 | GPTQ | METRIC - error 0.02
+2026-12-03T00:38:47.9688 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.mlp.down_proj']
+2026-12-03T00:38:47.9784 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:47.9785 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.9884 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.self_attn.q_proj']
+2026-12-03T00:38:47.9934 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.9935 | GPTQ | METRIC - error 0.04
+2026-12-03T00:38:47.9937 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.self_attn.o_proj']
+2026-12-03T00:38:47.9987 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:47.9988 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:47.9990 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.self_attn.k_proj']
+2026-12-03T00:38:48.0039 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.0040 | GPTQ | METRIC - error 0.05
+2026-12-03T00:38:48.0043 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.self_attn.v_proj']
+2026-12-03T00:38:48.0092 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.0093 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:48.0095 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.mlp.gate_proj']
+2026-12-03T00:38:48.0146 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.0147 | GPTQ | METRIC - error 0.03
+2026-12-03T00:38:48.0150 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.mlp.up_proj']
+2026-12-03T00:38:48.0201 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:48.0202 | GPTQ | METRIC - error 0.02
+2026-12-03T00:38:48.0204 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.mlp.down_proj']
+2026-12-03T00:38:48.0302 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:48.0303 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:48.0409 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.self_attn.q_proj']
+2026-12-03T00:38:48.0459 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.0460 | GPTQ | METRIC - error 0.08
+2026-12-03T00:38:48.0463 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.self_attn.o_proj']
+2026-12-03T00:38:48.0512 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.0513 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:48.0516 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.self_attn.k_proj']
+2026-12-03T00:38:48.0565 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.0566 | GPTQ | METRIC - error 0.12
+2026-12-03T00:38:48.0568 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.self_attn.v_proj']
+2026-12-03T00:38:48.0618 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.0619 | GPTQ | METRIC - error 0.01
+2026-12-03T00:38:48.0621 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.mlp.gate_proj']
+2026-12-03T00:38:48.0671 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.0672 | GPTQ | METRIC - error 0.04
+2026-12-03T00:38:48.0675 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.mlp.up_proj']
+2026-12-03T00:38:48.0725 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.0726 | GPTQ | METRIC - error 0.03
+2026-12-03T00:38:48.0728 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.mlp.down_proj']
+2026-12-03T00:38:48.0827 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:48.0828 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:48.0931 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.self_attn.q_proj']
+2026-12-03T00:38:48.0981 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.0982 | GPTQ | METRIC - error 0.07
+2026-12-03T00:38:48.0984 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.self_attn.o_proj']
+2026-12-03T00:38:48.1033 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.1034 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:48.1037 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.self_attn.k_proj']
+2026-12-03T00:38:48.1087 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.1087 | GPTQ | METRIC - error 0.07
+2026-12-03T00:38:48.1090 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.self_attn.v_proj']
+2026-12-03T00:38:48.1139 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.1140 | GPTQ | METRIC - error 0.01
+2026-12-03T00:38:48.1142 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.mlp.gate_proj']
+2026-12-03T00:38:48.1192 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.1193 | GPTQ | METRIC - error 0.05
+2026-12-03T00:38:48.1195 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.mlp.up_proj']
+2026-12-03T00:38:48.1246 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.1246 | GPTQ | METRIC - error 0.03
+2026-12-03T00:38:48.1249 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.mlp.down_proj']
+2026-12-03T00:38:48.1347 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:48.1348 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:48.1450 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.self_attn.q_proj']
+2026-12-03T00:38:48.1501 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.1502 | GPTQ | METRIC - error 0.07
+2026-12-03T00:38:48.1504 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.self_attn.o_proj']
+2026-12-03T00:38:48.1554 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.1554 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:48.1557 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.self_attn.k_proj']
+2026-12-03T00:38:48.1607 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.1608 | GPTQ | METRIC - error 0.07
+2026-12-03T00:38:48.1610 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.self_attn.v_proj']
+2026-12-03T00:38:48.1659 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.1660 | GPTQ | METRIC - error 0.01
+2026-12-03T00:38:48.1662 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.mlp.gate_proj']
+2026-12-03T00:38:48.1713 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.1713 | GPTQ | METRIC - error 0.06
+2026-12-03T00:38:48.1716 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.mlp.up_proj']
+2026-12-03T00:38:48.1766 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.1767 | GPTQ | METRIC - error 0.03
+2026-12-03T00:38:48.1770 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.mlp.down_proj']
+2026-12-03T00:38:48.1868 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:48.1869 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:48.1978 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.self_attn.q_proj']
+2026-12-03T00:38:48.2028 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.2029 | GPTQ | METRIC - error 0.06
+2026-12-03T00:38:48.2031 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.self_attn.o_proj']
+2026-12-03T00:38:48.2080 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.2081 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:48.2084 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.self_attn.k_proj']
+2026-12-03T00:38:48.2133 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.2134 | GPTQ | METRIC - error 0.08
+2026-12-03T00:38:48.2136 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.self_attn.v_proj']
+2026-12-03T00:38:48.2185 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.2186 | GPTQ | METRIC - error 0.01
+2026-12-03T00:38:48.2189 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.mlp.gate_proj']
+2026-12-03T00:38:48.2238 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.2239 | GPTQ | METRIC - error 0.06
+2026-12-03T00:38:48.2241 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.mlp.up_proj']
+2026-12-03T00:38:48.2291 | GPTQ | METRIC - time 0.00s
+2026-12-03T00:38:48.2292 | GPTQ | METRIC - error 0.03
+2026-12-03T00:38:48.2295 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.mlp.down_proj']
+2026-12-03T00:38:48.2392 | GPTQ | METRIC - time 0.01s
+2026-12-03T00:38:48.2393 | GPTQ | METRIC - error 0.00
+2026-12-03T00:38:48.2460 | finalize | INFO - Compression lifecycle finalized for 1 modifiers
+2026-12-03T00:38:48.2468 | reset | INFO - Compression lifecycle reset
+----------------------------- Captured stderr call -----------------------------
+Loading weights:   0%|          | 0/57 [00:00<?, ?it/s]Loading weights: 100%|██████████| 57/57 [00:00<00:00, 10328.57it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[transformers] The `check_model_inputs` decorator is deprecated in favor of `merge_with_config_defaults`.
+Applying quantization config:   0%|          | 0/42 [00:00<?, ?it/s]Applying quantization config: 100%|██████████| 42/42 [00:00<00:00, 8726.45it/s]
+W1203 00:38:47.090000 3711629 torch/fx/_symbolic_trace.py:56] is_fx_tracing will return true for both fx.symbolic_trace and torch.export. Please use is_fx_tracing_symbolic_tracing() for specifically fx.symbolic_trace or torch.compiler.is_compiling() for specifically torch.export/compile.
+Preparing cache:   0%|          | 0/4 [00:00<?, ?it/s]Preparing cache: 100%|██████████| 4/4 [00:00<00:00, 3960.63it/s]
+(1/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](1/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 1405.60it/s]
+(1/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](1/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 2987.93it/s]
+(2/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](2/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 665.08it/s]
+(2/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](2/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 1621.30it/s]
+(3/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](3/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 908.40it/s]
+(3/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](3/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 1663.25it/s]
+(4/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](4/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 978.09it/s]
+(4/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](4/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 1645.79it/s]
+(5/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](5/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 950.28it/s]
+(5/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](5/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 1431.38it/s]
+(6/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](6/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 912.45it/s]
+(6/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](6/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 1615.68it/s]
+(7/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](7/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 783.43it/s]
+(7/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](7/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 1399.03it/s]
+Loading weights:   0%|          | 0/57 [00:00<?, ?it/s]Loading weights: 100%|██████████| 57/57 [00:00<00:00, 10287.23it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Applying quantization config:   0%|          | 0/42 [00:00<?, ?it/s]Applying quantization config: 100%|██████████| 42/42 [00:00<00:00, 9851.84it/s]
+Preparing cache:   0%|          | 0/4 [00:00<?, ?it/s]Preparing cache: 100%|██████████| 4/4 [00:00<00:00, 3909.86it/s]
+(1/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](1/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 1777.81it/s]
+(1/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](1/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 3332.78it/s]
+(2/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](2/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 821.16it/s]
+(2/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](2/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 1607.01it/s]
+(3/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](3/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 839.45it/s]
+(3/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](3/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 1631.87it/s]
+(4/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](4/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 838.40it/s]
+(4/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](4/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 1576.81it/s]
+(5/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](5/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 874.13it/s]
+(5/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](5/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 1560.53it/s]
+(6/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](6/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 834.15it/s]
+(6/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](6/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 1627.75it/s]
+(7/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](7/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 737.27it/s]
+(7/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](7/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 1417.83it/s]
+Loading weights:   0%|          | 0/57 [00:00<?, ?it/s]Loading weights: 100%|██████████| 57/57 [00:00<00:00, 10477.95it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Applying quantization config:   0%|          | 0/42 [00:00<?, ?it/s]Applying quantization config: 100%|██████████| 42/42 [00:00<00:00, 10293.97it/s]
+Preparing cache:   0%|          | 0/4 [00:00<?, ?it/s]Preparing cache: 100%|██████████| 4/4 [00:00<00:00, 4675.92it/s]
+(1/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](1/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 1936.43it/s]
+(1/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](1/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 3063.21it/s]
+(2/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](2/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 822.65it/s]
+(2/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](2/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 1606.86it/s]
+(3/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](3/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 867.35it/s]
+(3/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](3/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 1485.63it/s]
+(4/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](4/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 784.24it/s]
+(4/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](4/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 1520.09it/s]
+(5/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](5/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 813.16it/s]
+(5/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](5/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 1537.50it/s]
+(6/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](6/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 817.40it/s]
+(6/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](6/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 1482.48it/s]
+(7/7): Calibrating:   0%|          | 0/4 [00:00<?, ?it/s](7/7): Calibrating: 100%|██████████| 4/4 [00:00<00:00, 704.63it/s]
+(7/7): Propagating:   0%|          | 0/4 [00:00<?, ?it/s](7/7): Propagating: 100%|██████████| 4/4 [00:00<00:00, 1279.63it/s]
+------------------------------ Captured log call -------------------------------
+WARNING  llmcompressor.modeling.kimi_k3.modeling_kimi_linear:modeling_kimi_linear.py:88 Plese run `pip install -U fla-core einops tiktoken`
+--------------------------- Captured stdout teardown ---------------------------
+2026-12-03T00:38:48.2495 | reset | INFO - Compression lifecycle reset
+=========================== short test summary info ============================
+PASSED tests/llmcompressor/modifiers/gptq/test_loss_mask.py::test_all_ones_mask_matches_unmasked
+PASSED tests/llmcompressor/modifiers/gptq/test_loss_mask.py::test_mask_excludes_tokens
+PASSED tests/llmcompressor/modifiers/gptq/test_loss_mask.py::test_conv1d_mask
+PASSED tests/llmcompressor/modifiers/gptq/test_loss_mask.py::test_mask_shape_mismatch_raises
+PASSED tests/llmcompressor/modifiers/gptq/test_loss_mask.py::test_conv2d_mask_raises
+PASSED tests/llmcompressor/modifiers/gptq/test_loss_mask.py::test_calibrate_module_reads_mask_from_state
+PASSED tests/llmcompressor/modifiers/gptq/test_loss_mask.py::test_oneshot_loss_mask
+SKIPPED [1] tests/llmcompressor/modifiers/gptq/test_expert_gram.py:21: requires CUDA
+SKIPPED [2] tests/llmcompressor/modifiers/gptq/test_expert_gram.py:71: requires CUDA
+================== 7 passed, 3 skipped, 18 warnings in 2.15s ===================
