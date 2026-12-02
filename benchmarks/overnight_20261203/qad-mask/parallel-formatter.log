@@ -1,0 +1,93 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+rootdir: /tmp/llmc-overnight-cpu-20261203
+configfile: pyproject.toml
+plugins: typeguard-4.6.0, anyio-4.14.2
+collected 73 items
+
+tests/llmcompressor/modifiers/qad/test_base.py ........s..s............. [ 34%]
+......................                                                   [ 64%]
+tests/llmcompressor/modifiers/qad/test_loss_mask.py ....                 [ 69%]
+tests/llmcompressor/modifiers/qad/test_precision.py ....                 [ 75%]
+tests/llmcompressor/modifiers/qad/test_reobserve.py ...                  [ 79%]
+tests/llmcompressor/modifiers/qad/test_save.py ..ss..ss                  [ 90%]
+tests/llmcompressor/modifiers/qad/test_teacher.py .......E               [100%]
+
+==================================== ERRORS ====================================
+_ ERROR at teardown of test_missing_weight_qparams_rejected_before_optimization _
+
+    @pytest.fixture(scope="session", autouse=True)
+    def check_for_created_files():
+        local_ignore_dirs = ["__pycache__", "sparse_logs", "test-results", ".pytest_cache"]
+        local_ignore_files = [".coverage"]
+        tmp_ignore_dirs = ["pytest-of", "torchinductor", "torchrun-logs"]
+        start_files_root = _get_files(
+            directory=r".", ignore_dirs=local_ignore_dirs, ignore_files=local_ignore_files
+        )
+        start_files_temp = _get_files(
+            directory=tempfile.gettempdir(), ignore_dirs=tmp_ignore_dirs
+        )
+        yield
+        log_dir = os.environ.get("NM_TEST_LOG_DIR")
+        if os.path.isdir(log_dir):
+            shutil.rmtree(log_dir)
+    
+        # allow creation of __pycache__ directories
+        end_files_root = _get_files(
+            directory=r".", ignore_dirs=local_ignore_dirs, ignore_files=local_ignore_files
+        )
+        # assert no files created in root directory while running
+        # the pytest suite
+>       assert len(start_files_root) >= len(end_files_root), (
+            f"{len(end_files_root) - len(start_files_root)} "
+            f"files created in current working "
+            f"directory during pytest run. "
+            f"Created files: {set(end_files_root) - set(start_files_root)}"
+        )
+E       AssertionError: 1 files created in current working directory during pytest run. Created files: {'/tmp/llmc-overnight-cpu-20261203/.ruff_cache/0.14.10/7856717927076450277'}
+E       assert 997 >= 998
+E        +  where 997 = len(['/tmp/llmc-overnight-cpu-20261203/.coderabbit.yaml', '/tmp/llmc-overnight-cpu-20261203/.gitignore', '/tmp/llmc-overni...ocs.yaml', '/tmp/llmc-overnight-cpu-20261203/CITATION.cff', '/tmp/llmc-overnight-cpu-20261203/CODE_OF_CONDUCT.md', ...])
+E        +  and   998 = len(['/tmp/llmc-overnight-cpu-20261203/.coderabbit.yaml', '/tmp/llmc-overnight-cpu-20261203/.gitignore', '/tmp/llmc-overni...ocs.yaml', '/tmp/llmc-overnight-cpu-20261203/CITATION.cff', '/tmp/llmc-overnight-cpu-20261203/CODE_OF_CONDUCT.md', ...])
+
+tests/llmcompressor/conftest.py:70: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+2026-12-03T00:42:26.5762 | reset | INFO - Compression lifecycle reset
+----------------------------- Captured stdout call -----------------------------
+2026-12-03T00:42:26.5790 | targets_embeddings | WARNING - Cannot check embeddings. If this model has word embeddings, please implement `get_input_embeddings` and `get_output_embeddings`
+2026-12-03T00:42:26.5812 | on_sequential_epoch_end | INFO - QAD cached 6 local teacher batches for seq_target
+----------------------------- Captured stderr call -----------------------------
+Applying quantization config:   0%|          | 0/3 [00:00<?, ?it/s]Applying quantization config: 100%|██████████| 3/3 [00:00<00:00, 7137.22it/s]
+--------------------------- Captured stdout teardown ---------------------------
+2026-12-03T00:42:26.5819 | reset | INFO - Compression lifecycle reset
+=============================== warnings summary ===============================
+tests/llmcompressor/modifiers/qad/test_base.py: 12 warnings
+tests/llmcompressor/modifiers/qad/test_loss_mask.py: 1 warning
+tests/llmcompressor/modifiers/qad/test_save.py: 4 warnings
+tests/llmcompressor/modifiers/qad/test_teacher.py: 4 warnings
+  /tmp/llmc-overnight-cpu-20261203/src/llmcompressor/pipelines/sequential/helpers.py:864: FutureWarning: Found persistent modules outside of subgraphs. This feature will be deprecated in a future release.
+    return func(*args, **kwargs)
+
+tests/llmcompressor/modifiers/qad/test_base.py: 14 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/llmcompressor/modifiers/qad/test_save.py::test_nvfp4_save_reload[dtype0-cpu-rtn]
+tests/llmcompressor/modifiers/qad/test_save.py::test_nvfp4_save_reload[dtype0-cpu-gptq]
+tests/llmcompressor/modifiers/qad/test_save.py::test_nvfp4_save_reload[dtype1-cpu-rtn]
+tests/llmcompressor/modifiers/qad/test_save.py::test_nvfp4_save_reload[dtype1-cpu-gptq]
+  /tmp/overnight-llmc-env/lib/python3.12/site-packages/transformers/modeling_utils.py:3509: UserWarning: Attempting to save a model with offloaded modules. Ensure that unallocated cpu memory exceeds the `shard_size` (50GB default)
+    warnings.warn(
+
+tests/llmcompressor/modifiers/qad/test_save.py::test_nvfp4_save_reload[dtype0-cpu-rtn]
+tests/llmcompressor/modifiers/qad/test_save.py::test_nvfp4_save_reload[dtype0-cpu-gptq]
+tests/llmcompressor/modifiers/qad/test_save.py::test_nvfp4_save_reload[dtype1-cpu-rtn]
+tests/llmcompressor/modifiers/qad/test_save.py::test_nvfp4_save_reload[dtype1-cpu-gptq]
+  /tmp/overnight-llmc-env/lib/python3.12/site-packages/transformers/quantizers/auto.py:279: UserWarning: You passed `quantization_config` or equivalent parameters to `from_pretrained` but the model you're loading already has a `quantization_config` attribute. The `quantization_config` from the model will be used.However, loading attributes (e.g. ['dequantize', 'use_optimized_inference']) will be overwritten with the one you passed to `from_pretrained`. The rest will be ignored.
+    warnings.warn(warning_msg)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [2] tests/llmcompressor/modifiers/qad/test_base.py:209: AWQ calibration requires an accelerator for pinned memory
+SKIPPED [4] tests/llmcompressor/modifiers/qad/test_save.py:31: CUDA device required
+ERROR tests/llmcompressor/modifiers/qad/test_teacher.py::test_missing_weight_qparams_rejected_before_optimization
+============= 67 passed, 6 skipped, 43 warnings, 1 error in 8.03s ==============

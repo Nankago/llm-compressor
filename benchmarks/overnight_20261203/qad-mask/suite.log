@@ -1,0 +1,46 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+rootdir: /tmp/llmc-overnight-cpu-20261203
+configfile: pyproject.toml
+plugins: typeguard-4.6.0, anyio-4.14.2
+collected 73 items
+
+tests/llmcompressor/modifiers/qad/test_base.py ........s..s............. [ 34%]
+......................                                                   [ 64%]
+tests/llmcompressor/modifiers/qad/test_loss_mask.py ....                 [ 69%]
+tests/llmcompressor/modifiers/qad/test_precision.py ....                 [ 75%]
+tests/llmcompressor/modifiers/qad/test_reobserve.py ...                  [ 79%]
+tests/llmcompressor/modifiers/qad/test_save.py ..ss..ss                  [ 90%]
+tests/llmcompressor/modifiers/qad/test_teacher.py .......                [100%]
+
+=============================== warnings summary ===============================
+tests/llmcompressor/modifiers/qad/test_base.py: 12 warnings
+tests/llmcompressor/modifiers/qad/test_loss_mask.py: 1 warning
+tests/llmcompressor/modifiers/qad/test_save.py: 4 warnings
+tests/llmcompressor/modifiers/qad/test_teacher.py: 4 warnings
+  /tmp/llmc-overnight-cpu-20261203/src/llmcompressor/pipelines/sequential/helpers.py:864: FutureWarning: Found persistent modules outside of subgraphs. This feature will be deprecated in a future release.
+    return func(*args, **kwargs)
+
+tests/llmcompressor/modifiers/qad/test_base.py: 14 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/llmcompressor/modifiers/qad/test_save.py::test_nvfp4_save_reload[dtype0-cpu-rtn]
+tests/llmcompressor/modifiers/qad/test_save.py::test_nvfp4_save_reload[dtype0-cpu-gptq]
+tests/llmcompressor/modifiers/qad/test_save.py::test_nvfp4_save_reload[dtype1-cpu-rtn]
+tests/llmcompressor/modifiers/qad/test_save.py::test_nvfp4_save_reload[dtype1-cpu-gptq]
+  /tmp/overnight-llmc-env/lib/python3.12/site-packages/transformers/modeling_utils.py:3509: UserWarning: Attempting to save a model with offloaded modules. Ensure that unallocated cpu memory exceeds the `shard_size` (50GB default)
+    warnings.warn(
+
+tests/llmcompressor/modifiers/qad/test_save.py::test_nvfp4_save_reload[dtype0-cpu-rtn]
+tests/llmcompressor/modifiers/qad/test_save.py::test_nvfp4_save_reload[dtype0-cpu-gptq]
+tests/llmcompressor/modifiers/qad/test_save.py::test_nvfp4_save_reload[dtype1-cpu-rtn]
+tests/llmcompressor/modifiers/qad/test_save.py::test_nvfp4_save_reload[dtype1-cpu-gptq]
+  /tmp/overnight-llmc-env/lib/python3.12/site-packages/transformers/quantizers/auto.py:279: UserWarning: You passed `quantization_config` or equivalent parameters to `from_pretrained` but the model you're loading already has a `quantization_config` attribute. The `quantization_config` from the model will be used.However, loading attributes (e.g. ['dequantize', 'use_optimized_inference']) will be overwritten with the one you passed to `from_pretrained`. The rest will be ignored.
+    warnings.warn(warning_msg)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [2] tests/llmcompressor/modifiers/qad/test_base.py:209: AWQ calibration requires an accelerator for pinned memory
+SKIPPED [4] tests/llmcompressor/modifiers/qad/test_save.py:31: CUDA device required
+================== 67 passed, 6 skipped, 43 warnings in 7.51s ==================

@@ -1,0 +1,11 @@
+/usr/lib/python3/dist-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.
+Plugin: helpconfig, Hook: pytest_cmdline_parse
+ConftestImportFailure: ModuleNotFoundError: No module named 'llmcompressor.version' (from /tmp/llmc-overnight-cpu-20261203/tests/llmcompressor/conftest.py)
+For more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning
+  config = pluginmanager.hook.pytest_cmdline_parse(
+ImportError while loading conftest '/tmp/llmc-overnight-cpu-20261203/tests/llmcompressor/conftest.py'.
+tests/llmcompressor/conftest.py:8: in <module>
+    from llmcompressor.modifiers.factory import ModifierFactory
+src/llmcompressor/__init__.py:13: in <module>
+    from .version import __version__, version
+E   ModuleNotFoundError: No module named 'llmcompressor.version'
