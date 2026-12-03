@@ -1,0 +1,124 @@
+{
+  "bf16/eval.json": {
+    "mean_full_vocab_kl": 0.10679592192173004,
+    "window_full_vocab_kl": [
+      0.12240122258663177,
+      0.08620834350585938,
+      0.10758229345083237,
+      0.11099186539649963
+    ],
+    "mean_nll": 2.027296543121338,
+    "teacher_argmax_agreement": 0.8509804010391235,
+    "scored_tokens": 1020
+  },
+  "bf16/result.json": {
+    "source": "a44971474b08ce54095ab4661ebe3ea267226973",
+    "device": "cuda",
+    "threads": 2,
+    "gpu": "NVIDIA A800-SXM4-80GB",
+    "offload": "cpu",
+    "gram": "bf16",
+    "bf16_gram_calls": 56832,
+    "float32_matmul_precision": "highest",
+    "model_sha256": {
+      "model-00001-of-00002.safetensors": "6933b6375074dc6cc4c0b98c9e126cd5fc899ef0cd80db0a932a232c6393c9cd",
+      "model-00002-of-00002.safetensors": "271870f88e36f28ca87e86e11fa971b0b3e268fb9ac4495d42c66fdd1bc9d060"
+    },
+    "token_sha256": "9784cb0bc0b32cfa39a4714d5e5270f376993cc219cc37ebb258b7977f65cc6d",
+    "groups_sha256": "ff936d8c4d6ecb7e5c13c5f7bcad1cf1dbf996eb5940dbbaca7b5d839861aaa8",
+    "groups": 25,
+    "model_revision": "408b6e90baab8cf24f4aa9f8e19703ffa0a53b29",
+    "load_and_linearize_s": 2.188465189188719,
+    "oneshot_s": 65.2157225124538,
+    "allocated_bytes": 1238121984,
+    "reserved_bytes": 1975517184,
+    "export_s": 3.294072173535824,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "transformers": "5.24.0",
+      "compressed-tensors": "0.20.2a20261130",
+      "accelerate": "1.16.0",
+      "datasets": "5.2.0",
+      "safetensors": "0.8.0"
+    }
+  },
+  "stock/eval.json": {
+    "mean_full_vocab_kl": 0.1134842038154602,
+    "window_full_vocab_kl": [
+      0.11473647505044937,
+      0.10174109041690826,
+      0.11799093335866928,
+      0.1194683387875557
+    ],
+    "mean_nll": 2.038593292236328,
+    "teacher_argmax_agreement": 0.8480392098426819,
+    "scored_tokens": 1020
+  },
+  "stock/result.json": {
+    "source": "a44971474b08ce54095ab4661ebe3ea267226973",
+    "device": "cuda",
+    "threads": 2,
+    "gpu": "NVIDIA A800-SXM4-80GB",
+    "offload": "cpu",
+    "gram": "stock",
+    "bf16_gram_calls": 0,
+    "float32_matmul_precision": "highest",
+    "model_sha256": {
+      "model-00001-of-00002.safetensors": "6933b6375074dc6cc4c0b98c9e126cd5fc899ef0cd80db0a932a232c6393c9cd",
+      "model-00002-of-00002.safetensors": "271870f88e36f28ca87e86e11fa971b0b3e268fb9ac4495d42c66fdd1bc9d060"
+    },
+    "token_sha256": "9784cb0bc0b32cfa39a4714d5e5270f376993cc219cc37ebb258b7977f65cc6d",
+    "groups_sha256": "ff936d8c4d6ecb7e5c13c5f7bcad1cf1dbf996eb5940dbbaca7b5d839861aaa8",
+    "groups": 25,
+    "model_revision": "408b6e90baab8cf24f4aa9f8e19703ffa0a53b29",
+    "load_and_linearize_s": 2.1724351346492767,
+    "oneshot_s": 67.75880374759436,
+    "allocated_bytes": 1238121984,
+    "reserved_bytes": 1975517184,
+    "export_s": 3.5106768906116486,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "transformers": "5.24.0",
+      "compressed-tensors": "0.20.2a20261130",
+      "accelerate": "1.16.0",
+      "datasets": "5.2.0",
+      "safetensors": "0.8.0"
+    }
+  },
+  "teacher/eval.json": {
+    "mean_nll": 1.9508254528045654,
+    "scored_tokens": 1020
+  },
+  "parity": {
+    "tensors": 7274,
+    "tensor_manifest_sha256": "27248a85b92d5250a9665395c68ca913867ea90e25ea8859ecfc4c2b0f7f852a",
+    "left_files": {
+      "model.safetensors": "afc704dcf79bc4e4b692cbd387d4c4e5120b4375cc26e0c7f1218561544d6a9a"
+    },
+    "right_files": {
+      "model.safetensors": "5b3c858a30cd7bc333f1c9069211463c2f7b0a8e714d25bdda324d40ad14efcd"
+    },
+    "groups": {
+      "weight": {
+        "count": 74,
+        "sha256": "2b56908683338de2f52ca17de0443b5b9234c9b4c6f7b33d96157cb2aae493e8"
+      },
+      "weight_packed": {
+        "count": 2400,
+        "sha256": "64e7c591625957ca7b248d08fc74209c9fbd365636cdbbd712870b3b28fe19d6"
+      },
+      "weight_scale": {
+        "count": 2400,
+        "sha256": "5dfb76657261072de6b3c55929b6e2c711c0b56261a5a8a0a00102e555cfa7ed"
+      },
+      "weight_shape": {
+        "count": 2400,
+        "sha256": "b90e1969f2fefb31d375cb716d3a6c2358d35aa6ad97eaa4ce14b5abf9872a00"
+      }
+    },
+    "mismatch_by_field": {
+      "weight_packed": 2377,
+      "weight_scale": 2300
+    }
+  }
+}

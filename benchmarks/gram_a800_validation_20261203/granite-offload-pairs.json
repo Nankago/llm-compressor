@@ -1,0 +1,362 @@
+{
+  "results": {
+    "r1-cpu": {
+      "source": "a44971474b08ce54095ab4661ebe3ea267226973",
+      "device": "cuda",
+      "threads": 2,
+      "gpu": "NVIDIA A800-SXM4-80GB",
+      "offload": "cpu",
+      "gram": "stock",
+      "float32_matmul_precision": "highest",
+      "model_sha256": {
+        "model-00001-of-00002.safetensors": "6933b6375074dc6cc4c0b98c9e126cd5fc899ef0cd80db0a932a232c6393c9cd",
+        "model-00002-of-00002.safetensors": "271870f88e36f28ca87e86e11fa971b0b3e268fb9ac4495d42c66fdd1bc9d060"
+      },
+      "token_sha256": "9784cb0bc0b32cfa39a4714d5e5270f376993cc219cc37ebb258b7977f65cc6d",
+      "groups_sha256": "ff936d8c4d6ecb7e5c13c5f7bcad1cf1dbf996eb5940dbbaca7b5d839861aaa8",
+      "groups": 25,
+      "model_revision": "408b6e90baab8cf24f4aa9f8e19703ffa0a53b29",
+      "load_and_linearize_s": 2.1800119504332542,
+      "oneshot_s": 66.55402371287346,
+      "allocated_bytes": 1238121984,
+      "reserved_bytes": 1975517184,
+      "export_s": 3.6969799175858498,
+      "versions": {
+        "torch": "2.10.0+cu128",
+        "transformers": "5.24.0",
+        "compressed-tensors": "0.20.2a20261130",
+        "accelerate": "1.16.0",
+        "datasets": "5.2.0",
+        "safetensors": "0.8.0"
+      }
+    },
+    "r1-cuda": {
+      "source": "a44971474b08ce54095ab4661ebe3ea267226973",
+      "device": "cuda",
+      "threads": 2,
+      "gpu": "NVIDIA A800-SXM4-80GB",
+      "offload": "cuda",
+      "gram": "stock",
+      "float32_matmul_precision": "highest",
+      "model_sha256": {
+        "model-00001-of-00002.safetensors": "6933b6375074dc6cc4c0b98c9e126cd5fc899ef0cd80db0a932a232c6393c9cd",
+        "model-00002-of-00002.safetensors": "271870f88e36f28ca87e86e11fa971b0b3e268fb9ac4495d42c66fdd1bc9d060"
+      },
+      "token_sha256": "9784cb0bc0b32cfa39a4714d5e5270f376993cc219cc37ebb258b7977f65cc6d",
+      "groups_sha256": "ff936d8c4d6ecb7e5c13c5f7bcad1cf1dbf996eb5940dbbaca7b5d839861aaa8",
+      "groups": 25,
+      "model_revision": "408b6e90baab8cf24f4aa9f8e19703ffa0a53b29",
+      "load_and_linearize_s": 1.952982947230339,
+      "oneshot_s": 61.209349788725376,
+      "allocated_bytes": 1517813248,
+      "reserved_bytes": 1944059904,
+      "export_s": 3.262022264301777,
+      "versions": {
+        "torch": "2.10.0+cu128",
+        "transformers": "5.24.0",
+        "compressed-tensors": "0.20.2a20261130",
+        "accelerate": "1.16.0",
+        "datasets": "5.2.0",
+        "safetensors": "0.8.0"
+      }
+    },
+    "r2-cpu": {
+      "source": "a44971474b08ce54095ab4661ebe3ea267226973",
+      "device": "cuda",
+      "threads": 2,
+      "gpu": "NVIDIA A800-SXM4-80GB",
+      "offload": "cpu",
+      "gram": "stock",
+      "float32_matmul_precision": "highest",
+      "model_sha256": {
+        "model-00001-of-00002.safetensors": "6933b6375074dc6cc4c0b98c9e126cd5fc899ef0cd80db0a932a232c6393c9cd",
+        "model-00002-of-00002.safetensors": "271870f88e36f28ca87e86e11fa971b0b3e268fb9ac4495d42c66fdd1bc9d060"
+      },
+      "token_sha256": "9784cb0bc0b32cfa39a4714d5e5270f376993cc219cc37ebb258b7977f65cc6d",
+      "groups_sha256": "ff936d8c4d6ecb7e5c13c5f7bcad1cf1dbf996eb5940dbbaca7b5d839861aaa8",
+      "groups": 25,
+      "model_revision": "408b6e90baab8cf24f4aa9f8e19703ffa0a53b29",
+      "load_and_linearize_s": 1.9651569426059723,
+      "oneshot_s": 66.30730747431517,
+      "allocated_bytes": 1238121984,
+      "reserved_bytes": 1975517184,
+      "export_s": 3.299184076488018,
+      "versions": {
+        "torch": "2.10.0+cu128",
+        "transformers": "5.24.0",
+        "compressed-tensors": "0.20.2a20261130",
+        "accelerate": "1.16.0",
+        "datasets": "5.2.0",
+        "safetensors": "0.8.0"
+      }
+    },
+    "r2-cuda": {
+      "source": "a44971474b08ce54095ab4661ebe3ea267226973",
+      "device": "cuda",
+      "threads": 2,
+      "gpu": "NVIDIA A800-SXM4-80GB",
+      "offload": "cuda",
+      "gram": "stock",
+      "float32_matmul_precision": "highest",
+      "model_sha256": {
+        "model-00001-of-00002.safetensors": "6933b6375074dc6cc4c0b98c9e126cd5fc899ef0cd80db0a932a232c6393c9cd",
+        "model-00002-of-00002.safetensors": "271870f88e36f28ca87e86e11fa971b0b3e268fb9ac4495d42c66fdd1bc9d060"
+      },
+      "token_sha256": "9784cb0bc0b32cfa39a4714d5e5270f376993cc219cc37ebb258b7977f65cc6d",
+      "groups_sha256": "ff936d8c4d6ecb7e5c13c5f7bcad1cf1dbf996eb5940dbbaca7b5d839861aaa8",
+      "groups": 25,
+      "model_revision": "408b6e90baab8cf24f4aa9f8e19703ffa0a53b29",
+      "load_and_linearize_s": 2.1084000132977962,
+      "oneshot_s": 64.3758751899004,
+      "allocated_bytes": 1517813248,
+      "reserved_bytes": 1944059904,
+      "export_s": 3.6327051110565662,
+      "versions": {
+        "torch": "2.10.0+cu128",
+        "transformers": "5.24.0",
+        "compressed-tensors": "0.20.2a20261130",
+        "accelerate": "1.16.0",
+        "datasets": "5.2.0",
+        "safetensors": "0.8.0"
+      }
+    },
+    "r3-cpu": {
+      "source": "a44971474b08ce54095ab4661ebe3ea267226973",
+      "device": "cuda",
+      "threads": 2,
+      "gpu": "NVIDIA A800-SXM4-80GB",
+      "offload": "cpu",
+      "gram": "stock",
+      "float32_matmul_precision": "highest",
+      "model_sha256": {
+        "model-00001-of-00002.safetensors": "6933b6375074dc6cc4c0b98c9e126cd5fc899ef0cd80db0a932a232c6393c9cd",
+        "model-00002-of-00002.safetensors": "271870f88e36f28ca87e86e11fa971b0b3e268fb9ac4495d42c66fdd1bc9d060"
+      },
+      "token_sha256": "9784cb0bc0b32cfa39a4714d5e5270f376993cc219cc37ebb258b7977f65cc6d",
+      "groups_sha256": "ff936d8c4d6ecb7e5c13c5f7bcad1cf1dbf996eb5940dbbaca7b5d839861aaa8",
+      "groups": 25,
+      "model_revision": "408b6e90baab8cf24f4aa9f8e19703ffa0a53b29",
+      "load_and_linearize_s": 2.1069335155189037,
+      "oneshot_s": 65.96512413397431,
+      "allocated_bytes": 1238121984,
+      "reserved_bytes": 1975517184,
+      "export_s": 3.486131563782692,
+      "versions": {
+        "torch": "2.10.0+cu128",
+        "transformers": "5.24.0",
+        "compressed-tensors": "0.20.2a20261130",
+        "accelerate": "1.16.0",
+        "datasets": "5.2.0",
+        "safetensors": "0.8.0"
+      }
+    },
+    "r3-cuda": {
+      "source": "a44971474b08ce54095ab4661ebe3ea267226973",
+      "device": "cuda",
+      "threads": 2,
+      "gpu": "NVIDIA A800-SXM4-80GB",
+      "offload": "cuda",
+      "gram": "stock",
+      "float32_matmul_precision": "highest",
+      "model_sha256": {
+        "model-00001-of-00002.safetensors": "6933b6375074dc6cc4c0b98c9e126cd5fc899ef0cd80db0a932a232c6393c9cd",
+        "model-00002-of-00002.safetensors": "271870f88e36f28ca87e86e11fa971b0b3e268fb9ac4495d42c66fdd1bc9d060"
+      },
+      "token_sha256": "9784cb0bc0b32cfa39a4714d5e5270f376993cc219cc37ebb258b7977f65cc6d",
+      "groups_sha256": "ff936d8c4d6ecb7e5c13c5f7bcad1cf1dbf996eb5940dbbaca7b5d839861aaa8",
+      "groups": 25,
+      "model_revision": "408b6e90baab8cf24f4aa9f8e19703ffa0a53b29",
+      "load_and_linearize_s": 2.119488585740328,
+      "oneshot_s": 62.58012833446264,
+      "allocated_bytes": 1517813248,
+      "reserved_bytes": 1944059904,
+      "export_s": 3.5272936671972275,
+      "versions": {
+        "torch": "2.10.0+cu128",
+        "transformers": "5.24.0",
+        "compressed-tensors": "0.20.2a20261130",
+        "accelerate": "1.16.0",
+        "datasets": "5.2.0",
+        "safetensors": "0.8.0"
+      }
+    },
+    "r4-cpu": {
+      "source": "a44971474b08ce54095ab4661ebe3ea267226973",
+      "device": "cuda",
+      "threads": 2,
+      "gpu": "NVIDIA A800-SXM4-80GB",
+      "offload": "cpu",
+      "gram": "stock",
+      "float32_matmul_precision": "highest",
+      "model_sha256": {
+        "model-00001-of-00002.safetensors": "6933b6375074dc6cc4c0b98c9e126cd5fc899ef0cd80db0a932a232c6393c9cd",
+        "model-00002-of-00002.safetensors": "271870f88e36f28ca87e86e11fa971b0b3e268fb9ac4495d42c66fdd1bc9d060"
+      },
+      "token_sha256": "9784cb0bc0b32cfa39a4714d5e5270f376993cc219cc37ebb258b7977f65cc6d",
+      "groups_sha256": "ff936d8c4d6ecb7e5c13c5f7bcad1cf1dbf996eb5940dbbaca7b5d839861aaa8",
+      "groups": 25,
+      "model_revision": "408b6e90baab8cf24f4aa9f8e19703ffa0a53b29",
+      "load_and_linearize_s": 2.2033384814858437,
+      "oneshot_s": 69.33804297074676,
+      "allocated_bytes": 1238121984,
+      "reserved_bytes": 1975517184,
+      "export_s": 5.866166885942221,
+      "versions": {
+        "torch": "2.10.0+cu128",
+        "transformers": "5.24.0",
+        "compressed-tensors": "0.20.2a20261130",
+        "accelerate": "1.16.0",
+        "datasets": "5.2.0",
+        "safetensors": "0.8.0"
+      }
+    },
+    "r4-cuda": {
+      "source": "a44971474b08ce54095ab4661ebe3ea267226973",
+      "device": "cuda",
+      "threads": 2,
+      "gpu": "NVIDIA A800-SXM4-80GB",
+      "offload": "cuda",
+      "gram": "stock",
+      "float32_matmul_precision": "highest",
+      "model_sha256": {
+        "model-00001-of-00002.safetensors": "6933b6375074dc6cc4c0b98c9e126cd5fc899ef0cd80db0a932a232c6393c9cd",
+        "model-00002-of-00002.safetensors": "271870f88e36f28ca87e86e11fa971b0b3e268fb9ac4495d42c66fdd1bc9d060"
+      },
+      "token_sha256": "9784cb0bc0b32cfa39a4714d5e5270f376993cc219cc37ebb258b7977f65cc6d",
+      "groups_sha256": "ff936d8c4d6ecb7e5c13c5f7bcad1cf1dbf996eb5940dbbaca7b5d839861aaa8",
+      "groups": 25,
+      "model_revision": "408b6e90baab8cf24f4aa9f8e19703ffa0a53b29",
+      "load_and_linearize_s": 1.9652082808315754,
+      "oneshot_s": 62.861083552241325,
+      "allocated_bytes": 1517813248,
+      "reserved_bytes": 1944059904,
+      "export_s": 3.408520683646202,
+      "versions": {
+        "torch": "2.10.0+cu128",
+        "transformers": "5.24.0",
+        "compressed-tensors": "0.20.2a20261130",
+        "accelerate": "1.16.0",
+        "datasets": "5.2.0",
+        "safetensors": "0.8.0"
+      }
+    }
+  },
+  "checks": {
+    "r1-parity": {
+      "tensors": 7274,
+      "tensor_manifest_sha256": "f0bc23ea623cc36069ab68c9485c8df1b92a32622ed2589556d39b1896816a49",
+      "mismatch": [],
+      "left_files": {
+        "model.safetensors": "afc704dcf79bc4e4b692cbd387d4c4e5120b4375cc26e0c7f1218561544d6a9a"
+      },
+      "right_files": {
+        "model.safetensors": "afc704dcf79bc4e4b692cbd387d4c4e5120b4375cc26e0c7f1218561544d6a9a"
+      },
+      "groups": {
+        "weight": {
+          "count": 74,
+          "sha256": "2b56908683338de2f52ca17de0443b5b9234c9b4c6f7b33d96157cb2aae493e8"
+        },
+        "weight_packed": {
+          "count": 2400,
+          "sha256": "64e7c591625957ca7b248d08fc74209c9fbd365636cdbbd712870b3b28fe19d6"
+        },
+        "weight_scale": {
+          "count": 2400,
+          "sha256": "5dfb76657261072de6b3c55929b6e2c711c0b56261a5a8a0a00102e555cfa7ed"
+        },
+        "weight_shape": {
+          "count": 2400,
+          "sha256": "b90e1969f2fefb31d375cb716d3a6c2358d35aa6ad97eaa4ce14b5abf9872a00"
+        }
+      }
+    },
+    "r2-parity": {
+      "tensors": 7274,
+      "tensor_manifest_sha256": "f0bc23ea623cc36069ab68c9485c8df1b92a32622ed2589556d39b1896816a49",
+      "mismatch": [],
+      "left_files": {
+        "model.safetensors": "afc704dcf79bc4e4b692cbd387d4c4e5120b4375cc26e0c7f1218561544d6a9a"
+      },
+      "right_files": {
+        "model.safetensors": "afc704dcf79bc4e4b692cbd387d4c4e5120b4375cc26e0c7f1218561544d6a9a"
+      },
+      "groups": {
+        "weight": {
+          "count": 74,
+          "sha256": "2b56908683338de2f52ca17de0443b5b9234c9b4c6f7b33d96157cb2aae493e8"
+        },
+        "weight_packed": {
+          "count": 2400,
+          "sha256": "64e7c591625957ca7b248d08fc74209c9fbd365636cdbbd712870b3b28fe19d6"
+        },
+        "weight_scale": {
+          "count": 2400,
+          "sha256": "5dfb76657261072de6b3c55929b6e2c711c0b56261a5a8a0a00102e555cfa7ed"
+        },
+        "weight_shape": {
+          "count": 2400,
+          "sha256": "b90e1969f2fefb31d375cb716d3a6c2358d35aa6ad97eaa4ce14b5abf9872a00"
+        }
+      }
+    },
+    "r3-parity": {
+      "tensors": 7274,
+      "tensor_manifest_sha256": "f0bc23ea623cc36069ab68c9485c8df1b92a32622ed2589556d39b1896816a49",
+      "mismatch": [],
+      "left_files": {
+        "model.safetensors": "afc704dcf79bc4e4b692cbd387d4c4e5120b4375cc26e0c7f1218561544d6a9a"
+      },
+      "right_files": {
+        "model.safetensors": "afc704dcf79bc4e4b692cbd387d4c4e5120b4375cc26e0c7f1218561544d6a9a"
+      },
+      "groups": {
+        "weight": {
+          "count": 74,
+          "sha256": "2b56908683338de2f52ca17de0443b5b9234c9b4c6f7b33d96157cb2aae493e8"
+        },
+        "weight_packed": {
+          "count": 2400,
+          "sha256": "64e7c591625957ca7b248d08fc74209c9fbd365636cdbbd712870b3b28fe19d6"
+        },
+        "weight_scale": {
+          "count": 2400,
+          "sha256": "5dfb76657261072de6b3c55929b6e2c711c0b56261a5a8a0a00102e555cfa7ed"
+        },
+        "weight_shape": {
+          "count": 2400,
+          "sha256": "b90e1969f2fefb31d375cb716d3a6c2358d35aa6ad97eaa4ce14b5abf9872a00"
+        }
+      }
+    },
+    "r4-parity": {
+      "tensors": 7274,
+      "tensor_manifest_sha256": "f0bc23ea623cc36069ab68c9485c8df1b92a32622ed2589556d39b1896816a49",
+      "mismatch": [],
+      "left_files": {
+        "model.safetensors": "afc704dcf79bc4e4b692cbd387d4c4e5120b4375cc26e0c7f1218561544d6a9a"
+      },
+      "right_files": {
+        "model.safetensors": "afc704dcf79bc4e4b692cbd387d4c4e5120b4375cc26e0c7f1218561544d6a9a"
+      },
+      "groups": {
+        "weight": {
+          "count": 74,
+          "sha256": "2b56908683338de2f52ca17de0443b5b9234c9b4c6f7b33d96157cb2aae493e8"
+        },
+        "weight_packed": {
+          "count": 2400,
+          "sha256": "64e7c591625957ca7b248d08fc74209c9fbd365636cdbbd712870b3b28fe19d6"
+        },
+        "weight_scale": {
+          "count": 2400,
+          "sha256": "5dfb76657261072de6b3c55929b6e2c711c0b56261a5a8a0a00102e555cfa7ed"
+        },
+        "weight_shape": {
+          "count": 2400,
+          "sha256": "b90e1969f2fefb31d375cb716d3a6c2358d35aa6ad97eaa4ce14b5abf9872a00"
+        }
+      }
+    }
+  }
+}

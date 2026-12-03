@@ -1,0 +1,148 @@
+{
+  "bf16/eval.json": {
+    "mean_full_vocab_kl": 0.15832340717315674,
+    "window_full_vocab_kl": [
+      0.15708482265472412,
+      0.19202731549739838,
+      0.14425653219223022,
+      0.1805143505334854,
+      0.13117648661136627,
+      0.18753083050251007,
+      0.1566416621208191,
+      0.31479009985923767,
+      0.35463058948516846,
+      0.09710271656513214,
+      0.09844683855772018,
+      0.10356734693050385,
+      0.1073860302567482,
+      0.10860664397478104,
+      0.09444446116685867,
+      0.1049676313996315
+    ],
+    "mean_nll": 2.575610637664795,
+    "teacher_argmax_agreement": 0.8345588445663452,
+    "scored_tokens": 4080
+  },
+  "bf16/result.json": {
+    "source": "a44971474b08ce54095ab4661ebe3ea267226973",
+    "device": "cuda",
+    "threads": 2,
+    "gpu": "NVIDIA A800-SXM4-80GB",
+    "offload": "cpu",
+    "gram": "bf16",
+    "bf16_gram_calls": 56832,
+    "float32_matmul_precision": "highest",
+    "model_sha256": {
+      "model-00001-of-00002.safetensors": "6933b6375074dc6cc4c0b98c9e126cd5fc899ef0cd80db0a932a232c6393c9cd",
+      "model-00002-of-00002.safetensors": "271870f88e36f28ca87e86e11fa971b0b3e268fb9ac4495d42c66fdd1bc9d060"
+    },
+    "token_sha256": "9784cb0bc0b32cfa39a4714d5e5270f376993cc219cc37ebb258b7977f65cc6d",
+    "groups_sha256": "ff936d8c4d6ecb7e5c13c5f7bcad1cf1dbf996eb5940dbbaca7b5d839861aaa8",
+    "groups": 25,
+    "model_revision": "408b6e90baab8cf24f4aa9f8e19703ffa0a53b29",
+    "load_and_linearize_s": 2.0900751799345016,
+    "oneshot_s": 64.06403760612011,
+    "allocated_bytes": 1238121984,
+    "reserved_bytes": 1975517184,
+    "export_s": 3.4088503047823906,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "transformers": "5.24.0",
+      "compressed-tensors": "0.20.2a20261130",
+      "accelerate": "1.16.0",
+      "datasets": "5.2.0",
+      "safetensors": "0.8.0"
+    }
+  },
+  "stock/eval.json": {
+    "mean_full_vocab_kl": 0.1577717661857605,
+    "window_full_vocab_kl": [
+      0.16097326576709747,
+      0.18713966012001038,
+      0.12873728573322296,
+      0.181846484541893,
+      0.13273602724075317,
+      0.19458675384521484,
+      0.16320723295211792,
+      0.4478882849216461,
+      0.19998173415660858,
+      0.09687191992998123,
+      0.10780715942382812,
+      0.09732930362224579,
+      0.1065245196223259,
+      0.11601120978593826,
+      0.09218834340572357,
+      0.1105191707611084
+    ],
+    "mean_nll": 2.5518035888671875,
+    "teacher_argmax_agreement": 0.8306372761726379,
+    "scored_tokens": 4080
+  },
+  "stock/result.json": {
+    "source": "a44971474b08ce54095ab4661ebe3ea267226973",
+    "device": "cuda",
+    "threads": 2,
+    "gpu": "NVIDIA A800-SXM4-80GB",
+    "offload": "cpu",
+    "gram": "stock",
+    "bf16_gram_calls": 0,
+    "float32_matmul_precision": "highest",
+    "model_sha256": {
+      "model-00001-of-00002.safetensors": "6933b6375074dc6cc4c0b98c9e126cd5fc899ef0cd80db0a932a232c6393c9cd",
+      "model-00002-of-00002.safetensors": "271870f88e36f28ca87e86e11fa971b0b3e268fb9ac4495d42c66fdd1bc9d060"
+    },
+    "token_sha256": "9784cb0bc0b32cfa39a4714d5e5270f376993cc219cc37ebb258b7977f65cc6d",
+    "groups_sha256": "ff936d8c4d6ecb7e5c13c5f7bcad1cf1dbf996eb5940dbbaca7b5d839861aaa8",
+    "groups": 25,
+    "model_revision": "408b6e90baab8cf24f4aa9f8e19703ffa0a53b29",
+    "load_and_linearize_s": 2.144716277718544,
+    "oneshot_s": 68.21718846261501,
+    "allocated_bytes": 1238121984,
+    "reserved_bytes": 1975517184,
+    "export_s": 3.4589863158762455,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "transformers": "5.24.0",
+      "compressed-tensors": "0.20.2a20261130",
+      "accelerate": "1.16.0",
+      "datasets": "5.2.0",
+      "safetensors": "0.8.0"
+    }
+  },
+  "teacher/eval.json": {
+    "mean_nll": 2.4562227725982666,
+    "scored_tokens": 4080
+  },
+  "parity": {
+    "tensors": 7274,
+    "tensor_manifest_sha256": "27248a85b92d5250a9665395c68ca913867ea90e25ea8859ecfc4c2b0f7f852a",
+    "left_files": {
+      "model.safetensors": "afc704dcf79bc4e4b692cbd387d4c4e5120b4375cc26e0c7f1218561544d6a9a"
+    },
+    "right_files": {
+      "model.safetensors": "5b3c858a30cd7bc333f1c9069211463c2f7b0a8e714d25bdda324d40ad14efcd"
+    },
+    "groups": {
+      "weight": {
+        "count": 74,
+        "sha256": "2b56908683338de2f52ca17de0443b5b9234c9b4c6f7b33d96157cb2aae493e8"
+      },
+      "weight_packed": {
+        "count": 2400,
+        "sha256": "64e7c591625957ca7b248d08fc74209c9fbd365636cdbbd712870b3b28fe19d6"
+      },
+      "weight_scale": {
+        "count": 2400,
+        "sha256": "5dfb76657261072de6b3c55929b6e2c711c0b56261a5a8a0a00102e555cfa7ed"
+      },
+      "weight_shape": {
+        "count": 2400,
+        "sha256": "b90e1969f2fefb31d375cb716d3a6c2358d35aa6ad97eaa4ce14b5abf9872a00"
+      }
+    },
+    "mismatch_by_field": {
+      "weight_packed": 2377,
+      "weight_scale": 2300
+    }
+  }
+}

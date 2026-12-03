@@ -1,0 +1,38 @@
+--- granite_pair.py
++++ granite_precision_pair.py
+@@ -13,0 +14 @@
++from granite_logits import measure
+@@ -20 +21 @@
+-from llmcompressor.modifiers.gptq import GPTQModifier
++from llmcompressor.modifiers.gptq import GPTQModifier, helpers
+@@ -40,0 +42,4 @@
++    p.add_argument("--offload", choices=("cpu", "cuda"), default="cpu")
++    p.add_argument("--gram", choices=("stock", "bf16"), default="stock")
++    p.add_argument("--validation", required=True, type=Path)
++    p.add_argument("--teacher", type=Path)
+@@ -41,0 +47,13 @@
++    torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction = False
++    bf16_gram_calls = 0
++    if args.gram == "bf16":
++        stock_gram = helpers._gram
++
++        def bf16_gram(x):
++            nonlocal bf16_gram_calls
++            if x.is_cuda and x.dtype == torch.bfloat16:
++                bf16_gram_calls += 1
++                return torch.mm(x, x.t(), out_dtype=torch.float32).mul_(2)
++            return stock_gram(x)
++
++        helpers._gram = bf16_gram
+@@ -73,0 +92,3 @@
++    if args.teacher is None:
++        measure(model, tokenizer, args.validation, args.output)
++        return
+@@ -94 +115 @@
+-            sequential_offload_device="cpu", batch_size=1, num_calibration_samples=64,
++            sequential_offload_device=args.offload, batch_size=1, num_calibration_samples=64,
+@@ -114,0 +136,2 @@
++        offload=args.offload, gram=args.gram, bf16_gram_calls=bf16_gram_calls,
++        float32_matmul_precision=torch.get_float32_matmul_precision(),
+@@ -122,0 +146 @@
++    measure(model, tokenizer, args.validation, args.output, args.teacher)
