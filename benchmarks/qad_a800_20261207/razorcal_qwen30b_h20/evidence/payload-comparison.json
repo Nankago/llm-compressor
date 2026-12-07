@@ -1,0 +1,42 @@
+{
+  "tensor_count": 56115,
+  "changed_count": 98,
+  "changed_by_suffix": {
+    "weight_packed": 49,
+    "weight_scale": 49
+  },
+  "changed_first_30": [
+    "model.layers.11.mlp.experts.112.down_proj.weight_packed",
+    "model.layers.11.mlp.experts.112.down_proj.weight_scale",
+    "model.layers.11.mlp.experts.112.gate_proj.weight_packed",
+    "model.layers.11.mlp.experts.112.gate_proj.weight_scale",
+    "model.layers.11.mlp.experts.112.up_proj.weight_packed",
+    "model.layers.11.mlp.experts.112.up_proj.weight_scale",
+    "model.layers.14.mlp.experts.73.down_proj.weight_packed",
+    "model.layers.14.mlp.experts.73.down_proj.weight_scale",
+    "model.layers.14.mlp.experts.73.gate_proj.weight_packed",
+    "model.layers.14.mlp.experts.73.gate_proj.weight_scale",
+    "model.layers.14.mlp.experts.73.up_proj.weight_packed",
+    "model.layers.14.mlp.experts.73.up_proj.weight_scale",
+    "model.layers.17.mlp.experts.37.down_proj.weight_packed",
+    "model.layers.17.mlp.experts.37.down_proj.weight_scale",
+    "model.layers.17.mlp.experts.37.gate_proj.weight_packed",
+    "model.layers.17.mlp.experts.37.gate_proj.weight_scale",
+    "model.layers.17.mlp.experts.37.up_proj.weight_packed",
+    "model.layers.17.mlp.experts.37.up_proj.weight_scale",
+    "model.layers.19.mlp.experts.40.down_proj.weight_packed",
+    "model.layers.19.mlp.experts.40.down_proj.weight_scale",
+    "model.layers.19.mlp.experts.40.gate_proj.weight_packed",
+    "model.layers.19.mlp.experts.40.gate_proj.weight_scale",
+    "model.layers.19.mlp.experts.40.up_proj.weight_packed",
+    "model.layers.19.mlp.experts.40.up_proj.weight_scale",
+    "model.layers.19.mlp.experts.76.gate_proj.weight_packed",
+    "model.layers.19.mlp.experts.76.gate_proj.weight_scale",
+    "model.layers.19.mlp.experts.76.up_proj.weight_packed",
+    "model.layers.19.mlp.experts.76.up_proj.weight_scale",
+    "model.layers.39.mlp.experts.79.down_proj.weight_packed",
+    "model.layers.39.mlp.experts.79.down_proj.weight_scale"
+  ],
+  "sha_headers_differ": false,
+  "metadata_matches": true
+}

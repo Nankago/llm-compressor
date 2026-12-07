@@ -1,0 +1,23 @@
+{
+  "samples": {
+    "positions": 8128,
+    "teacher_kl_nats": 0.1534011872479664,
+    "ppl": 19.742071920244115,
+    "math_correct": 286,
+    "cs_correct": 83
+  },
+  "tokens": {
+    "positions": 8128,
+    "teacher_kl_nats": 0.1534011872479664,
+    "ppl": 19.742071920244115,
+    "math_correct": 286,
+    "cs_correct": 83
+  },
+  "BF16": {
+    "positions": 8128,
+    "teacher_kl_nats": 0.0,
+    "ppl": 18.29008924201221,
+    "math_correct": 308,
+    "cs_correct": 88
+  }
+}

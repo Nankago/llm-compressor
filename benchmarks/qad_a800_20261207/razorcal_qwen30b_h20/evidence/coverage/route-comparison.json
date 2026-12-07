@@ -1,0 +1,77 @@
+{
+  "tail_counts": {
+    "0": {
+      "samples": 0,
+      "tokens": 0,
+      "left_cold": 0,
+      "entered_cold": 0
+    },
+    "128": {
+      "samples": 29,
+      "tokens": 33,
+      "left_cold": 0,
+      "entered_cold": 4
+    },
+    "256": {
+      "samples": 107,
+      "tokens": 118,
+      "left_cold": 1,
+      "entered_cold": 12
+    },
+    "512": {
+      "samples": 384,
+      "tokens": 395,
+      "left_cold": 25,
+      "entered_cold": 36
+    },
+    "1024": {
+      "samples": 1301,
+      "tokens": 1205,
+      "left_cold": 152,
+      "entered_cold": 56
+    }
+  },
+  "min": [
+    18,
+    18
+  ],
+  "median_layer_p05": [
+    472.925,
+    470.525
+  ],
+  "domain_zero_pairs": {
+    "samples": {
+      "Chinese-STEM": 73,
+      "Coding": 97,
+      "Instruction Following": 96,
+      "Math": 401,
+      "Science (STEM)": 348,
+      "Tool Calling": 200,
+      "World Knowledge": 512
+    },
+    "tokens": {
+      "Chinese-STEM": 117,
+      "Coding": 95,
+      "Instruction Following": 97,
+      "Math": 439,
+      "Science (STEM)": 347,
+      "Tool Calling": 242,
+      "World Knowledge": 377
+    }
+  },
+  "matched_pairs": 6144,
+  "minimum_locations": [
+    [
+      [
+        7,
+        102
+      ]
+    ],
+    [
+      [
+        7,
+        102
+      ]
+    ]
+  ]
+}

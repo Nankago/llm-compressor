@@ -1,0 +1,25 @@
+{
+  "mode": "granite",
+  "rank": 0,
+  "world_size": 2,
+  "gpu": "NVIDIA H20",
+  "gpu_bytes": 102087458816,
+  "model": "/root/autodl-tmp/moe-gptq/qwen3-30b-a3b",
+  "llmcompressor_source": "/root/autodl-tmp/moe-gptq/llm-compressor/src/llmcompressor/modifiers/gptq/base.py",
+  "samples_global": 128,
+  "sequence_length": 256,
+  "token_ids_sha256": "8d644730aa847597200b82a6f51a69a0e470255f5d7d41a30759b4d1ba58c10a",
+  "dataset_fingerprint": "85193a506cb40e21",
+  "load_seconds": 56.8739791046828,
+  "oneshot_seconds": 383.8188329041004,
+  "export_seconds": 89.75260326452553,
+  "peak_allocated_bytes": 9255330304,
+  "peak_reserved_bytes": 15672016896,
+  "synchronized_stages": false,
+  "stages": {},
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "5.24.0",
+    "compressed-tensors": "0.20.2a20261130"
+  }
+}

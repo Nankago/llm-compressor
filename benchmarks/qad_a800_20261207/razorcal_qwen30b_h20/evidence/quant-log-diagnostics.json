@@ -1,0 +1,24 @@
+{
+  "samples": {
+    "error_observations": 18564,
+    "error_zero": 121,
+    "flag_counts": {
+      "_getattr_fallbacks": 2
+    },
+    "examples": [
+      "2026-12-07T21:28:32.1531 | _getattr_fallbacks | WARNING - Qwen3MoeConfig does not have any of ['scoring_func', 'score_func', 'moe_router_activation_func'] attributes. Defaulting to softmax",
+      "2026-12-07T21:28:32.1697 | _getattr_fallbacks | WARNING - Qwen3MoeConfig does not have any of ['scoring_func', 'score_func', 'moe_router_activation_func'] attributes. Defaulting to softmax"
+    ]
+  },
+  "tokens": {
+    "error_observations": 18564,
+    "error_zero": 121,
+    "flag_counts": {
+      "_getattr_fallbacks": 2
+    },
+    "examples": [
+      "2026-12-07T21:37:39.5284 | _getattr_fallbacks | WARNING - Qwen3MoeConfig does not have any of ['scoring_func', 'score_func', 'moe_router_activation_func'] attributes. Defaulting to softmax",
+      "2026-12-07T21:37:39.5582 | _getattr_fallbacks | WARNING - Qwen3MoeConfig does not have any of ['scoring_func', 'score_func', 'moe_router_activation_func'] attributes. Defaulting to softmax"
+    ]
+  }
+}

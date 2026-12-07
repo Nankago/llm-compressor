@@ -1,0 +1,20 @@
+{
+  "math": {
+    "repo": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "file": "elementary_mathematics/test-00000-of-00001.parquet",
+    "sha256": "9cb645300084d3b7ff8af98efef034068f8c8780f06017e2ebf21d33beb2fc61"
+  },
+  "cs": {
+    "repo": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "file": "high_school_computer_science/test-00000-of-00001.parquet",
+    "sha256": "6e1b210896afc60f2ea3a1b011733b86dedd74690adce6ff0893346089f83252"
+  },
+  "code": {
+    "repo": "google-research-datasets/mbpp",
+    "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "file": "sanitized/test-00000-of-00001.parquet",
+    "sha256": "e9e9efa2c0d59ef5e55537a9d126b8f875d5ac010a8d75628d76824884e15850"
+  }
+}

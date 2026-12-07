@@ -1,0 +1,30 @@
+{
+  "42": {
+    "samples": 76,
+    "tokens": 81,
+    "common": 72,
+    "different_common_lengths": 2,
+    "shared_token_prefixes": 30491
+  },
+  "43": {
+    "samples": 73,
+    "tokens": 77,
+    "common": 71,
+    "different_common_lengths": 3,
+    "shared_token_prefixes": 31108
+  },
+  "44": {
+    "samples": 74,
+    "tokens": 78,
+    "common": 71,
+    "different_common_lengths": 3,
+    "shared_token_prefixes": 30566
+  },
+  "45": {
+    "samples": 72,
+    "tokens": 75,
+    "common": 70,
+    "different_common_lengths": 3,
+    "shared_token_prefixes": 31413
+  }
+}
