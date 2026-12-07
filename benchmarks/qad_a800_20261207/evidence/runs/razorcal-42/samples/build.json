@@ -1,0 +1,453 @@
+{
+  "source_sha": "a44971474b08ce54095ab4661ebe3ea267226973",
+  "seed": 42,
+  "train": {
+    "mode": "samples",
+    "seed": 42,
+    "shape": [
+      128,
+      256
+    ],
+    "tokens": {
+      "Tool Calling": 5120,
+      "World Knowledge": 2201,
+      "Math": 4608,
+      "Instruction Following": 4065,
+      "Coding": 7841,
+      "Science (STEM)": 4143,
+      "Chinese-STEM": 4790
+    },
+    "samples": {
+      "Tool Calling": 10,
+      "World Knowledge": 9,
+      "Math": 9,
+      "Instruction Following": 10,
+      "Coding": 19,
+      "Science (STEM)": 9,
+      "Chinese-STEM": 10
+    },
+    "sha256": "8d644730aa847597200b82a6f51a69a0e470255f5d7d41a30759b4d1ba58c10a",
+    "selected_rows": [
+      [
+        1146,
+        "Tool Calling",
+        512
+      ],
+      [
+        1434,
+        "World Knowledge",
+        188
+      ],
+      [
+        234,
+        "Math",
+        512
+      ],
+      [
+        1002,
+        "Instruction Following",
+        406
+      ],
+      [
+        1627,
+        "Coding",
+        170
+      ],
+      [
+        481,
+        "Science (STEM)",
+        512
+      ],
+      [
+        1558,
+        "Coding",
+        512
+      ],
+      [
+        709,
+        "Chinese-STEM",
+        512
+      ],
+      [
+        469,
+        "Science (STEM)",
+        512
+      ],
+      [
+        1680,
+        "Coding",
+        512
+      ],
+      [
+        1948,
+        "Coding",
+        314
+      ],
+      [
+        516,
+        "Chinese-STEM",
+        512
+      ],
+      [
+        1121,
+        "Tool Calling",
+        512
+      ],
+      [
+        799,
+        "Instruction Following",
+        231
+      ],
+      [
+        9,
+        "Math",
+        512
+      ],
+      [
+        1406,
+        "World Knowledge",
+        210
+      ],
+      [
+        1956,
+        "Coding",
+        223
+      ],
+      [
+        1691,
+        "Coding",
+        512
+      ],
+      [
+        637,
+        "Chinese-STEM",
+        512
+      ],
+      [
+        1451,
+        "World Knowledge",
+        293
+      ],
+      [
+        812,
+        "Instruction Following",
+        512
+      ],
+      [
+        1267,
+        "Tool Calling",
+        512
+      ],
+      [
+        103,
+        "Math",
+        512
+      ],
+      [
+        314,
+        "Science (STEM)",
+        512
+      ],
+      [
+        60,
+        "Math",
+        512
+      ],
+      [
+        1548,
+        "Coding",
+        512
+      ],
+      [
+        383,
+        "Science (STEM)",
+        512
+      ],
+      [
+        1323,
+        "World Knowledge",
+        261
+      ],
+      [
+        895,
+        "Instruction Following",
+        491
+      ],
+      [
+        678,
+        "Chinese-STEM",
+        512
+      ],
+      [
+        1168,
+        "Tool Calling",
+        512
+      ],
+      [
+        1903,
+        "Coding",
+        401
+      ],
+      [
+        1139,
+        "Tool Calling",
+        512
+      ],
+      [
+        655,
+        "Chinese-STEM",
+        512
+      ],
+      [
+        285,
+        "Science (STEM)",
+        126
+      ],
+      [
+        1573,
+        "Coding",
+        512
+      ],
+      [
+        5,
+        "Math",
+        512
+      ],
+      [
+        815,
+        "Instruction Following",
+        404
+      ],
+      [
+        2002,
+        "Coding",
+        512
+      ],
+      [
+        1360,
+        "World Knowledge",
+        103
+      ],
+      [
+        2000,
+        "Coding",
+        455
+      ],
+      [
+        2032,
+        "Coding",
+        487
+      ],
+      [
+        1011,
+        "Instruction Following",
+        490
+      ],
+      [
+        348,
+        "Science (STEM)",
+        512
+      ],
+      [
+        79,
+        "Math",
+        512
+      ],
+      [
+        1354,
+        "World Knowledge",
+        305
+      ],
+      [
+        672,
+        "Chinese-STEM",
+        471
+      ],
+      [
+        1105,
+        "Tool Calling",
+        512
+      ],
+      [
+        1760,
+        "Coding",
+        318
+      ],
+      [
+        870,
+        "Instruction Following",
+        329
+      ],
+      [
+        335,
+        "Science (STEM)",
+        433
+      ],
+      [
+        232,
+        "Math",
+        512
+      ],
+      [
+        697,
+        "Chinese-STEM",
+        325
+      ],
+      [
+        1197,
+        "Tool Calling",
+        512
+      ],
+      [
+        1410,
+        "World Knowledge",
+        118
+      ],
+      [
+        2042,
+        "Coding",
+        512
+      ],
+      [
+        636,
+        "Chinese-STEM",
+        512
+      ],
+      [
+        438,
+        "Science (STEM)",
+        512
+      ],
+      [
+        1441,
+        "World Knowledge",
+        512
+      ],
+      [
+        1700,
+        "Coding",
+        512
+      ],
+      [
+        788,
+        "Instruction Following",
+        507
+      ],
+      [
+        229,
+        "Math",
+        512
+      ],
+      [
+        1244,
+        "Tool Calling",
+        512
+      ],
+      [
+        2017,
+        "Coding",
+        307
+      ],
+      [
+        823,
+        "Instruction Following",
+        512
+      ],
+      [
+        1167,
+        "Tool Calling",
+        512
+      ],
+      [
+        45,
+        "Math",
+        512
+      ],
+      [
+        455,
+        "Science (STEM)",
+        512
+      ],
+      [
+        1382,
+        "World Knowledge",
+        211
+      ],
+      [
+        606,
+        "Chinese-STEM",
+        512
+      ],
+      [
+        1705,
+        "Coding",
+        512
+      ],
+      [
+        1659,
+        "Coding",
+        206
+      ],
+      [
+        1061,
+        "Tool Calling",
+        512
+      ],
+      [
+        825,
+        "Instruction Following",
+        183
+      ],
+      [
+        2021,
+        "Coding",
+        352
+      ],
+      [
+        559,
+        "Chinese-STEM",
+        410
+      ]
+    ]
+  },
+  "init_grid_sha256": "5a1fb17b0fd6aa38c264b360e6ae82784ac2aedc1967918bd028deec1bd2cac3",
+  "teacher_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "scheme": {
+    "targets": [
+      "Linear"
+    ],
+    "weights": {
+      "num_bits": 4,
+      "type": "int",
+      "symmetric": true,
+      "strategy": "group",
+      "group_size": 128,
+      "observer": "memoryless_minmax"
+    }
+  },
+  "device": "cuda:0",
+  "arm": "A",
+  "snapshot": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "eval_tools_sha": "44bbaa212febe9549df5a53a042204401410e609",
+  "packages": {
+    "torch": "2.10.0+cu128",
+    "transformers": "5.24.0",
+    "compressed-tensors": "0.20.2a20261130",
+    "datasets": "5.2.0"
+  },
+  "gpu_name": "NVIDIA A800-SXM4-80GB",
+  "grid_projections": 196,
+  "packed_projections": 196,
+  "reload_logits_shape": [
+    1,
+    256,
+    151936
+  ],
+  "load_s": 0.9285747595131397,
+  "oneshot_s": 14.490627191960812,
+  "export_s": 0.8207043409347534,
+  "reload_s": 0.6145571209490299,
+  "peak_allocated_bytes": 495851008,
+  "peak_reserved_bytes": 639631360,
+  "checkpoint_sha256": "fa3c470d215b66790e90b404cc90f5637ca8645f626bcd87c6fea469cc70adf0"
+}

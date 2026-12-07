@@ -1,0 +1,278 @@
+{
+  "block-00": {
+    "QAD/block_0/model.layers.0": {
+      "count": 1,
+      "ms": 427.4287
+    },
+    "aten::_to_copy": {
+      "count": 1802,
+      "ms": 61.1359
+    },
+    "aten::item": {
+      "count": 390,
+      "ms": 4.3056
+    },
+    "aten::_local_scalar_dense": {
+      "count": 390,
+      "ms": 3.9617
+    },
+    "QAD/reobserve_weights": {
+      "count": 3,
+      "ms": 0.0985
+    },
+    "QAD/evaluate": {
+      "count": 5,
+      "ms": 152.1785
+    },
+    "QAD/fetch_cached_batch": {
+      "count": 48,
+      "ms": 19.2052
+    },
+    "QAD/forward_and_loss": {
+      "count": 48,
+      "ms": 196.4189
+    },
+    "QAD/snapshot_weights": {
+      "count": 1,
+      "ms": 15.4584
+    },
+    "QAD/train_epoch": {
+      "count": 1,
+      "ms": 249.3899
+    },
+    "QAD/accumulate_gradients": {
+      "count": 14,
+      "ms": 183.8505
+    },
+    "Optimizer.step#AdamW.step": {
+      "count": 14,
+      "ms": 36.9728
+    },
+    "QAD/materialize_weights": {
+      "count": 1,
+      "ms": 2.0152
+    },
+    "GPU kernels": {
+      "count": 8462,
+      "ms": 78.7664
+    },
+    "Memcpy DtoH (Device -> Pinned)": {
+      "count": 194,
+      "ms": 0.4433
+    },
+    "cudaMemcpyAsync": {
+      "count": 552,
+      "ms": 30.4302
+    },
+    "cudaStreamSynchronize": {
+      "count": 208,
+      "ms": 2.0801
+    },
+    "Memcpy DtoD (Device -> Device)": {
+      "count": 56,
+      "ms": 0.2194
+    },
+    "Memcpy HtoD (Pageable -> Device)": {
+      "count": 295,
+      "ms": 6.2657
+    },
+    "Memcpy DtoH (Device -> Pageable)": {
+      "count": 7,
+      "ms": 8.5445
+    },
+    "cudaDeviceSynchronize": {
+      "count": 1,
+      "ms": 0.0174
+    },
+    "gpu_memcpy_bytes": {
+      "Memcpy DtoH (Device -> Pinned)": 296,
+      "Memcpy DtoD (Device -> Device)": 153092096,
+      "Memcpy HtoD (Pageable -> Device)": 94470144,
+      "Memcpy DtoH (Device -> Pageable)": 31457280
+    }
+  },
+  "block-13": {
+    "QAD/block_13/model.layers.13": {
+      "count": 1,
+      "ms": 292.104
+    },
+    "aten::_to_copy": {
+      "count": 1802,
+      "ms": 58.0341
+    },
+    "aten::item": {
+      "count": 390,
+      "ms": 4.1157
+    },
+    "aten::_local_scalar_dense": {
+      "count": 390,
+      "ms": 3.7859
+    },
+    "QAD/reobserve_weights": {
+      "count": 3,
+      "ms": 0.0727
+    },
+    "QAD/evaluate": {
+      "count": 5,
+      "ms": 135.5268
+    },
+    "QAD/fetch_cached_batch": {
+      "count": 48,
+      "ms": 19.3889
+    },
+    "QAD/forward_and_loss": {
+      "count": 48,
+      "ms": 176.2839
+    },
+    "QAD/snapshot_weights": {
+      "count": 1,
+      "ms": 15.578
+    },
+    "QAD/train_epoch": {
+      "count": 1,
+      "ms": 131.4877
+    },
+    "QAD/accumulate_gradients": {
+      "count": 14,
+      "ms": 119.9874
+    },
+    "Optimizer.step#AdamW.step": {
+      "count": 14,
+      "ms": 5.4153
+    },
+    "QAD/materialize_weights": {
+      "count": 1,
+      "ms": 1.5789
+    },
+    "GPU kernels": {
+      "count": 8461,
+      "ms": 72.7718
+    },
+    "Memcpy DtoH (Device -> Pinned)": {
+      "count": 194,
+      "ms": 0.4214
+    },
+    "cudaMemcpyAsync": {
+      "count": 552,
+      "ms": 30.7062
+    },
+    "cudaStreamSynchronize": {
+      "count": 208,
+      "ms": 2.0148
+    },
+    "Memcpy DtoD (Device -> Device)": {
+      "count": 56,
+      "ms": 0.2003
+    },
+    "Memcpy HtoD (Pageable -> Device)": {
+      "count": 295,
+      "ms": 6.0408
+    },
+    "Memcpy DtoH (Device -> Pageable)": {
+      "count": 7,
+      "ms": 8.5737
+    },
+    "cudaDeviceSynchronize": {
+      "count": 1,
+      "ms": 0.0277
+    },
+    "gpu_memcpy_bytes": {
+      "Memcpy DtoH (Device -> Pinned)": 296,
+      "Memcpy DtoD (Device -> Device)": 153092096,
+      "Memcpy HtoD (Pageable -> Device)": 94470144,
+      "Memcpy DtoH (Device -> Pageable)": 31457280
+    }
+  },
+  "block-27": {
+    "QAD/block_27/model.layers.27": {
+      "count": 1,
+      "ms": 292.0044
+    },
+    "aten::_to_copy": {
+      "count": 1802,
+      "ms": 57.3119
+    },
+    "aten::item": {
+      "count": 390,
+      "ms": 4.1035
+    },
+    "aten::_local_scalar_dense": {
+      "count": 390,
+      "ms": 3.7779
+    },
+    "QAD/reobserve_weights": {
+      "count": 3,
+      "ms": 0.0806
+    },
+    "QAD/evaluate": {
+      "count": 5,
+      "ms": 136.2716
+    },
+    "QAD/fetch_cached_batch": {
+      "count": 48,
+      "ms": 19.2355
+    },
+    "QAD/forward_and_loss": {
+      "count": 48,
+      "ms": 177.2957
+    },
+    "QAD/snapshot_weights": {
+      "count": 1,
+      "ms": 15.5946
+    },
+    "QAD/train_epoch": {
+      "count": 1,
+      "ms": 131.4926
+    },
+    "QAD/accumulate_gradients": {
+      "count": 14,
+      "ms": 119.8901
+    },
+    "Optimizer.step#AdamW.step": {
+      "count": 14,
+      "ms": 5.4199
+    },
+    "QAD/materialize_weights": {
+      "count": 1,
+      "ms": 1.5782
+    },
+    "GPU kernels": {
+      "count": 8461,
+      "ms": 72.7094
+    },
+    "Memcpy DtoH (Device -> Pinned)": {
+      "count": 194,
+      "ms": 0.4221
+    },
+    "cudaMemcpyAsync": {
+      "count": 552,
+      "ms": 30.5058
+    },
+    "cudaStreamSynchronize": {
+      "count": 208,
+      "ms": 2.0119
+    },
+    "Memcpy DtoD (Device -> Device)": {
+      "count": 56,
+      "ms": 0.2008
+    },
+    "Memcpy HtoD (Pageable -> Device)": {
+      "count": 295,
+      "ms": 6.0902
+    },
+    "Memcpy DtoH (Device -> Pageable)": {
+      "count": 7,
+      "ms": 8.5725
+    },
+    "cudaDeviceSynchronize": {
+      "count": 1,
+      "ms": 0.1115
+    },
+    "gpu_memcpy_bytes": {
+      "Memcpy DtoH (Device -> Pinned)": 296,
+      "Memcpy DtoD (Device -> Device)": 153092096,
+      "Memcpy HtoD (Pageable -> Device)": 94470144,
+      "Memcpy DtoH (Device -> Pageable)": 31457280
+    }
+  }
+}

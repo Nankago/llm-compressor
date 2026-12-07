@@ -1,0 +1,46 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------
+                           QAD/block_27/model.layers.27         0.00%       0.000us         0.00%       0.000us       0.000us     225.355ms       255.66%     225.355ms     225.355ms             1
+                                   QAD/forward_and_loss         0.00%       0.000us         0.00%       0.000us       0.000us     172.441ms       195.63%     172.441ms       3.593ms            48
+                                        QAD/train_epoch         0.00%       0.000us         0.00%       0.000us       0.000us     123.098ms       139.65%     123.098ms     123.098ms             1
+                                           QAD/evaluate         0.00%       0.000us         0.00%       0.000us       0.000us     115.586ms       131.13%     115.586ms      23.117ms             5
+                               QAD/accumulate_gradients         0.00%       0.000us         0.00%       0.000us       0.000us      55.595ms        63.07%      55.595ms       3.971ms            14
+                                            aten::copy_         3.51%      11.435ms        15.71%      51.189ms      23.215us      25.280ms        28.68%      25.280ms      11.465us          2205
+                                   QAD/snapshot_weights         0.00%       0.000us         0.00%       0.000us       0.000us      14.562ms        16.52%      14.562ms      14.562ms             1
+                              Optimizer.step#AdamW.step         0.00%       0.000us         0.00%       0.000us       0.000us      10.709ms        12.15%      10.709ms     764.900us            14
+                                 QAD/fetch_cached_batch         0.00%       0.000us         0.00%       0.000us       0.000us       9.349ms        10.61%       9.349ms     194.763us            48
+                                              aten::mul         3.96%      12.892ms         6.04%      19.687ms      12.397us       8.696ms         9.87%       8.696ms       5.476us          1588
+                       Memcpy DtoH (Device -> Pageable)         0.00%       0.000us         0.00%       0.000us       0.000us       8.573ms         9.73%       8.573ms       1.225ms             7
+                                            aten::clamp         1.00%       3.261ms         1.51%       4.929ms      13.808us       8.259ms         9.37%       8.259ms      23.135us           357
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       8.234ms         9.34%       8.234ms      24.007us           343
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       7.937ms         9.00%       7.937ms       9.562us           830
+                                              aten::div         1.50%       4.882ms         2.31%       7.529ms      18.231us       6.201ms         7.03%       6.201ms      15.014us           413
+                                               aten::mm         3.33%      10.844ms         4.37%      14.241ms      29.063us       6.090ms         6.91%       6.090ms      12.429us           490
+                       Memcpy HtoD (Pageable -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us       6.090ms         6.91%       6.090ms      20.645us           295
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       5.988ms         6.79%       5.988ms      17.458us           343
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       5.912ms         6.71%       5.912ms       7.166us           825
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us       3.942ms         4.47%       3.942ms       7.730us           510
+                                             aten::add_         0.96%       3.114ms         1.51%       4.929ms       8.914us       3.931ms         4.46%       3.931ms       7.109us           553
+                                              aten::sub         0.86%       2.795ms         1.26%       4.116ms      12.000us       3.540ms         4.02%       3.540ms      10.322us           343
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us       3.366ms         3.82%       3.366ms       4.906us           686
+ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f...         0.00%       0.000us         0.00%       0.000us       0.000us       2.277ms         2.58%       2.277ms      11.862us           192
+                                aten::_foreach_addcdiv_         0.05%     156.390us         0.07%     230.438us      16.460us       2.195ms         2.49%       2.195ms     156.808us            14
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us       2.195ms         2.49%       2.195ms     156.808us            14
+                                    aten::_foreach_mul_         0.08%     250.041us         0.13%     408.610us      14.593us       1.998ms         2.27%       1.998ms      71.373us            28
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.893ms         2.15%       1.893ms       4.640us           408
+                                aten::_foreach_addcmul_         0.05%     154.703us         0.07%     231.375us      16.527us       1.694ms         1.92%       1.694ms     120.987us            14
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us       1.694ms         1.92%       1.694ms     120.987us            14
+                                            aten::round         0.76%       2.485ms         1.22%       3.974ms      11.586us       1.612ms         1.83%       1.612ms       4.699us           343
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.612ms         1.83%       1.612ms       4.699us           343
+                                   aten::_foreach_lerp_         0.04%     134.106us         0.08%     269.835us      19.274us       1.587ms         1.80%       1.587ms     113.350us            14
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us       1.587ms         1.80%       1.587ms     113.350us            14
+                                             aten::mean         0.92%       3.011ms         1.35%       4.407ms      18.361us       1.575ms         1.79%       1.575ms       6.563us           240
+void at::native::reduce_kernel<512, 1, at::native::R...         0.00%       0.000us         0.00%       0.000us       0.000us       1.525ms         1.73%       1.525ms       6.352us           240
+                                              aten::add         1.34%       4.363ms         1.96%       6.394ms      13.901us       1.519ms         1.72%       1.519ms       3.302us           460
+                                QAD/materialize_weights         0.00%       0.000us         0.00%       0.000us       0.000us       1.457ms         1.65%       1.457ms       1.457ms             1
+                                              aten::bmm         0.89%       2.902ms         1.17%       3.810ms      25.063us       1.424ms         1.62%       1.424ms       9.371us           152
+ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_6...         0.00%       0.000us         0.00%       0.000us       0.000us       1.267ms         1.44%       1.267ms      13.202us            96
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------
+Self CPU time total: 325.789ms
+Self CUDA time total: 88.145ms
