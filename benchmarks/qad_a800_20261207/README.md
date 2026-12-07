@@ -42,6 +42,8 @@ World Knowledge contributed 2,201 and 2,556 tokens under sample quotas, versus 4
 
 [Seed 42 domain manifests](evidence/qad-razorcal-seed42) · [Seed 43 domain manifests](evidence/qad-razorcal-seed43) · [Seed 42 quality](evidence/runs/razorcal-42/quality.json) · [Seed 43 quality](evidence/runs/razorcal-43/quality.json)
 
+The [held-out domain follow-up](razorcal_domains/README.md) scores these same checkpoints on mathematics, computer science and reference Python code.
+
 ## Reproduce
 
 The GPU builds used LLMC source `a44971474b08ce54095ab4661ebe3ea267226973`, PyTorch 2.10.0+cu128, Transformers 5.24.0, compressed-tensors 0.20.2a20261130 and datasets 5.2.0. Use the pinned artifacts and environment variables in the [QAD runner documentation](../overnight_20261203/qad/README.md). The RazorCal `prepare` step requires an LLMC checkout with the official `RazorCalDataset` renderer. Use the model revision and tokenizer from the QAD runner. The RazorCal parquet SHA-256 is `e9109dd7baba72ebd3a32f64eeae4e7fca793b0ffb4767a73650502a973513cb`. [RazorCal dataset revision](https://huggingface.co/datasets/inference-optimization/RazorCal/tree/97c2eca002dcc74f76d887460f579cc44e3be503)

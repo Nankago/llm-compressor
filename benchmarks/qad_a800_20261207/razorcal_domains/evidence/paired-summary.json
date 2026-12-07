@@ -1,0 +1,47 @@
+{
+  "42": {
+    "math": {
+      "corrected": 75,
+      "regressed": 37,
+      "mcnemar_exact_p": 0.0004209679285168772
+    },
+    "cs": {
+      "corrected": 15,
+      "regressed": 15,
+      "mcnemar_exact_p": 1
+    },
+    "code": {
+      "reference_tokens": 12796,
+      "token_minus_sample_nll": -0.00489599110745534,
+      "case_bootstrap_95_percentile": [
+        -0.013582441221528267,
+        0.003963154282382857
+      ]
+    }
+  },
+  "43": {
+    "math": {
+      "corrected": 51,
+      "regressed": 54,
+      "mcnemar_exact_p": 0.8453703188825519
+    },
+    "cs": {
+      "corrected": 8,
+      "regressed": 4,
+      "mcnemar_exact_p": 0.3876953125
+    },
+    "code": {
+      "reference_tokens": 12796,
+      "token_minus_sample_nll": -0.00949274588093306,
+      "case_bootstrap_95_percentile": [
+        -0.01879434186630254,
+        -0.0004466006898021846
+      ]
+    }
+  },
+  "raw_razorcal_question_substring_matches": {
+    "math": [],
+    "cs": [],
+    "code": []
+  }
+}
