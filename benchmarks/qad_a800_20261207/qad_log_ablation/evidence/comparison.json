@@ -1,0 +1,42 @@
+{
+  "42": {
+    "order": [
+      "control",
+      "candidate"
+    ],
+    "control_s": 81.49609225988388,
+    "candidate_s": 66.06973674148321,
+    "saved_s": 15.426355518400669,
+    "control_peak_allocated_bytes": 707381248,
+    "candidate_peak_allocated_bytes": 707381248,
+    "control_train_mse_calls": 56,
+    "candidate_train_mse_calls": 0,
+    "validation_mse_calls_per_arm": 84,
+    "validation_mse_changed_blocks": [],
+    "control_optimizer_steps": 3220,
+    "optimizer_steps_changed_blocks": [],
+    "same_checkpoint_sha256": true,
+    "tensors": 702,
+    "changed_tensors": []
+  },
+  "43": {
+    "order": [
+      "candidate",
+      "control"
+    ],
+    "control_s": 81.34695479273796,
+    "candidate_s": 66.10426468029618,
+    "saved_s": 15.242690112441778,
+    "control_peak_allocated_bytes": 707381248,
+    "candidate_peak_allocated_bytes": 707381248,
+    "control_train_mse_calls": 56,
+    "candidate_train_mse_calls": 0,
+    "validation_mse_calls_per_arm": 84,
+    "validation_mse_changed_blocks": [],
+    "control_optimizer_steps": 3220,
+    "optimizer_steps_changed_blocks": [],
+    "same_checkpoint_sha256": true,
+    "tensors": 702,
+    "changed_tensors": []
+  }
+}

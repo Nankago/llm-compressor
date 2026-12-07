@@ -1,0 +1,27 @@
+--- control/_apply_distillation
++++ candidate/_apply_distillation
+@@ -30,23 +30,19 @@
+         enable_quantization(module)
+     try:
+         self._reobserve_weights(seq_targets, modules, "before_training")
+-        initial_train = self._evaluate(seq_targets, train)
+         steps = self._train_with_validation(
+             seq_targets, modules, optimizer, trainable, masters, train, validation
+         )
+         self._reobserve_weights(seq_targets, modules, "before_materialization")
+         self._materialize_quantized_weights(modules)
+-        final_train = self._evaluate(seq_targets, train)
+         final_validation = self._evaluate(seq_targets, validation)
+         self._distilled.update(seq_targets)
+         logger.info(
+-            "QAD {}: {} updates over {} epochs; train MSE {:.6e} -> {:.6e}, "
++            "QAD {}: {} updates over {} epochs; "
+             "final validation MSE {:.6e}",
+             name,
+             steps,
+             self.num_epochs,
+-            initial_train,
+-            final_train,
+             final_validation,
+         )
+     finally:

@@ -1,0 +1,257 @@
+{
+  "variant": "candidate",
+  "blocks": {
+    "model.layers.0": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.2e28022762762p-11",
+        "0x1.2e28022762762p-11",
+        "0x1.2e28022762762p-11"
+      ],
+      "updates": 115
+    },
+    "model.layers.1": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.7543ae2762762p-12",
+        "0x1.7543ae2762762p-12",
+        "0x1.7543ae2762762p-12"
+      ],
+      "updates": 115
+    },
+    "model.layers.2": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.0b8e21d89d89ep-8",
+        "0x1.0b8e21d89d89ep-8",
+        "0x1.0b8e21d89d89ep-8"
+      ],
+      "updates": 115
+    },
+    "model.layers.3": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.70713d13b13b1p-10",
+        "0x1.70713d13b13b1p-10",
+        "0x1.70713d13b13b1p-10"
+      ],
+      "updates": 115
+    },
+    "model.layers.4": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.8f45acc4ec4ecp-10",
+        "0x1.8f45acc4ec4ecp-10",
+        "0x1.8f45acc4ec4ecp-10"
+      ],
+      "updates": 115
+    },
+    "model.layers.5": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.c51731b13b13bp-10",
+        "0x1.c51731b13b13bp-10",
+        "0x1.c51731b13b13bp-10"
+      ],
+      "updates": 115
+    },
+    "model.layers.6": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.0886f3d89d89ep-9",
+        "0x1.0886f3d89d89ep-9",
+        "0x1.0886f3d89d89ep-9"
+      ],
+      "updates": 115
+    },
+    "model.layers.7": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.2f7269b13b13bp-9",
+        "0x1.2f7269b13b13bp-9",
+        "0x1.2f7269b13b13bp-9"
+      ],
+      "updates": 115
+    },
+    "model.layers.8": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.5d67a16276276p-9",
+        "0x1.5d67a16276276p-9",
+        "0x1.5d67a16276276p-9"
+      ],
+      "updates": 115
+    },
+    "model.layers.9": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.c473eeec4ec4fp-9",
+        "0x1.c473eeec4ec4fp-9",
+        "0x1.c473eeec4ec4fp-9"
+      ],
+      "updates": 115
+    },
+    "model.layers.10": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.0a8856ec4ec4fp-8",
+        "0x1.0a8856ec4ec4fp-8",
+        "0x1.0a8856ec4ec4fp-8"
+      ],
+      "updates": 115
+    },
+    "model.layers.11": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.4c25bdd89d89ep-8",
+        "0x1.4c25bdd89d89ep-8",
+        "0x1.4c25bdd89d89ep-8"
+      ],
+      "updates": 115
+    },
+    "model.layers.12": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.cfa0004ec4ec5p-9",
+        "0x1.cfa0004ec4ec5p-9",
+        "0x1.cfa0004ec4ec5p-9"
+      ],
+      "updates": 115
+    },
+    "model.layers.13": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.0fce0db13b13bp-8",
+        "0x1.0fce0db13b13bp-8",
+        "0x1.0fce0db13b13bp-8"
+      ],
+      "updates": 115
+    },
+    "model.layers.14": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.5748c1b13b13bp-8",
+        "0x1.5748c1b13b13bp-8",
+        "0x1.5748c1b13b13bp-8"
+      ],
+      "updates": 115
+    },
+    "model.layers.15": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.bd13d33b13b14p-8",
+        "0x1.bd13d33b13b14p-8",
+        "0x1.bd13d33b13b14p-8"
+      ],
+      "updates": 115
+    },
+    "model.layers.16": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.073bcc89d89d9p-6",
+        "0x1.073bcc89d89d9p-6",
+        "0x1.073bcc89d89d9p-6"
+      ],
+      "updates": 115
+    },
+    "model.layers.17": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.2d425a9d89d8ap-6",
+        "0x1.2d425a9d89d8ap-6",
+        "0x1.2d425a9d89d8ap-6"
+      ],
+      "updates": 115
+    },
+    "model.layers.18": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.d25d33b13b13bp-6",
+        "0x1.d25d33b13b13bp-6",
+        "0x1.d25d33b13b13bp-6"
+      ],
+      "updates": 115
+    },
+    "model.layers.19": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.c7cf060000000p-5",
+        "0x1.c7cf060000000p-5",
+        "0x1.c7cf060000000p-5"
+      ],
+      "updates": 115
+    },
+    "model.layers.20": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.4c3d88c4ec4ecp-4",
+        "0x1.4c3d88c4ec4ecp-4",
+        "0x1.4c3d88c4ec4ecp-4"
+      ],
+      "updates": 115
+    },
+    "model.layers.21": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.1339b73b13b14p-3",
+        "0x1.1339b73b13b14p-3",
+        "0x1.1339b73b13b14p-3"
+      ],
+      "updates": 115
+    },
+    "model.layers.22": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.2b23c5d89d89ep-3",
+        "0x1.2b23c5d89d89ep-3",
+        "0x1.2b23c5d89d89ep-3"
+      ],
+      "updates": 115
+    },
+    "model.layers.23": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.aa6ad84ec4ec5p-3",
+        "0x1.aa6ad84ec4ec5p-3",
+        "0x1.aa6ad84ec4ec5p-3"
+      ],
+      "updates": 115
+    },
+    "model.layers.24": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.09122e89d89d9p-2",
+        "0x1.09122e89d89d9p-2",
+        "0x1.09122e89d89d9p-2"
+      ],
+      "updates": 115
+    },
+    "model.layers.25": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.5e557789d89d9p-2",
+        "0x1.5e557789d89d9p-2",
+        "0x1.5e557789d89d9p-2"
+      ],
+      "updates": 115
+    },
+    "model.layers.26": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.05a29389d89d9p-1",
+        "0x1.05a29389d89d9p-1",
+        "0x1.05a29389d89d9p-1"
+      ],
+      "updates": 115
+    },
+    "model.layers.27": {
+      "train_mse": [],
+      "validation_mse": [
+        "0x1.f311d42762762p+3",
+        "0x1.f311d42762762p+3",
+        "0x1.f311d42762762p+3"
+      ],
+      "updates": 115
+    }
+  }
+}

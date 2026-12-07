@@ -27,7 +27,7 @@ A separate seed-42 run used 16 × 256 calibration tokens and instrumented decode
 
 MSE evaluation accounted for roughly 46–47% of the instrumented QAD block duration in blocks 13 and 27. The five calls comprise train-set MSE before and after distillation, initial and post-epoch validation MSE used for checkpoint selection, and a final post-materialization validation MSE. The two train-set passes feed logging. Making them optional is a candidate to measure while preserving checkpoint selection and final validation. CPU scopes may nest and GPU events may overlap. The profile does not measure an optimization or attribute the formal run's 65–70 s overhead to individual stages.
 
-[Trace summary](evidence/runs/profile-short/trace-summary.json) · [Profiler wrapper](profile_qad.py)
+[Trace summary](evidence/runs/profile-short/trace-summary.json) · [Profiler wrapper](profile_qad.py) · [Two-pair logging ablation](qad_log_ablation/README.md)
 
 ## RazorCal sample quotas vs. token quotas
 

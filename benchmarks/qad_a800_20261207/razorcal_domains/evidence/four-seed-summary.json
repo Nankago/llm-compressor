@@ -1,0 +1,119 @@
+{
+  "scores": {
+    "42": {
+      "BF16": {
+        "math_correct": 130,
+        "cs_correct": 43,
+        "code_nll": 1.3819226407751362
+      },
+      "WikiText": {
+        "math_correct": 122,
+        "cs_correct": 38,
+        "code_nll": 1.4860905421156554
+      },
+      "RazorCal samples": {
+        "math_correct": 96,
+        "cs_correct": 37,
+        "code_nll": 1.4388564689042382
+      },
+      "RazorCal tokens": {
+        "math_correct": 134,
+        "cs_correct": 37,
+        "code_nll": 1.433960477796783
+      }
+    },
+    "43": {
+      "BF16": {
+        "math_correct": 130,
+        "cs_correct": 43,
+        "code_nll": 1.3819226407751362
+      },
+      "WikiText": {
+        "math_correct": 113,
+        "cs_correct": 32,
+        "code_nll": 1.4992681587066603
+      },
+      "RazorCal samples": {
+        "math_correct": 127,
+        "cs_correct": 35,
+        "code_nll": 1.473155102606079
+      },
+      "RazorCal tokens": {
+        "math_correct": 124,
+        "cs_correct": 39,
+        "code_nll": 1.463662356725146
+      }
+    },
+    "44": {
+      "BF16": {
+        "math_correct": 130,
+        "cs_correct": 43,
+        "code_nll": 1.3819226407751362
+      },
+      "WikiText": {
+        "math_correct": 122,
+        "cs_correct": 31,
+        "code_nll": 1.4518667517993256
+      },
+      "RazorCal samples": {
+        "math_correct": 130,
+        "cs_correct": 38,
+        "code_nll": 1.4660863366563754
+      },
+      "RazorCal tokens": {
+        "math_correct": 120,
+        "cs_correct": 37,
+        "code_nll": 1.4859390275185465
+      }
+    },
+    "45": {
+      "BF16": {
+        "math_correct": 130,
+        "cs_correct": 43,
+        "code_nll": 1.3819226407751362
+      },
+      "WikiText": {
+        "math_correct": 131,
+        "cs_correct": 28,
+        "code_nll": 1.4776842898225442
+      },
+      "RazorCal samples": {
+        "math_correct": 109,
+        "cs_correct": 38,
+        "code_nll": 1.4564626553014652
+      },
+      "RazorCal tokens": {
+        "math_correct": 112,
+        "cs_correct": 34,
+        "code_nll": 1.4550326666484665
+      }
+    }
+  },
+  "token_minus_sample": {
+    "42": {
+      "math_correct": 38,
+      "cs_correct": 0,
+      "code_nll": -0.004895991107455311
+    },
+    "43": {
+      "math_correct": -3,
+      "cs_correct": 4,
+      "code_nll": -0.009492745880932851
+    },
+    "44": {
+      "math_correct": -10,
+      "cs_correct": -1,
+      "code_nll": 0.019852690862171007
+    },
+    "45": {
+      "math_correct": 3,
+      "cs_correct": -4,
+      "code_nll": -0.0014299886529987038
+    }
+  },
+  "mean_token_minus_sample": {
+    "math_correct": 7,
+    "cs_correct": -0.25,
+    "code_nll": 0.0010084913051960354
+  }
+}

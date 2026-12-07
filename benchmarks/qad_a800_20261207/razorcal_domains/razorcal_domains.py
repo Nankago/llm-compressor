@@ -103,7 +103,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for path in ("root", "eval-tools", "datasets", "out"):
         parser.add_argument("--" + path, type=Path, required=True)
-    parser.add_argument("--seed", choices=(42, 43), type=int, required=True)
+    parser.add_argument("--seed", type=int, required=True)
     args = parser.parse_args()
     sys.path.insert(0, str(args.eval_tools))
     from inputs import WEIGHTS, digest
