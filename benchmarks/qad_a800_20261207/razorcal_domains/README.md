@@ -26,6 +26,8 @@ A case-folded, whitespace-normalized full-prompt substring check found zero test
 
 [Four-seed summary](evidence/four-seed-summary.json) · [Seed 42](evidence/result-42.json) · [Seed 43](evidence/result-43.json) · [Seed 44](evidence/result-44.json) · [Seed 45](evidence/result-45.json) · [Additional build records and input manifests](evidence/supplement) · [Pinned datasets](evidence/datasets.json)
 
+The [Qwen3-4B follow-up](../razorcal_qwen4b/README.md) repeats the same four calibration inputs and adds actual Python code tests.
+
 ## Reproduce
 
 Use the [original GPU environment](../README.md#reproduce) with the unchanged BF16 model and the packed checkpoints. Build the additional seeds using the same [GPTQ and RazorCal build commands](../README.md#reproduce) with seeds 44 and 45. Only the GPTQ arm A is needed for the WikiText control. The scorer checks the SHA-256 of the three exports against their original build records and uses the same verified Transformers BF16 eager loader as the initial pilot. Place the three pinned parquet files under `eval_data` as `math.parquet`, `cs.parquet` and `code.parquet`, with `evidence/datasets.json` copied alongside them.
