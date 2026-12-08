@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "versions": {
+    "torch": "2.10.0",
+    "transformers": "5.25.0",
+    "compressed-tensors": "0.20.2a20261130",
+    "datasets": "5.2.0"
+  },
+  "rank_samples": [
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      5,
+      6,
+      7
+    ]
+  ],
+  "token_counts": {
+    "experts.1.tokens": 311,
+    "shared.tokens": 384,
+    "experts.0.tokens": 73,
+    "experts.2.tokens": 0
+  },
+  "sample_counts": {
+    "experts.1.samples": 8,
+    "shared.samples": 8,
+    "experts.0.samples": 4,
+    "experts.2.samples": 0
+  },
+  "max_abs_hessian_diff": {
+    "experts.1.hessian": 0.0,
+    "shared.hessian": 2.9802322387695312e-08,
+    "experts.0.hessian": 0.0,
+    "experts.2.hessian": 0.0
+  },
+  "export_keys_exact": 13,
+  "rank_states_exact": true,
+  "zero_hit_expert_matches_direct_rtn": true
+}
