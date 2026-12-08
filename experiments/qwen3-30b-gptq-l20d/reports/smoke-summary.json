@@ -1,0 +1,176 @@
+{
+  "measured": {
+    "stages": {
+      "load": {
+        "wall_seconds": 215.54142085500098,
+        "peak_allocated_bytes": 0,
+        "peak_reserved_bytes": 0,
+        "ending_allocated_bytes": 0
+      },
+      "oneshot_including_calibration_and_solver": {
+        "wall_seconds": 869.4839122620015,
+        "peak_allocated_bytes": 16370712064,
+        "peak_reserved_bytes": 21095251968,
+        "ending_allocated_bytes": 196444672
+      }
+    },
+    "intervals": {
+      "routing_group_and_count/propagate": {
+        "calls": 193,
+        "samples": 192,
+        "host_inclusive_seconds": 0.06391314900793077,
+        "sampled_stream_seconds": 0.06942348790168762,
+        "sample_max_end_allocated_bytes": 2166650368
+      },
+      "calibration_forward_inclusive": {
+        "calls": 196,
+        "samples": 196,
+        "host_inclusive_seconds": 29.1005839840127,
+        "sampled_stream_seconds": 29.106770979225637,
+        "sample_max_end_allocated_bytes": 6234215936
+      },
+      "propagate": {
+        "calls": 196,
+        "samples": 196,
+        "host_inclusive_seconds": 3.383973296975455,
+        "sampled_stream_seconds": 3.394209112882614,
+        "sample_max_end_allocated_bytes": 2163385856
+      },
+      "gram_hessian/input_width_2048": {
+        "calls": 34620,
+        "samples": 34620,
+        "host_inclusive_seconds": 3.167200198802675,
+        "sampled_stream_seconds": 3.7460508528351784,
+        "sample_max_end_allocated_bytes": 6238780416
+      },
+      "gram_hessian/input_width_4096": {
+        "calls": 192,
+        "samples": 192,
+        "host_inclusive_seconds": 0.022896438002135255,
+        "sampled_stream_seconds": 0.06049356797337532,
+        "sample_max_end_allocated_bytes": 6232725504
+      },
+      "routing_group_and_count/calibration": {
+        "calls": 192,
+        "samples": 192,
+        "host_inclusive_seconds": 0.2071100189950812,
+        "sampled_stream_seconds": 0.2122799307703972,
+        "sample_max_end_allocated_bytes": 6228125696
+      },
+      "gram_hessian/input_width_768": {
+        "calls": 17022,
+        "samples": 17022,
+        "host_inclusive_seconds": 1.5475614079150546,
+        "sampled_stream_seconds": 1.7935090878978373,
+        "sample_max_end_allocated_bytes": 6238951936
+      },
+      "prepare_solver_batch": {
+        "calls": 240,
+        "samples": 240,
+        "host_inclusive_seconds": 0.32953806499790517,
+        "sampled_stream_seconds": 0.43959468649327754,
+        "sample_max_end_allocated_bytes": 10145310208
+      },
+      "solve": {
+        "calls": 240,
+        "samples": 240,
+        "host_inclusive_seconds": 14.302360473009685,
+        "sampled_stream_seconds": 17.601372082710267,
+        "sample_max_end_allocated_bytes": 9383782912
+      },
+      "factorization_inclusive": {
+        "calls": 240,
+        "samples": 240,
+        "host_inclusive_seconds": 12.956982364989017,
+        "sampled_stream_seconds": 12.548258924484253,
+        "sample_max_end_allocated_bytes": 7780247040
+      },
+      "writeback": {
+        "calls": 240,
+        "samples": 240,
+        "host_inclusive_seconds": 0.7511347510007909,
+        "sampled_stream_seconds": 0.7575702096968889,
+        "sample_max_end_allocated_bytes": 9350227456
+      }
+    },
+    "effective_calibration_tokens": 1024,
+    "route": "top-k",
+    "layers_matching_expected_routed_rows": 48,
+    "expert_coverage_per_layer": [
+      128,
+      128,
+      116,
+      120,
+      117,
+      115,
+      107,
+      105,
+      111,
+      115,
+      110,
+      113,
+      110,
+      107,
+      107,
+      111,
+      105,
+      108,
+      104,
+      102,
+      105,
+      113,
+      109,
+      102,
+      100,
+      104,
+      111,
+      104,
+      109,
+      108,
+      106,
+      102,
+      110,
+      113,
+      108,
+      108,
+      107,
+      100,
+      107,
+      100,
+      99,
+      102,
+      100,
+      102,
+      99,
+      98,
+      102,
+      110
+    ],
+    "expert_routed_rows_min_median_max": [
+      0,
+      21.0,
+      972
+    ],
+    "rtn_fallback_modules": [],
+    "writeback_by_parameter_and_device": {
+      "weight:cuda->cuda": {
+        "calls": 15723,
+        "payload_bytes": 50668240896,
+        "host_seconds": 0.1473764928523451
+      },
+      "weight_scale:cuda->cuda": {
+        "calls": 15723,
+        "payload_bytes": 395845632,
+        "host_seconds": 0.13277826298144646
+      },
+      "weight_zero_point:cuda->cuda": {
+        "calls": 15723,
+        "payload_bytes": 197922816,
+        "host_seconds": 0.1283938300312002
+      }
+    }
+  },
+  "estimate": {
+    "gram_stream_seconds_scaled_by_calls_per_sample_within_width": 5.600053508706391
+  }
+}

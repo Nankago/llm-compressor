@@ -1,0 +1,30 @@
+{
+  "base": {
+    "observed_before_solve": [
+      "experts.0",
+      "experts.1"
+    ],
+    "unobserved_queued_as_rtn": [],
+    "zero_hit_positive_scales": false,
+    "zero_hit_scale_min": 0.0,
+    "zero_hit_weight_equals_rtn": false,
+    "zero_hit_nonzero_weights": 0,
+    "hessian_inversion_fallbacks": [],
+    "commit": "0e2edf5748d53c87477e31e0180eb344db063ab9"
+  },
+  "head": {
+    "observed_before_solve": [
+      "experts.0",
+      "experts.1"
+    ],
+    "unobserved_queued_as_rtn": [
+      "experts.2"
+    ],
+    "zero_hit_positive_scales": true,
+    "zero_hit_scale_min": 0.011211290955543518,
+    "zero_hit_weight_equals_rtn": true,
+    "zero_hit_nonzero_weights": 15254,
+    "hessian_inversion_fallbacks": [],
+    "commit": "635759dd4bd31d0b7548d50a6b3f8cee47baef3d"
+  }
+}

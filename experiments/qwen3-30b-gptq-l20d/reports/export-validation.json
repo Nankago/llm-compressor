@@ -1,0 +1,32 @@
+{
+  "raw": {
+    "zero_hit_projections": 246,
+    "uniform_packed_projections": 213,
+    "projections_with_zero_scales": 0,
+    "projections_with_all_zero_scales": 0,
+    "projections_with_nonfinite_scales": 0,
+    "all_zero_decoded_projections": 213,
+    "projections_with_nonfinite_decoded_values": 0
+  },
+  "repaired": {
+    "zero_hit_projections": 246,
+    "uniform_packed_projections": 0,
+    "projections_with_zero_scales": 0,
+    "projections_with_all_zero_scales": 0,
+    "projections_with_nonfinite_scales": 0,
+    "all_zero_decoded_projections": 0,
+    "projections_with_nonfinite_decoded_values": 0
+  },
+  "repaired_structure": {
+    "layers": 48,
+    "experts_per_layer": 128,
+    "layouts": [
+      "per-expert"
+    ],
+    "expert_projections": 18432,
+    "packed_weight_records": 18624,
+    "byte_identical_exclusions": 243,
+    "base_tensor_bytes": 61064245248,
+    "export_tensor_bytes": 16686185472
+  }
+}

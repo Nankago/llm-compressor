@@ -1,0 +1,203 @@
+{
+  "bf16": {
+    "heldout_sha256": "eabbd6e38598098f23b26bc1e520fe3110fcebd5d8a9540220c16a4d2adcf66e",
+    "tokens_sha256": "f7e76a040ea335bf89974f2a64c9bbdb54d1c9907baf41ce29c17253db49d881",
+    "settings": {
+      "dtype": "bfloat16",
+      "tensor_parallel_size": 1,
+      "enforce_eager": true,
+      "max_model_len": 512,
+      "max_num_seqs": 1,
+      "kv_cache_memory_bytes": 268435456,
+      "disable_custom_all_reduce": true,
+      "enable_prefix_caching": false,
+      "generation_config": "vllm",
+      "logprobs_mode": "raw_logprobs",
+      "seed": 0,
+      "moe_backend": "triton"
+    },
+    "scoring_batch_size": 1,
+    "generation": {
+      "prompt": "The capital of France is",
+      "text": " Paris. The capital of the United Kingdom is London. The",
+      "token_ids": [
+        12095,
+        13,
+        576,
+        6722,
+        315,
+        279,
+        3639,
+        15072,
+        374,
+        7148,
+        13,
+        576
+      ]
+    },
+    "documents": [
+      {
+        "tokens": 50,
+        "total_nll": 173.4313299879425
+      },
+      {
+        "tokens": 49,
+        "total_nll": 182.5880012754351
+      },
+      {
+        "tokens": 52,
+        "total_nll": 168.36037155496888
+      },
+      {
+        "tokens": 47,
+        "total_nll": 148.58180186199024
+      },
+      {
+        "tokens": 41,
+        "total_nll": 113.55169417965226
+      },
+      {
+        "tokens": 49,
+        "total_nll": 167.8754719266508
+      }
+    ],
+    "effective_tokens": 288,
+    "total_nll": 954.3886707866398,
+    "mean_token_nll": 3.313849551342499,
+    "perplexity": 27.490749089761316
+  },
+  "raw-gptq": {
+    "heldout_sha256": "eabbd6e38598098f23b26bc1e520fe3110fcebd5d8a9540220c16a4d2adcf66e",
+    "tokens_sha256": "f7e76a040ea335bf89974f2a64c9bbdb54d1c9907baf41ce29c17253db49d881",
+    "settings": {
+      "dtype": "bfloat16",
+      "tensor_parallel_size": 1,
+      "enforce_eager": true,
+      "max_model_len": 512,
+      "max_num_seqs": 1,
+      "kv_cache_memory_bytes": 268435456,
+      "disable_custom_all_reduce": true,
+      "enable_prefix_caching": false,
+      "generation_config": "vllm",
+      "logprobs_mode": "raw_logprobs",
+      "seed": 0,
+      "moe_backend": "triton"
+    },
+    "scoring_batch_size": 1,
+    "generation": {
+      "prompt": "The capital of France is",
+      "text": " Paris. The capital of Germany is Berlin. The capital of",
+      "token_ids": [
+        12095,
+        13,
+        576,
+        6722,
+        315,
+        9856,
+        374,
+        19846,
+        13,
+        576,
+        6722,
+        315
+      ]
+    },
+    "documents": [
+      {
+        "tokens": 50,
+        "total_nll": 171.72873137136776
+      },
+      {
+        "tokens": 49,
+        "total_nll": 175.42960893921554
+      },
+      {
+        "tokens": 52,
+        "total_nll": 167.45423613209277
+      },
+      {
+        "tokens": 47,
+        "total_nll": 146.65712975803763
+      },
+      {
+        "tokens": 41,
+        "total_nll": 112.26574088446796
+      },
+      {
+        "tokens": 49,
+        "total_nll": 169.32923933286656
+      }
+    ],
+    "effective_tokens": 288,
+    "total_nll": 942.8646864180482,
+    "mean_token_nll": 3.273835716729334,
+    "perplexity": 26.412455991190004
+  },
+  "repaired-gptq": {
+    "heldout_sha256": "eabbd6e38598098f23b26bc1e520fe3110fcebd5d8a9540220c16a4d2adcf66e",
+    "tokens_sha256": "f7e76a040ea335bf89974f2a64c9bbdb54d1c9907baf41ce29c17253db49d881",
+    "settings": {
+      "dtype": "bfloat16",
+      "tensor_parallel_size": 1,
+      "enforce_eager": true,
+      "max_model_len": 512,
+      "max_num_seqs": 1,
+      "kv_cache_memory_bytes": 268435456,
+      "disable_custom_all_reduce": true,
+      "enable_prefix_caching": false,
+      "generation_config": "vllm",
+      "logprobs_mode": "raw_logprobs",
+      "seed": 0,
+      "moe_backend": "triton"
+    },
+    "scoring_batch_size": 1,
+    "generation": {
+      "prompt": "The capital of France is",
+      "text": " Paris. The capital of Germany is Berlin. The capital of",
+      "token_ids": [
+        12095,
+        13,
+        576,
+        6722,
+        315,
+        9856,
+        374,
+        19846,
+        13,
+        576,
+        6722,
+        315
+      ]
+    },
+    "documents": [
+      {
+        "tokens": 50,
+        "total_nll": 171.54566568848531
+      },
+      {
+        "tokens": 49,
+        "total_nll": 175.42960893921554
+      },
+      {
+        "tokens": 52,
+        "total_nll": 167.45423613209277
+      },
+      {
+        "tokens": 47,
+        "total_nll": 148.59498879034072
+      },
+      {
+        "tokens": 41,
+        "total_nll": 115.47381443111226
+      },
+      {
+        "tokens": 49,
+        "total_nll": 171.7053893332759
+      }
+    ],
+    "effective_tokens": 288,
+    "total_nll": 950.2037033145225,
+    "mean_token_nll": 3.2993184142865366,
+    "perplexity": 27.09416562959607
+  }
+}

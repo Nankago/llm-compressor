@@ -1,0 +1,8 @@
+{
+  "effective_tokens_per_model": 288,
+  "bf16_mean_token_nll": 3.313849551342499,
+  "gptq_mean_token_nll": 3.273835716729334,
+  "delta_mean_token_nll": -0.04001383461316488,
+  "bf16_perplexity": 27.490749089761316,
+  "gptq_perplexity": 26.412455991190004
+}

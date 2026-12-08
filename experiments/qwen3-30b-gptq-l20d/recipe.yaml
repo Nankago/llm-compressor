@@ -1,0 +1,9 @@
+gptq_stage:
+  quantization_modifiers:
+    GPTQModifier:
+      targets: [Linear]
+      scheme: W4A16
+      ignore: [lm_head, model.embed_tokens, 're:.*norm$', 're:.*\.mlp\.gate$']
+      actorder: static
+      dampening_frac: 0.01
+      block_size: 128
