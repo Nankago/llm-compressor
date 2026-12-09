@@ -1,0 +1,144 @@
+{
+  "llmc": "258560ba1a598d9e2bb6f6dcaedd46adea8b6d4c",
+  "model_scope_revision": "8143878278a202cc0ff9ef1bbe00b2abb1adf86d",
+  "gpu": "2x NVIDIA H20 NV18",
+  "routing": "calibrate_all_experts",
+  "global_tokens": 4096,
+  "artifact_sha256": "8cb4833e14bf4fad556ea28d8ada80751e23e919f5d230ffb10cb6d5becf70b6",
+  "runs": {
+    "A1": {
+      "oneshot_seconds": 59.65700513124466,
+      "load_seconds": 16.87831073254347,
+      "export_seconds": 47.19144283235073,
+      "tensors": 56115,
+      "artifact_sha256": "8cb4833e14bf4fad556ea28d8ada80751e23e919f5d230ffb10cb6d5becf70b6",
+      "artifact_bytes": 16693166560,
+      "calibration_rows": [
+        {
+          "rows": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "tokens": 2048
+        },
+        {
+          "rows": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "tokens": 2048
+        }
+      ],
+      "peak_allocated_gib": 64.48592901229858
+    },
+    "B1": {
+      "oneshot_seconds": 63.06410822272301,
+      "load_seconds": 17.60384774208069,
+      "export_seconds": 46.74735542759299,
+      "tensors": 56115,
+      "artifact_sha256": "8cb4833e14bf4fad556ea28d8ada80751e23e919f5d230ffb10cb6d5becf70b6",
+      "artifact_bytes": 16693166560,
+      "calibration_rows": [
+        {
+          "rows": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "tokens": 2048
+        },
+        {
+          "rows": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "tokens": 2048
+        }
+      ],
+      "peak_allocated_gib": 64.94320487976074
+    },
+    "B2": {
+      "oneshot_seconds": 65.07449558377266,
+      "load_seconds": 17.99234474822879,
+      "export_seconds": 51.347882967442274,
+      "tensors": 56115,
+      "artifact_sha256": "8cb4833e14bf4fad556ea28d8ada80751e23e919f5d230ffb10cb6d5becf70b6",
+      "artifact_bytes": 16693166560,
+      "calibration_rows": [
+        {
+          "rows": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "tokens": 2048
+        },
+        {
+          "rows": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "tokens": 2048
+        }
+      ],
+      "peak_allocated_gib": 64.94320487976074
+    },
+    "A2": {
+      "oneshot_seconds": 59.31970862671733,
+      "load_seconds": 16.39740752801299,
+      "export_seconds": 45.43593646213412,
+      "tensors": 56115,
+      "artifact_sha256": "8cb4833e14bf4fad556ea28d8ada80751e23e919f5d230ffb10cb6d5becf70b6",
+      "artifact_bytes": 16693166560,
+      "calibration_rows": [
+        {
+          "rows": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "tokens": 2048
+        },
+        {
+          "rows": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "tokens": 2048
+        }
+      ],
+      "peak_allocated_gib": 64.48592901229858
+    }
+  },
+  "pairs": [
+    {
+      "order": "AB",
+      "ddp_seconds": 59.65700513124466,
+      "owner_seconds": 63.06410822272301,
+      "owner_speedup": 0.9459739749360205,
+      "owner_delta_seconds": 3.407103091478348,
+      "owner_delta_percent": 5.711153424451603
+    },
+    {
+      "order": "BA",
+      "ddp_seconds": 59.31970862671733,
+      "owner_seconds": 65.07449558377266,
+      "owner_speedup": 0.9115661688126804,
+      "owner_delta_seconds": 5.75478695705533,
+      "owner_delta_percent": 9.701306851098389
+    }
+  ]
+}

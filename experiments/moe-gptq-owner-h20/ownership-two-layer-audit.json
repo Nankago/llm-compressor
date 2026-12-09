@@ -1,0 +1,23 @@
+{
+  "local_token_counts_exact": [
+    true,
+    true
+  ],
+  "reference_projections": 776,
+  "owner_projections": 776,
+  "different_hessian_or_sample_count": 0,
+  "first_differences": [],
+  "reference_expert_projections": 768,
+  "expert_tokens_per_projection": [
+    2048
+  ],
+  "export_tensor_counts": [
+    2341,
+    2341
+  ],
+  "export_sha256": [
+    "a08340a25459c563c76514fa1b7db56ffccdf64c52fa20f9aa9f31d8143a607a",
+    "a08340a25459c563c76514fa1b7db56ffccdf64c52fa20f9aa9f31d8143a607a"
+  ],
+  "export_byte_identical": true
+}
