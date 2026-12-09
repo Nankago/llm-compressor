@@ -1,0 +1,40 @@
+--- a/src/compressed_tensors/offload/module.py
++++ b/src/compressed_tensors/offload/module.py
+@@ -199,6 +199,7 @@
+         `offload_dir` for disk offloading.
+     """
+     from compressed_tensors.offload import get_cache_init_kwargs
++    from compressed_tensors.offload.cache.dist_batch import batch_offload_sync
+ 
+     scoped_modules = set(modules.values())
+ 
+@@ -216,17 +217,23 @@
+             module_kwargs.update(default)
+         return module_kwargs
+ 
++    def offload_named(name: str, module: torch.nn.Module) -> None:
++        if batch is not None:
++            batch.module_name = name
++        offload_module(module, **get_offload_kwargs(name, module))
++
+     def offload_new_descendants(name: str, module: torch.nn.Module) -> None:
+         for child_name, child in module.named_children():
+             if child in scoped_modules or isinstance(child._parameters, OffloadCache):
+                 continue
+ 
+             child_name = f"{name}.{child_name}" if name else child_name
+-            offload_module(child, **get_offload_kwargs(child_name, child))
++            offload_named(child_name, child)
+             offload_new_descendants(child_name, child)
+ 
+-    for name, module in modules.items():
+-        offload_module(module, **get_offload_kwargs(name, module))
+-
+-    for name, module in modules.items():
+-        offload_new_descendants(name, module)
++    with batch_offload_sync() as batch:
++        for name, module in modules.items():
++            offload_named(name, module)
++
++        for name, module in modules.items():
++            offload_new_descendants(name, module)

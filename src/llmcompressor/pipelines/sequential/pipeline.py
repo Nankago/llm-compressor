@@ -6,6 +6,7 @@ from concurrent.futures import Future, ThreadPoolExecutor
 from typing import TYPE_CHECKING, Iterator
 
 import torch
+from compressed_tensors.distributed import is_distributed
 from compressed_tensors.offload import set_onload_device
 from compressed_tensors.offload.module import (
     subgraph_offload_modules,
@@ -35,6 +36,12 @@ from llmcompressor.pipelines.sequential.helpers import (
 from llmcompressor.utils.dev import get_main_device
 from llmcompressor.utils.helpers import DisableQuantization, calibration_forward_context
 from llmcompressor.utils.pytorch.module import infer_sequential_targets
+
+try:
+    from compressed_tensors.offload.cache.dist_cpu import SharedCPUWriteback
+except ImportError:  # Older compressed-tensors versions use the existing offload API.
+    SharedCPUWriteback = None
+
 
 if TYPE_CHECKING:
     from llmcompressor.args.dataset_arguments import DatasetArguments
@@ -196,6 +203,15 @@ class SequentialPipeline(CalibrationPipeline):
                 dataset_args, "stage_weights_in_pinned_memory", False
             )
 
+            shared_cpu_writeback = (
+                SharedCPUWriteback(model)
+                if SharedCPUWriteback is not None
+                and is_distributed()
+                and offload_device.type == "cpu"
+                and onload_device.type == "cuda"
+                else None
+            )
+
             # A single worker preserves staging order and bounds staged memory.
             stage_executor = stack.enter_context(ThreadPoolExecutor(max_workers=1))
 
@@ -252,6 +268,11 @@ class SequentialPipeline(CalibrationPipeline):
                 #######################
                 ### START OF ONLOAD ###
                 #######################
+                shared_cpu_slots = (
+                    shared_cpu_writeback.capture(subgraph_modules)
+                    if shared_cpu_writeback is not None and shared_cpu_writeback.enabled
+                    else None
+                )
                 offload_kwargs = subgraph_onload_modules(subgraph_modules)
 
                 # Decompress and initialize only this subgraph after onloading it.
@@ -330,7 +351,15 @@ class SequentialPipeline(CalibrationPipeline):
                 if dataset_args.layerwise_compression:
                     compress_subgraph_modules(subgraph_modules)
 
-                subgraph_offload_modules(subgraph_modules, offload_kwargs)
+                if shared_cpu_slots is None:
+                    subgraph_offload_modules(subgraph_modules, offload_kwargs)
+                else:
+                    subgraph_offload_modules(
+                        subgraph_modules,
+                        offload_kwargs,
+                        shared_cpu_slots=shared_cpu_slots,
+                    )
+                    shared_cpu_slots.clear()
                 #######################
                 #### END OF ONLOAD ####
                 #######################

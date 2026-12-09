@@ -1,0 +1,24 @@
+{
+  "baseline": {
+    "load_seconds": 60.36933086439967,
+    "oneshot_seconds": 207.10269295051694,
+    "export_seconds": 90.80943784862757,
+    "peak_allocated_bytes": 9435751936,
+    "peak_reserved_bytes": 16015949824,
+    "tensors": 56115,
+    "export_bytes": 16693166560,
+    "sha256": "8cb4833e14bf4fad556ea28d8ada80751e23e919f5d230ffb10cb6d5becf70b6"
+  },
+  "direct_writeback": {
+    "load_seconds": 59.740604005753994,
+    "oneshot_seconds": 111.07412530481815,
+    "export_seconds": 91.2257578112185,
+    "peak_allocated_bytes": 9435751936,
+    "peak_reserved_bytes": 16015949824,
+    "tensors": 56115,
+    "export_bytes": 16693166560,
+    "sha256": "8cb4833e14bf4fad556ea28d8ada80751e23e919f5d230ffb10cb6d5becf70b6"
+  },
+  "oneshot_speedup": 1.864544891820393,
+  "export_exact": true
+}

@@ -1,0 +1,24 @@
+{
+  "mode": "qwen3_moe",
+  "rank": 1,
+  "world_size": 2,
+  "moe_calibration": "all",
+  "gpu": "NVIDIA H20",
+  "gpu_bytes": 102085492736,
+  "samples_global": 8,
+  "sequence_length": 512,
+  "token_ids_sha256": "eda5c8eef4c2232a2f2f4fdd83386200608928310880e385fb687a2585b02d77",
+  "dataset_fingerprint": "6e82cfc5a3c6e870",
+  "load_seconds": 54.373842511326075,
+  "oneshot_seconds": 106.84143962338567,
+  "export_seconds": 88.61333987489343,
+  "peak_allocated_bytes": 9435751936,
+  "peak_reserved_bytes": 15944646656,
+  "synchronized_stages": false,
+  "stages": {},
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "5.24.0",
+    "compressed-tensors": "0.20.2a20261130"
+  }
+}

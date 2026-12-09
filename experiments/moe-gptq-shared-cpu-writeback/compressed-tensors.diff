@@ -1,0 +1,291 @@
+diff --git a/src/compressed_tensors/offload/cache/dist_batch.py b/src/compressed_tensors/offload/cache/dist_batch.py
+--- a/src/compressed_tensors/offload/cache/dist_batch.py
++++ b/src/compressed_tensors/offload/cache/dist_batch.py
+@@ -3,7 +3,7 @@
+ 
+ import contextlib
+ from abc import abstractmethod
+-from collections.abc import Hashable, Iterator, MutableMapping
++from collections.abc import Hashable, Iterator, Mapping, MutableMapping
+ from typing import TYPE_CHECKING, Any, Optional
+ 
+ import torch
+@@ -38,7 +38,11 @@
+     The source rank is fixed when the batch is created.
+     """
+ 
+-    def __init__(self):
++    def __init__(
++        self,
++        shared_cpu_slots: Mapping[tuple[str, Hashable], torch.Tensor] | None = None,
++    ):
++        self.shared_cpu_slots = shared_cpu_slots
+         self.source_rank = get_source_rank()
+         self.is_source = dist.get_rank() == self.source_rank
+         # name of the module currently being offloaded, set by the caller
+@@ -79,7 +83,12 @@
+         self.keys.add(key)
+ 
+         if self.is_source:
+-            offloaded, self.metadata[key] = cache.offload_local(tensor)
++            if self.shared_cpu_slots is None:
++                offloaded, self.metadata[key] = cache.offload_local(tensor)
++            else:
++                offloaded, self.metadata[key] = cache.offload_local_writeback(
++                    tensor, self.shared_cpu_slots.get(key)
++                )
+             return offloaded
+ 
+         # a tensor on a device other than the offload device (e.g. an accelerator) is
+@@ -122,7 +131,9 @@
+ 
+ 
+ @contextlib.contextmanager
+-def batch_offload_sync() -> Iterator[Optional[OffloadBatch]]:
++def batch_offload_sync(
++    *, shared_cpu_slots: Mapping[tuple[str, Hashable], torch.Tensor] | None = None
++) -> Iterator[Optional[OffloadBatch]]:
+     """
+     Context in which distributed cpu/disk caches created through `from_mapping` defer
+     their metadata exchange until the context exits, so that offloading a whole model
+@@ -134,6 +145,9 @@
+     dispatch, so it cannot be nested and is not thread-safe.
+ 
+     Accelerator offloads are unaffected: they broadcast tensor data, not metadata.
++
++    :param shared_cpu_slots: enable direct CPU writeback, reusing the supplied
++        storage where eligible. Only the source rank uses the slots.
+     """
+     global _active_batch
+ 
+@@ -147,7 +161,7 @@
+             "would join the outer batch under ambiguous names"
+         )
+ 
+-    batch = _active_batch = OffloadBatch()
++    batch = _active_batch = OffloadBatch(shared_cpu_slots)
+     try:
+         yield batch
+     finally:
+@@ -176,6 +190,11 @@
+         :return: offloaded tensor and the metadata other ranks need to rebuild it
+         """
+         raise NotImplementedError()
++
++    def offload_local_writeback(
++        self, tensor: torch.Tensor, previous: torch.Tensor | None
++    ) -> tuple[torch.Tensor, Any]:
++        return self.offload_local(tensor)
+ 
+     @abstractmethod
+     def recv_offload(
+diff --git a/src/compressed_tensors/offload/cache/dist_cpu.py b/src/compressed_tensors/offload/cache/dist_cpu.py
+--- a/src/compressed_tensors/offload/cache/dist_cpu.py
++++ b/src/compressed_tensors/offload/cache/dist_cpu.py
+@@ -1,13 +1,101 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ 
++from collections import Counter
+ from typing import Optional
++from weakref import ref
+ 
+ import torch
++import torch.distributed as dist
++from compressed_tensors.distributed import get_source_rank, is_source_process
++from compressed_tensors.offload.cache.base import OffloadCache
+ from compressed_tensors.offload.cache.cpu import CPUCache
+ from compressed_tensors.offload.cache.dist_batch import BatchedOffloadMixin
+ from compressed_tensors.offload.cache.utils import catch_cpu_mem_error
+ from compressed_tensors.offload.utils import send_tensors, to_tensor
++
++
++def _can_copy_direct(tensor: torch.Tensor) -> bool:
++    return (
++        type(tensor) in (torch.Tensor, torch.nn.Parameter)
++        and tensor.layout == torch.strided
++        and not tensor.is_quantized
++        and not tensor.is_conj()
++        and not tensor.is_neg()
++        and tensor.numel() > 0
++        and tensor.is_contiguous()
++        and tensor.storage_offset() == 0
++    )
++
++
++class SharedCPUWriteback:
++    """Identify buffers that a sequential onload/writeback pair can reuse."""
++
++    def __init__(self, model: torch.nn.Module):
++        self._slots: dict[int, tuple[ref[torch.Tensor], int]] = {}
++        enabled = [self._find_slots(model) if is_source_process() else False]
++        dist.broadcast_object_list(enabled, src=get_source_rank())
++        self.enabled = enabled[0]
++
++    def _find_slots(self, model: torch.nn.Module) -> bool:
++        storage_counts: Counter[int] = Counter()
++        candidates: list[tuple[torch.Tensor, int]] = []
++        has_cpu_offload = False
++        for module in model.modules():
++            for mapping in (module._parameters, module._buffers):
++                distributed_cpu = isinstance(mapping, DistributedCPUCache)
++                has_cpu_offload |= distributed_cpu and bool(mapping.offloaded_values)
++                values = (
++                    mapping.offloaded_values if isinstance(mapping, OffloadCache)
++                    else mapping
++                )
++                for value in values.values():
++                    if (
++                        not isinstance(value, torch.Tensor)
++                        or value.device.type != "cpu"
++                        or value.layout != torch.strided
++                    ):
++                        continue
++                    storage = value.untyped_storage()
++                    if not storage.is_shared():
++                        continue
++                    # Count views and other ineligible aliases as well as candidates.
++                    storage_counts[storage._cdata] += 1
++                    if (
++                        distributed_cpu
++                        and _can_copy_direct(value)
++                        and storage.nbytes() == value.nbytes
++                    ):
++                        candidates.append((value, storage._cdata))
++
++        # Keep only the current subgraph's storage alive across onload.
++        self._slots = {
++            id(value): (ref(value), storage_id)
++            for value, storage_id in candidates
++            if storage_counts[storage_id] == 1
++        }
++        return has_cpu_offload
++
++    def capture(
++        self, modules: dict[str, torch.nn.Module]
++    ) -> dict[tuple[str, str], torch.Tensor]:
++        slots = {}
++        if not self._slots:
++            return slots
++
++        for module_name, module in modules.items():
++            for cache in (module._parameters, module._buffers):
++                if not isinstance(cache, DistributedCPUCache):
++                    continue
++                for name, tensor in cache.offloaded_values.items():
++                    previous = self._slots.get(id(tensor))
++                    if (
++                        previous is not None
++                        and previous[0]() is tensor
++                        and tensor.untyped_storage()._cdata == previous[1]
++                    ):
++                        slots[module_name, name] = tensor
++        return slots
+ 
+ 
+ class DistributedCPUCache(BatchedOffloadMixin, CPUCache):
+@@ -34,6 +122,34 @@
+         # releasing a file that other ranks may not have opened yet
+         handle = tensor.untyped_storage()._share_filename_cpu_()
+         return tensor, [*handle, tensor.dtype, tensor.shape]
++
++    @catch_cpu_mem_error
++    def offload_local_writeback(
++        self, tensor: torch.Tensor, previous: torch.Tensor | None
++    ) -> tuple[torch.Tensor, list]:
++        if tensor.device.type != "cuda" or not _can_copy_direct(tensor):
++            return self.offload_local(tensor)
++
++        if (
++            previous is not None
++            and previous.shape == tensor.shape
++            and previous.dtype == tensor.dtype
++        ):
++            storage = previous.untyped_storage()
++        else:
++            storage = torch.UntypedStorage._new_using_filename_cpu(tensor.nbytes)
++
++        with torch.no_grad():
++            target = torch.empty(0, dtype=tensor.dtype, device="cpu").set_(
++                storage, 0, tensor.shape, tensor.stride()
++            )
++            # The synchronous D2H copy must finish before publishing the handle.
++            target.copy_(tensor)
++            target = to_tensor(target, tensor)
++            target.requires_grad_(False)
++
++        handle = storage._share_filename_cpu_()
++        return target, [*handle, tensor.dtype, tensor.shape]
+ 
+     @catch_cpu_mem_error
+     def recv_offload(
+diff --git a/src/compressed_tensors/offload/module.py b/src/compressed_tensors/offload/module.py
+--- a/src/compressed_tensors/offload/module.py
++++ b/src/compressed_tensors/offload/module.py
+@@ -2,10 +2,12 @@
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ 
+ import contextlib
++from collections.abc import Mapping
+ from functools import wraps
+ 
+ import torch
+ from compressed_tensors.offload.cache.base import OffloadCache
++from compressed_tensors.offload.cache.dist_batch import batch_offload_sync
+ from compressed_tensors.offload.cache.disk_utils import disk_load_context
+ from compressed_tensors.offload.utils import send_tensors
+ 
+@@ -181,6 +183,8 @@
+     modules: dict[str, torch.nn.Module],
+     offload_kwargs: dict[str, dict],
+     default: dict | None = None,
++    *,
++    shared_cpu_slots: Mapping[tuple[str, str], torch.Tensor] | None = None,
+ ):
+     """
+     Offload the supplied modules and their new, unoffloaded descendants using
+@@ -197,6 +201,9 @@
+         on themselves or an ancestor. These override device-inferred kwargs and can
+         include `onload_device`, `offload_device`, or cache-specific values such as
+         `offload_dir` for disk offloading.
++    :param shared_cpu_slots: earlier shared CPU storage reserved for this
++        writeback. An empty mapping enables direct copies and batched metadata
++        without reusing old storage. Distributed ranks enter together.
+     """
+     from compressed_tensors.offload import get_cache_init_kwargs
+ 
+@@ -216,17 +223,28 @@
+             module_kwargs.update(default)
+         return module_kwargs
+ 
++    def offload_named(name: str, module: torch.nn.Module) -> None:
++        if batch is not None:
++            batch.module_name = name
++        offload_module(module, **get_offload_kwargs(name, module))
++
+     def offload_new_descendants(name: str, module: torch.nn.Module) -> None:
+         for child_name, child in module.named_children():
+             if child in scoped_modules or isinstance(child._parameters, OffloadCache):
+                 continue
+ 
+             child_name = f"{name}.{child_name}" if name else child_name
+-            offload_module(child, **get_offload_kwargs(child_name, child))
++            offload_named(child_name, child)
+             offload_new_descendants(child_name, child)
+ 
+-    for name, module in modules.items():
+-        offload_module(module, **get_offload_kwargs(name, module))
+-
+-    for name, module in modules.items():
+-        offload_new_descendants(name, module)
++    sync = (
++        batch_offload_sync(shared_cpu_slots=shared_cpu_slots)
++        if shared_cpu_slots is not None
++        else contextlib.nullcontext()
++    )
++    with sync as batch:
++        for name, module in modules.items():
++            offload_named(name, module)
++
++        for name, module in modules.items():
++            offload_new_descendants(name, module)
